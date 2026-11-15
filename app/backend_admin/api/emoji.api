@@ -30,7 +30,6 @@ type (
 		FileUrl   string    `json:"fileUrl"`
 		Title     string    `json:"title"`
 		EmojiInfo EmojiInfo `json:"emojiInfo"`
-		AuthorID  string    `header:"Beaver-User-Id"`
 	}
 	EmojiInfo {
 		Width  int `json:"width"`
@@ -93,7 +92,6 @@ type (
 	CreateEmojiPackageReq {
 		Title       string  `json:"title"`
 		CoverFile   *string `json:"coverFile,optional"`
-		UserID      string  `header:"Beaver-User-Id"`
 		Description string  `json:"description"`
 		Type        string  `json:"type"`
 	}
@@ -151,7 +149,6 @@ type (
 		FileUrl   string       `json:"fileUrl"`
 		Title     string       `json:"title"`
 		EmojiInfo AddEmojiInfo `json:"emojiInfo"`
-		AuthorID  string       `header:"Beaver-User-Id"`
 	}
 	AddEmojiInfo {
 		Width  int `json:"width"`
@@ -198,6 +195,7 @@ type (
 
 @server (
 	group: emoji
+	middleware: AdminAuth
 )
 service backend {
 	@doc "获取表情图片列表"

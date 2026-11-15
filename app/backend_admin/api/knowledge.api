@@ -113,7 +113,6 @@ type (
 		ContentText   string `json:"contentText,optional"`             // 上传文件解析正文（sourceType=file 时必填；doc 来源忽略）
 		MetadataText  string `json:"metadataText,optional"`
 		RagEnabled    bool   `json:"ragEnabled,optional,default=true"`
-		UserID        string `header:"Beaver-User-Id"`
 	}
 	CreateKnowledgeDocumentRes {
 		DocumentID string `json:"documentId"`
@@ -143,6 +142,7 @@ type (
 
 @server (
 	group: knowledge
+	middleware: AdminAuth
 )
 service backend {
 	@handler GetKnowledgeCollectionList

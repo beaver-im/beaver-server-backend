@@ -24,7 +24,6 @@ package main
 import (
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/config"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/middleware"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/database"
 	"beaver/common/etcd"
@@ -55,10 +54,6 @@ func main() {
 	defer server.Stop()
 
 	ctx := svc.NewServiceContext(c)
-
-	// 管理端鉴权收敛在本服务内：原独立网关（gateway_admin）已下线，
-	// 这里自行解析 JWT、校验登录态，并把管理员 ID 写入 Beaver-User-Id 头。
-	server.Use(middleware.NewAdminAuthMiddleware(c.Auth.AccessSecret, c.WhiteList, ctx.Redis))
 
 	handler.RegisterHandlers(server, ctx)
 

@@ -169,6 +169,7 @@ type (
 
 @server (
 	group: operations
+	middleware: AdminAuth
 )
 service backend {
 	@doc "用户运营360"

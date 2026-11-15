@@ -24,12 +24,13 @@ package digital
 import (
 	"context"
 
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	opentype "github.com/wsrh8888/beaver-server-backend/types/remote/open"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type UpdateDigitalLogic struct {
@@ -44,9 +45,9 @@ func NewUpdateDigitalLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Upd
 
 func (l *UpdateDigitalLogic) UpdateDigital(req *types.UpdateDigitalReq) (resp *types.UpdateDigitalRes, err error) {
 	_, err = opencli.UpdateDigital(l.ctx, nil, &opentype.UpdateDigitalReq{
-		DigitalId:  req.DigitalID,
-		Name:       req.Name,
-		Visibility: req.Visibility,
+		DigitalId:    req.DigitalID,
+		Name:         req.Name,
+		Visibility:   req.Visibility,
 		Status:       int32(req.Status),
 		SystemPrompt: req.SystemPrompt,
 		LlmModelId:   req.LLMModelID,

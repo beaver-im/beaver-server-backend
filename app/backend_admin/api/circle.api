@@ -146,6 +146,7 @@ type (
 
 @server (
 	group: circle
+	middleware: AdminAuth
 )
 service backend {
 	@doc "获取圈子列表"

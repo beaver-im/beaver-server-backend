@@ -3,7 +3,6 @@ syntax = "v1"
 // 查询日志
 type (
 	QueryLogsReq {
-		UserID     string `header:"Beaver-User-Id"` // 用户ID
 		BucketID   string `form:"bucketId"`         // Bucket Id
 		Level      string `form:"level,optional"`    // 日志级别(可选)
 		StartTime  int64  `form:"startTime"`        // 开始时间戳(毫秒)
@@ -26,6 +25,7 @@ type (
 
 @server (
 	group: track
+	middleware: AdminAuth
 )
 service backend {
 	@doc "查询日志"

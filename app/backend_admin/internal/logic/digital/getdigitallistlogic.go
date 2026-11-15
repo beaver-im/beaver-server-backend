@@ -24,12 +24,13 @@ package digital
 import (
 	"context"
 
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	opentype "github.com/wsrh8888/beaver-server-backend/types/remote/open"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type GetDigitalListLogic struct {
@@ -56,15 +57,15 @@ func (l *GetDigitalListLogic) GetDigitalList(req *types.GetDigitalListReq) (resp
 	list := make([]types.DigitalAdminInfo, 0, len(rpcRes.List))
 	for _, item := range rpcRes.List {
 		list = append(list, types.DigitalAdminInfo{
-			DigitalID:   item.DigitalId,
-			Name:        item.Name,
-			Description: item.Description,
-			Avatar:      item.Avatar,
-			OwnerID:     item.OwnerId,
-			Runtime:     item.Runtime,
-			Visibility:  item.Visibility,
-			Status:      int(item.Status),
-			Source:      item.Source,
+			DigitalID:    item.DigitalId,
+			Name:         item.Name,
+			Description:  item.Description,
+			Avatar:       item.Avatar,
+			OwnerID:      item.OwnerId,
+			Runtime:      item.Runtime,
+			Visibility:   item.Visibility,
+			Status:       int(item.Status),
+			Source:       item.Source,
 			AppID:        item.AppId,
 			SystemPrompt: item.SystemPrompt,
 			LLMModelID:   item.LlmModelId,

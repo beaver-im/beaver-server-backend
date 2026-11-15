@@ -22,12 +22,14 @@
 package logic
 
 import (
+	"beaver/common/identity"
 	"context"
+
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type FileUploadQiniuLogic struct {
@@ -52,7 +54,7 @@ func (l *FileUploadQiniuLogic) FileUploadQiniu(req *types.FileUploadQiniuReq) (r
 
 	l.logger.Info(model.LogMsg{
 		Text: "七牛云文件上传请求",
-		Data: map[string]interface{}{"userId": req.UserID},
+		Data: map[string]interface{}{"userId": identity.UserID(l.ctx)},
 	})
 
 	return &types.FileUploadQiniuRes{

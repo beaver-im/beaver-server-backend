@@ -24,11 +24,12 @@ package system
 import (
 	"context"
 
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type CreateAuthorityLogic struct {

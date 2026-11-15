@@ -55,6 +55,7 @@ type (
 
 @server (
 	group: monitor
+	middleware: AdminAuth
 )
 service backend {
 	@doc "在线用户统计"

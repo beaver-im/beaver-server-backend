@@ -51,7 +51,6 @@ type (
 		Variables        string `json:"variables,optional"`        // JSON
 		Status           int    `json:"status,optional,default=1"`
 		Sort             int    `json:"sort,optional"`
-		UserID           string `header:"Beaver-User-Id"`
 	}
 	CreateAgentAppRes {
 		AppID string `json:"appId"`
@@ -358,6 +357,7 @@ type (
 
 @server (
 	group: agent
+	middleware: AdminAuth
 )
 service backend {
 	@handler GetAgentAppList

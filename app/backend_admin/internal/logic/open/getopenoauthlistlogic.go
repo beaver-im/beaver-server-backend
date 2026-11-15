@@ -24,14 +24,15 @@ package open
 import (
 	"context"
 
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
+	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	opentype "github.com/wsrh8888/beaver-server-backend/types/remote/open"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
-	server "github.com/wsrh8888/beaver-server-backend/remote/server"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type GetOpenOAuthListLogic struct {

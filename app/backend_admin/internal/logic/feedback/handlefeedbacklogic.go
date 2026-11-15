@@ -22,14 +22,16 @@
 package logic
 
 import (
+	"beaver/common/identity"
 	"context"
+
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 )
 
 type HandleFeedbackLogic struct {
@@ -47,7 +49,7 @@ func (l *HandleFeedbackLogic) HandleFeedback(req *types.HandleFeedbackReq) (resp
 		Id:           uint64(req.Id),
 		Status:       int32(req.Status),
 		HandleResult: req.HandleResult,
-		HandlerId:    req.UserID,
+		HandlerId:    identity.UserID(l.ctx),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

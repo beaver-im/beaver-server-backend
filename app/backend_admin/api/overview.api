@@ -54,6 +54,7 @@ type (
 
 @server (
 	group: overview
+	middleware: AdminAuth
 )
 service backend {
 	@doc "运营工作台概览"

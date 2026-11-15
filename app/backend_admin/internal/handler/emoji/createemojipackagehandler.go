@@ -22,12 +22,14 @@
 package handler
 
 import (
-	logic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/emoji"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	"beaver/common/identity"
 	"beaver/common/response"
 	"errors"
 	"net/http"
+
+	logic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/emoji"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
@@ -45,7 +47,7 @@ func CreateEmojiPackageHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			response.Response(r, w, nil, errors.New("表情包名称不能为空"))
 			return
 		}
-		if req.UserID == "" {
+		if identity.UserID(r.Context()) == "" {
 			response.Response(r, w, nil, errors.New("创建者ID不能为空"))
 			return
 		}

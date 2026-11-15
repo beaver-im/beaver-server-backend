@@ -22,13 +22,15 @@
 package moderation
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 )
 
 type ExecuteUserControlLogic struct {
@@ -54,7 +56,7 @@ func (l *ExecuteUserControlLogic) ExecuteUserControl(req *types.ExecuteUserContr
 		Target: req.UserID,
 		Reason: req.Reason,
 	}
-	if err = executeControlAction(l.ctx, l.svcCtx, req.OperatorID, req.CaseID, act); err != nil {
+	if err = executeControlAction(l.ctx, l.svcCtx, identity.UserID(l.ctx), req.CaseID, act); err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "用户管控失败",
 			Data: map[string]interface{}{"err": err.Error()},
@@ -64,7 +66,7 @@ func (l *ExecuteUserControlLogic) ExecuteUserControl(req *types.ExecuteUserContr
 	l.logger.Info(model.LogMsg{
 		Text: "用户管控执行成功",
 		Data: map[string]interface{}{
-			"operatorId": req.OperatorID,
+			"operatorId": identity.UserID(l.ctx),
 			"userId":     req.UserID,
 			"action":     req.Action,
 		},

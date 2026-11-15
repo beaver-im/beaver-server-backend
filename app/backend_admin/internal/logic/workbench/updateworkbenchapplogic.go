@@ -22,14 +22,16 @@
 package workbench
 
 import (
+	"beaver/common/identity"
 	"context"
+
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 )
 
 type UpdateWorkbenchAppLogic struct {
@@ -50,7 +52,7 @@ func (l *UpdateWorkbenchAppLogic) UpdateWorkbenchApp(req *types.UpdateWorkbenchA
 		Icon:           req.Icon,
 		EntryConfig:    toProtoEntryConfig(req.EntryConfig),
 		Remark:         req.Remark,
-		OperatorId:     req.UserID,
+		OperatorId:     identity.UserID(l.ctx),
 	}
 	if req.AppType != nil {
 		v := int32(*req.AppType)

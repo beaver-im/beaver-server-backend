@@ -57,7 +57,6 @@ type (
 		Password string `json:"password"`
 		Email    string `json:"email"`
 		Abstract string `json:"abstract,optional"`
-		UserID   string `header:"Beaver-User-Id"`
 	}
 	CreateUserRes {
 		Id string `json:"id"`
@@ -113,6 +112,7 @@ type (
 
 @server (
 	group: user
+	middleware: AdminAuth
 )
 service backend {
 	@doc "获取用户列表"

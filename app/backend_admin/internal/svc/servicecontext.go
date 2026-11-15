@@ -30,12 +30,14 @@ import (
 	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/config"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/middleware"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
 	"github.com/wsrh8888/beaver-server-backend/commonconfig"
 	aicli "github.com/wsrh8888/beaver-server-backend/remote/ai"
 	"github.com/wsrh8888/beaver-server-backend/remote/server"
 
 	"github.com/go-redis/redis"
+	"github.com/zeromicro/go-zero/rest"
 	"gorm.io/gorm"
 )
 
@@ -44,6 +46,9 @@ type ServiceContext struct {
 	DB         *gorm.DB
 	Redis      *redis.Client
 	VersionGen *versionPkg.VersionGenerator
+	// AdminAuth 由 .api 的 `middleware: AdminAuth` 声明接线，供 goctl 生成的
+	// rest.WithMiddlewares 注入；只挂在需要登录的管理面分组上。
+	AdminAuth rest.Middleware
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -73,6 +78,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		DB:         mysqlDb,
 		Redis:      client,
 		VersionGen: versionPkg.NewVersionGenerator(client, mysqlDb),
+		AdminAuth:  middleware.NewAdminAuthMiddleware(c).Handle,
 	}
 }
 

@@ -25,8 +25,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	ai "github.com/wsrh8888/beaver-server-backend/remote/ai"
 	"strings"
+
+	ai "github.com/wsrh8888/beaver-server-backend/remote/ai"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"

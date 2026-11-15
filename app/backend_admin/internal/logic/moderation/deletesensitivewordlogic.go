@@ -22,6 +22,7 @@
 package moderation
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 
@@ -31,6 +32,7 @@ import (
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+
 	"gorm.io/gorm"
 )
 
@@ -65,6 +67,6 @@ func (l *DeleteSensitiveWordLogic) DeleteSensitiveWord(req *types.DeleteSensitiv
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(req.UserID, "delete_sensitive_word", "sensitive_word", row.Word, 0, "删除敏感词", "success", "")
+	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "delete_sensitive_word", "sensitive_word", row.Word, 0, "删除敏感词", "success", "")
 	return &types.DeleteSensitiveWordRes{}, nil
 }

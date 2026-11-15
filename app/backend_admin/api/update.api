@@ -191,6 +191,7 @@ type (
 
 @server (
 	group: update
+	middleware: AdminAuth
 )
 service backend {
 	// 应用管理API

@@ -22,6 +22,7 @@
 package moderation
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 	"strings"
@@ -32,6 +33,7 @@ import (
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+
 	"gorm.io/gorm"
 )
 
@@ -85,6 +87,6 @@ func (l *UpdateSensitiveWordLogic) UpdateSensitiveWord(req *types.UpdateSensitiv
 		return nil, errors.New("更新失败")
 	}
 
-	l.svcCtx.RecordOperation(req.UserID, "update_sensitive_word", "sensitive_word", row.Word, 0, "更新敏感词", "success", "")
+	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "update_sensitive_word", "sensitive_word", row.Word, 0, "更新敏感词", "success", "")
 	return &types.UpdateSensitiveWordRes{}, nil
 }

@@ -22,13 +22,15 @@
 package system
 
 import (
+	"beaver/common/identity"
 	"context"
+
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type GetMenusLogic struct {
@@ -49,11 +51,11 @@ func NewGetMenusLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetMenus
 func (l *GetMenusLogic) GetMenus(req *types.GetMenuListReq) (resp *types.GetMenuListRes, err error) {
 	// 根据用户ID获取用户的权限列表
 	var userAuthorities []backend_models.AdminSystemAuthorityUser
-	err = l.svcCtx.DB.Where("user_id = ?", req.UserID).Find(&userAuthorities).Error
+	err = l.svcCtx.DB.Where("user_id = ?", identity.UserID(l.ctx)).Find(&userAuthorities).Error
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "查询用户权限失败",
-			Data: map[string]interface{}{"userId": req.UserID, "err": err.Error()},
+			Data: map[string]interface{}{"userId": identity.UserID(l.ctx), "err": err.Error()},
 		})
 		return nil, err
 	}
@@ -61,7 +63,7 @@ func (l *GetMenusLogic) GetMenus(req *types.GetMenuListReq) (resp *types.GetMenu
 	if len(userAuthorities) == 0 {
 		l.logger.Info(model.LogMsg{
 			Text: "用户没有任何权限",
-			Data: map[string]interface{}{"userId": req.UserID},
+			Data: map[string]interface{}{"userId": identity.UserID(l.ctx)},
 		})
 		return &types.GetMenuListRes{
 			List: []types.GetMenuListItem{},
@@ -88,7 +90,7 @@ func (l *GetMenusLogic) GetMenus(req *types.GetMenuListReq) (resp *types.GetMenu
 	if len(authorityMenus) == 0 {
 		l.logger.Info(model.LogMsg{
 			Text: "用户没有任何菜单",
-			Data: map[string]interface{}{"userId": req.UserID},
+			Data: map[string]interface{}{"userId": identity.UserID(l.ctx)},
 		})
 		return &types.GetMenuListRes{
 			List: []types.GetMenuListItem{},

@@ -22,15 +22,17 @@
 package moderation
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 	"fmt"
 
+	report_models "beaver/app/platform/platform_models/report"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	report_models "beaver/app/platform/platform_models/report"
-	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -75,7 +77,7 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 	_, err = server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
 		Ids:          []uint64{report.Id},
 		Action:       2,
-		HandlerId:    req.UserID,
+		HandlerId:    identity.UserID(l.ctx),
 		HandleRemark: remark,
 	})
 	if err != nil {
@@ -86,7 +88,7 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(req.UserID, "reject_report", "report", fmt.Sprintf("%d", report.Id), 0,
+	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "reject_report", "report", fmt.Sprintf("%d", report.Id), 0,
 		fmt.Sprintf("驳回举报 targetType=%d targetId=%s remark=%s", report.TargetType, report.TargetId, remark), "success", "")
 
 	return &types.RejectContentReportRes{}, nil

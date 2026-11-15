@@ -22,16 +22,18 @@
 package moderation
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 	"fmt"
 
+	report_models "beaver/app/platform/platform_models/report"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
-	report_models "beaver/app/platform/platform_models/report"
-	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -100,7 +102,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		Ids:          []uint64{report.Id},
 		Action:       1,
 		CaseId:       uint64(caseRecord.Id),
-		HandlerId:    req.UserID,
+		HandlerId:    identity.UserID(l.ctx),
 		HandleRemark: "举报立案",
 	})
 	if err != nil {
@@ -111,7 +113,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(req.UserID, "escalate_report", "report", fmt.Sprintf("%d", report.Id), uint64(caseRecord.Id),
+	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "escalate_report", "report", fmt.Sprintf("%d", report.Id), uint64(caseRecord.Id),
 		fmt.Sprintf("举报立案 targetType=%d targetId=%s", report.TargetType, report.TargetId), "success", "")
 
 	return &types.EscalateContentReportRes{CaseID: uint64(caseRecord.Id), CaseNo: caseRecord.CaseNo}, nil

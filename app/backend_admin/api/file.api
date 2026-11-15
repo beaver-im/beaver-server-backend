@@ -70,7 +70,6 @@ type (
 // 文件上传本地
 type (
 	FileUploadLocalReq {
-		UserID string `header:"Beaver-User-Id"`
 		Source string `form:"source"` // 文件来源：qiniu 或 local
 	}
 	FileUploadLocalRes {
@@ -82,7 +81,6 @@ type (
 // 文件上传七牛云
 type (
 	FileUploadQiniuReq {
-		UserID string `header:"Beaver-User-Id"`
 		Source string `form:"source,optional"` // 文件来源：qiniu 或 local
 	}
 	FileUploadQiniuRes {
@@ -118,6 +116,7 @@ type (
 
 @server (
 	group: file
+	middleware: AdminAuth
 )
 service backend {
 	@doc "获取文件列表"

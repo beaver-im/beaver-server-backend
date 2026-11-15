@@ -39,7 +39,6 @@ type (
 		LLMModelID   string `json:"llmModelId,optional"`
 		Tools        string `json:"tools,optional"`
 		McpServerIDs string `json:"mcpServerIds,optional"`
-		UserID      string `header:"Beaver-User-Id"`
 	}
 	CreateSystemDigitalRes {
 		DigitalID string `json:"digitalId"`
@@ -64,6 +63,7 @@ type (
 
 @server (
 	group: digital
+	middleware: AdminAuth
 )
 service backend {
 	@handler GetDigitalList

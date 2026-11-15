@@ -149,6 +149,7 @@ type (
 
 @server (
 	group: knowledge_source
+	middleware: AdminAuth
 )
 service backend {
 	@handler ListKnowledgeSource

@@ -22,14 +22,16 @@
 package digital
 
 import (
+	"beaver/common/identity"
 	"context"
+
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	opentype "github.com/wsrh8888/beaver-server-backend/types/remote/open"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type CreateSystemDigitalLogic struct {
@@ -44,13 +46,13 @@ func NewCreateSystemDigitalLogic(ctx context.Context, svcCtx *svc.ServiceContext
 
 func (l *CreateSystemDigitalLogic) CreateSystemDigital(req *types.CreateSystemDigitalReq) (resp *types.CreateSystemDigitalRes, err error) {
 	rpcRes, err := opencli.CreateDigital(l.ctx, nil, &opentype.CreateDigitalReq{
-		Name:        req.Name,
-		Description: req.Description,
-		Avatar:      req.Avatar,
+		Name:         req.Name,
+		Description:  req.Description,
+		Avatar:       req.Avatar,
 		Runtime:      req.Runtime,
 		Visibility:   req.Visibility,
 		Source:       "system", // 管理后台创建的系统数字伙伴（原 open_models.DigitalSourceSystem）
-		OwnerId:      req.UserID,
+		OwnerId:      identity.UserID(l.ctx),
 		SystemPrompt: req.SystemPrompt,
 		LlmModelId:   req.LLMModelID,
 		Tools:        req.Tools,

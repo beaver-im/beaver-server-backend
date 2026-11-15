@@ -28,7 +28,6 @@ type (
 	EscalateContentReportReq {
 		ReportID uint64 `json:"reportId"`
 		Priority int    `json:"priority,optional"`
-		UserID   string `header:"Beaver-User-Id"`
 	}
 	EscalateContentReportRes {
 		CaseID uint64 `json:"caseId"`
@@ -40,7 +39,6 @@ type (
 	RejectContentReportReq {
 		ReportID     uint64 `json:"reportId"`
 		HandleRemark string `json:"handleRemark,optional"`
-		UserID       string `header:"Beaver-User-Id"`
 	}
 	RejectContentReportRes {}
 )
@@ -123,7 +121,6 @@ type (
 		Title       string `json:"title"`
 		Description string `json:"description,optional"`
 		Priority    int    `json:"priority,optional"`
-		UserID      string `header:"Beaver-User-Id"`
 	}
 	CreateModerationCaseRes {
 		CaseID uint64 `json:"caseId"`
@@ -134,7 +131,6 @@ type (
 		Status       int                       `json:"status"`
 		HandleRemark string                    `json:"handleRemark,optional"`
 		Actions      []ModerationControlAction `json:"actions,optional"`
-		UserID       string                    `header:"Beaver-User-Id"`
 	}
 	ModerationControlAction {
 		Action string `json:"action"`
@@ -152,7 +148,6 @@ type (
 		Action       string `json:"action"`
 		Reason       string `json:"reason,optional"`
 		CaseID       uint64 `json:"caseId,optional"`
-		OperatorID   string `header:"Beaver-User-Id"`
 	}
 	ExecuteUserControlRes {}
 )
@@ -215,7 +210,6 @@ type (
 		Category string `json:"category,optional"`
 		Level    int    `json:"level,optional"`
 		Remark   string `json:"remark,optional"`
-		UserID   string `header:"Beaver-User-Id"`
 	}
 	CreateSensitiveWordRes {
 		ID uint64 `json:"id"`
@@ -230,7 +224,6 @@ type (
 		Level    int    `json:"level,optional"`
 		IsActive bool   `json:"isActive,optional"`
 		Remark   string `json:"remark,optional"`
-		UserID   string `header:"Beaver-User-Id"`
 	}
 	UpdateSensitiveWordRes {}
 )
@@ -238,13 +231,13 @@ type (
 type (
 	DeleteSensitiveWordReq {
 		ID     uint64 `json:"id"`
-		UserID string `header:"Beaver-User-Id"`
 	}
 	DeleteSensitiveWordRes {}
 )
 
 @server (
 	group: moderation
+	middleware: AdminAuth
 )
 service backend {
 	@doc "内容举报列表"

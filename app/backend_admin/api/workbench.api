@@ -23,7 +23,6 @@ type (
 		Sort        int                  `json:"sort,optional"` // int 排序，可选
 		Status      int                  `json:"status,optional"` // int 状态 0下架 1上架，可选
 		Remark      string               `json:"remark,optional"` // string 运营备注，可选
-		UserID      string               `header:"Beaver-User-Id"` // string 操作管理员 ID
 	}
 	CreateWorkbenchAppRes {
 		WorkbenchAppID string `json:"workbenchAppId"` // string 应用业务 ID
@@ -44,7 +43,6 @@ type (
 		Sort           *int                  `json:"sort,optional"` // int 排序，可选
 		Status         *int                  `json:"status,optional"` // int 状态，可选
 		Remark         string                `json:"remark,optional"` // string 运营备注，可选
-		UserID         string                `header:"Beaver-User-Id"` // string 操作管理员 ID
 	}
 	UpdateWorkbenchAppRes {}
 )
@@ -114,6 +112,7 @@ type (
 
 @server (
 	group: workbench
+	middleware: AdminAuth
 )
 service backend {
 	@doc "获取工作台应用列表"

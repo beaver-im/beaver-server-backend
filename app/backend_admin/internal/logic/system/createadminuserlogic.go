@@ -22,17 +22,19 @@
 package system
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 	"fmt"
 	"time"
 
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 	"beaver/utils/pwd"
+
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
 )
 
 type CreateAdminUserLogic struct {
@@ -64,7 +66,7 @@ func (l *CreateAdminUserLogic) CreateAdminUser(req *types.CreateAdminUserReq) (r
 		Phone:     req.Phone,
 		Password:  pwd.HahPwd(req.Password),
 		Status:    1,
-		CreatedBy: req.OperatorID,
+		CreatedBy: identity.UserID(l.ctx),
 	}
 	if err = l.svcCtx.DB.Create(&adminUser).Error; err != nil {
 		l.logger.Error(model.LogMsg{
@@ -94,7 +96,7 @@ func (l *CreateAdminUserLogic) CreateAdminUser(req *types.CreateAdminUserReq) (r
 		Text: "管理员账号创建成功",
 		Data: map[string]interface{}{
 			"userId":     userID,
-			"operatorId": req.OperatorID,
+			"operatorId": identity.UserID(l.ctx),
 		},
 	})
 	return &types.CreateAdminUserRes{UserID: userID}, nil

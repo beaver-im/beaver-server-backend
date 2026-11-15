@@ -13,12 +13,13 @@ import (
 	"context"
 	"strings"
 
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
+
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	doccli "github.com/wsrh8888/beaver-server-backend/remote/doc"
 	doctype "github.com/wsrh8888/beaver-server-backend/types/remote/doc"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type CheckKnowledgeSourceDocLogic struct {

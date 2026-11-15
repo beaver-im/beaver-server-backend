@@ -55,7 +55,6 @@ type (
 		Id           uint   `json:"id"`
 		Status       int    `json:"status"`       // 处理状态
 		HandleResult string `json:"handleResult"` // 处理结果
-		UserID       string `header:"Beaver-User-Id"`
 	}
 	HandleFeedbackRes {}
 )
@@ -70,6 +69,7 @@ type (
 
 @server (
 	group: feedback
+	middleware: AdminAuth
 )
 service backend {
 	@doc "获取反馈列表"

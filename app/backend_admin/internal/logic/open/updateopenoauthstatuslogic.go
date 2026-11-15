@@ -22,15 +22,17 @@
 package open
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
+
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	opentype "github.com/wsrh8888/beaver-server-backend/types/remote/open"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
 )
 
 type UpdateOpenOAuthStatusLogic struct {
@@ -54,7 +56,7 @@ func (l *UpdateOpenOAuthStatusLogic) UpdateOpenOAuthStatus(req *types.UpdateOpen
 	rpcRes, err := opencli.UpdateOpenOAuth(l.ctx, nil, &opentype.UpdateOpenOAuthReq{
 		OauthIds:   req.OAuthIDs,
 		Status:     int32(req.Status),
-		OperatorId: req.UserID,
+		OperatorId: identity.UserID(l.ctx),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

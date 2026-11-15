@@ -26,7 +26,6 @@ type (
 	UpdateOpenOAuthStatusReq {
 		OAuthIDs []string `json:"oauthIds"`
 		Status   int      `json:"status"` // 0禁用 1启用
-		UserID   string   `header:"Beaver-User-Id"`
 	}
 	UpdateOpenOAuthStatusRes {
 		AffectedCount int64 `json:"affectedCount"`
@@ -60,13 +59,13 @@ type (
 	UpdateOpenBotStatusReq {
 		BotID  string `json:"botId"`
 		Status int    `json:"status"` // 0禁用 1启用
-		UserID string `header:"Beaver-User-Id"`
 	}
 	UpdateOpenBotStatusRes {}
 )
 
 @server (
 	group: open
+	middleware: AdminAuth
 )
 service backend {
 	@handler GetOpenOAuthList

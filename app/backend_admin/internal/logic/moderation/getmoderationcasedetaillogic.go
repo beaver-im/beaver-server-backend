@@ -31,6 +31,7 @@ import (
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+
 	"gorm.io/gorm"
 )
 

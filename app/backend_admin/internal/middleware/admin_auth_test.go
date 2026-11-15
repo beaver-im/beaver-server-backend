@@ -26,35 +26,22 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"beaver/common/identity"
 	"beaver/utils/jwts"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/config"
 )
 
 const testSecret = "test-access-secret"
 
-func TestAdminAuthWhiteListPassThrough(t *testing.T) {
-	m := NewAdminAuthMiddleware(testSecret, []string{"/admin/backend/auth_public/v1/login"}, nil)
-
-	called := false
-	handler := m(func(w http.ResponseWriter, r *http.Request) {
-		called = true
-		w.WriteHeader(http.StatusOK)
-	})
-
-	req := httptest.NewRequest(http.MethodPost, "/admin/backend/auth_public/v1/login", nil)
-	rec := httptest.NewRecorder()
-	handler(rec, req)
-
-	if !called {
-		t.Fatal("白名单路径应直接放行")
-	}
-	if rec.Code != http.StatusOK {
-		t.Fatalf("白名单路径状态码 = %d, 期望 200", rec.Code)
-	}
+func newTestMiddleware() *AdminAuthMiddleware {
+	var c config.Config
+	c.Auth.AccessSecret = testSecret
+	return NewAdminAuthMiddleware(c)
 }
 
 func TestAdminAuthMissingToken(t *testing.T) {
-	m := NewAdminAuthMiddleware(testSecret, nil, nil)
-	handler := m(func(w http.ResponseWriter, r *http.Request) {
+	m := newTestMiddleware()
+	handler := m.Handle(func(w http.ResponseWriter, r *http.Request) {
 		t.Fatal("缺少令牌时不应进入业务处理")
 	})
 
@@ -68,8 +55,8 @@ func TestAdminAuthMissingToken(t *testing.T) {
 }
 
 func TestAdminAuthInvalidToken(t *testing.T) {
-	m := NewAdminAuthMiddleware(testSecret, nil, nil)
-	handler := m(func(w http.ResponseWriter, r *http.Request) {
+	m := newTestMiddleware()
+	handler := m.Handle(func(w http.ResponseWriter, r *http.Request) {
 		t.Fatal("令牌非法时不应进入业务处理")
 	})
 
@@ -83,17 +70,17 @@ func TestAdminAuthInvalidToken(t *testing.T) {
 	}
 }
 
-func TestAdminAuthValidTokenInjectsUserID(t *testing.T) {
+func TestAdminAuthValidTokenInjectsIdentity(t *testing.T) {
 	token, err := jwts.GenToken(jwts.JwtPayLoad{UserID: "admin_1", NickName: "root"}, testSecret, 3600)
 	if err != nil {
 		t.Fatalf("生成令牌失败: %v", err)
 	}
 
-	m := NewAdminAuthMiddleware(testSecret, nil, nil)
+	m := newTestMiddleware()
 
 	var gotUserID string
-	handler := m(func(w http.ResponseWriter, r *http.Request) {
-		gotUserID = r.Header.Get(UserIDHeader)
+	handler := m.Handle(func(w http.ResponseWriter, r *http.Request) {
+		gotUserID = identity.UserID(r.Context())
 		w.WriteHeader(http.StatusOK)
 	})
 
@@ -106,7 +93,7 @@ func TestAdminAuthValidTokenInjectsUserID(t *testing.T) {
 		t.Fatalf("状态码 = %d, 期望 200", rec.Code)
 	}
 	if gotUserID != "admin_1" {
-		t.Fatalf("%s = %q, 期望 admin_1", UserIDHeader, gotUserID)
+		t.Fatalf("identity.UserID = %q, 期望 admin_1", gotUserID)
 	}
 }
 
@@ -116,10 +103,10 @@ func TestAdminAuthTokenFromQuery(t *testing.T) {
 		t.Fatalf("生成令牌失败: %v", err)
 	}
 
-	m := NewAdminAuthMiddleware(testSecret, nil, nil)
+	m := newTestMiddleware()
 
 	called := false
-	handler := m(func(w http.ResponseWriter, r *http.Request) {
+	handler := m.Handle(func(w http.ResponseWriter, r *http.Request) {
 		called = true
 	})
 

@@ -22,6 +22,7 @@
 package moderation
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 	"strings"
@@ -73,6 +74,6 @@ func (l *CreateSensitiveWordLogic) CreateSensitiveWord(req *types.CreateSensitiv
 		return nil, errors.New("创建失败，可能已存在相同词条")
 	}
 
-	l.svcCtx.RecordOperation(req.UserID, "create_sensitive_word", "sensitive_word", word, 0, "新增敏感词", "success", "")
+	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "create_sensitive_word", "sensitive_word", word, 0, "新增敏感词", "success", "")
 	return &types.CreateSensitiveWordRes{ID: uint64(row.Id)}, nil
 }

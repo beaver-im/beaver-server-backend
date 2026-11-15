@@ -22,15 +22,17 @@
 package logic
 
 import (
+	"beaver/common/identity"
 	"context"
 	"errors"
 
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
-	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	server "github.com/wsrh8888/beaver-server-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 )
 
 type CreateEmojiPackageLogic struct {
@@ -50,7 +52,7 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 	if req.Title == "" {
 		return nil, errors.New("表情包名称不能为空")
 	}
-	if req.UserID == "" {
+	if identity.UserID(l.ctx) == "" {
 		return nil, errors.New("用户ID不能为空")
 	}
 
@@ -62,7 +64,7 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 	rpcRes, err := server.SaveEmojiPackage(l.ctx, nil, &servertype.SaveEmojiPackageReq{
 		Title:       req.Title,
 		CoverFile:   coverFile,
-		UserId:      req.UserID,
+		UserId:      identity.UserID(l.ctx),
 		Description: req.Description,
 		Type:        req.Type,
 	})
