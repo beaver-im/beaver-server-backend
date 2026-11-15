@@ -1,0 +1,92 @@
+Name: backend_admin
+Host: 0.0.0.0
+Port: 40000
+Log:
+  Encoding: json
+  TimeFormat: 2006-01-02T15:04:05
+  Level: info
+  Stat: false
+Timeout: 600000 # 10分钟超时，单位毫秒，文件上传需要更长的处理时间
+Auth:
+  AccessSecret: f81d1b2d8f69a503d848a2ad0b9908186bc435d36cf5a885c33491b51613240f38ff672700d60ffdf19466cc9a687620
+  AccessExpire: 3600
+Etcd: 127.0.0.1:2379
+Mysql:
+  DataSource: root:123456@tcp(127.0.0.1:3306)/beaver_backend?charset=utf8mb4&parseTime=True&loc=Local
+Redis:
+  Addr: 127.0.0.1:6379
+  Password: '123456'
+  DB: 0
+WhiteList:
+  - /admin/backend/auth_public/v1/login
+  - /admin/backend/auth_public/v1/authentication
+BlackList: []
+File:
+  WhiteList:
+    - png
+    - jpg
+    - jpeg
+    - gif
+    - webp
+    - mp4
+    - mp3
+    - pdf
+    - exe
+    - apk
+  BlackList:
+    - sh
+    - bat
+  MaxSize:
+    image: 2
+    video: 10
+    audio: 2
+    archive: 2
+    document: 2
+    unknown: 10
+    exe: 1024
+    apk: 512
+MaxBytes: 1073741824 # 1GB - go-zero HTTP服务器最大请求体大小
+Domain: "http://192.168.3.4:20800" # 对外访问域名，用于生成本地文件完整 URL（与 file_api 网关一致）
+# 本地存储配置
+Local:
+  UploadDir: ../../../static # 本地文件上传目录(相对路径，相对于程序运行目录)
+  ProjectName: beaver # 项目名称，用于文件路径前缀
+# 七牛云配置
+Qiniu:
+  ProjectName: beaver # 项目名称，用于文件路径前缀
+  AK: your_qiniu_access_key
+  SK: your_qiniu_secret_key
+  Bucket: your_qiniu_bucket_name
+  Domain: 'your_qiniu_domain'
+  ExpireTime: 3600 # 签名URL有效期, 单位：秒
+# A 主体核心能力 S2S 出站端点（datasync_api /internal/*，端口 21700）。
+# 跨团队必须走 API：backend_admin 对 user/chat/friend/group/auth/file/emoji/platform
+# 的全部依赖经 client_credentials 换票后调用，凭据须与 datasync_api 的 S2S.Clients 成对。
+Server:
+  BaseURL: http://127.0.0.1:21700
+  ClientID: beaver-backend
+  ClientSecret: s2s-dev-secret
+# S2S 出站立其它团队端点。经 client_credentials 换票后调对方网关的 /internal/* 接口，
+# BaseURL 指向对方网关，须与该团队自身的 S2S Secret/Clients 配置成对。
+# 端口与各团队实际监听端口对齐（circle_api=22100 / doc_api=22400 / moment_api=20900 /
+# open_api=21900 / ai_api=22200）。
+Circle:
+  BaseURL: http://127.0.0.1:22100
+  ClientID: beaver-server
+  ClientSecret: s2s-dev-secret
+Doc:
+  BaseURL: http://127.0.0.1:22400
+  ClientID: beaver-server
+  ClientSecret: s2s-dev-secret
+Moment:
+  BaseURL: http://127.0.0.1:20900
+  ClientID: beaver-server
+  ClientSecret: s2s-dev-secret
+Open:
+  BaseURL: http://127.0.0.1:21900
+  ClientID: beaver-server
+  ClientSecret: s2s-dev-secret
+Ai:
+  BaseURL: http://127.0.0.1:22200
+  ClientID: beaver-backend
+  ClientSecret: s2s-dev-secret
