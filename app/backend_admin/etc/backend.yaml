@@ -59,27 +59,21 @@ Qiniu:
   Bucket: your_qiniu_bucket_name
   Domain: 'your_qiniu_domain'
   ExpireTime: 3600 # 签名URL有效期, 单位：秒
-# A 主体（beaver-server）对外是一个整体：唯一入口 gateway_api，一套 S2S 凭据。
-# 队内拆进程 / etcd / 各业务端口不对外暴露，禁止在此配置按域直连地址。
-Server:
-  BaseURL: http://127.0.0.1:20800
-  ClientID: beaver-backend
-  ClientSecret: s2s-dev-secret
-
-# 其它团队（各自独立的产品整体）：各一个 BaseURL 与凭据，不与 A 主体混写。
+# RemoteProxy 是唯一的出站注册表：Beaver = A 主体 beaver-server 整体（唯一入口 gateway_api），
+# 其它团队各是独立的产品整体、并列登记；禁止把 A 主体按域拆成多个 BaseURL。
 RemoteProxy:
-  Circle:
+  Beaver:
+    BaseURL: http://127.0.0.1:20800
+    Auth: client_credentials
+    ClientID: beaver-backend
+    ClientSecret: s2s-dev-secret
+  Social:
     BaseURL: http://127.0.0.1:22100
     Auth: client_credentials
     ClientID: beaver-backend
     ClientSecret: s2s-dev-secret
   Doc:
     BaseURL: http://127.0.0.1:22400
-    Auth: client_credentials
-    ClientID: beaver-backend
-    ClientSecret: s2s-dev-secret
-  Moment:
-    BaseURL: http://127.0.0.1:20900
     Auth: client_credentials
     ClientID: beaver-backend
     ClientSecret: s2s-dev-secret

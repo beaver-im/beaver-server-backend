@@ -52,15 +52,20 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	// 出站 S2S：Load 灌域名，各 remote 包 Init 只灌凭据。
 	// logic 直接用包级函数（server.UserListInfo / ai.CreateAgentApp），svc 不持有任何客户端。
-	commonconfig.Load(c.Server, c.RemoteProxy)
-	server.Init(c.Server.ClientID, c.Server.ClientSecret)
+	// fail-closed：A 主体唯一入口没配就别启动，避免运行时把请求打到空地址。
+	if c.RemoteProxy.Beaver.BaseURL == "" {
+		panic("backend_admin RemoteProxy.Beaver.BaseURL 未配置（A 主体 gateway_api 唯一入口）")
+	}
+
+	commonconfig.Load(c.RemoteProxy)
+	server.Init(c.RemoteProxy.Beaver.ClientID, c.RemoteProxy.Beaver.ClientSecret)
 	aicli.Init(c.RemoteProxy.Ai.ClientID, c.RemoteProxy.Ai.ClientSecret)
 
 	// 装配跨仓对端的 S2S 出站客户端（域名与凭据来自本服务 yaml 的 RemoteProxy 段）：
 	// open=开放平台，moment=圈子动态，circle=圈子，doc=在线文档。
 	opencli.Init(c.RemoteProxy.Open.ClientID, c.RemoteProxy.Open.ClientSecret)
-	momentcli.Init(c.RemoteProxy.Moment.ClientID, c.RemoteProxy.Moment.ClientSecret)
-	circlecli.Init(c.RemoteProxy.Circle.ClientID, c.RemoteProxy.Circle.ClientSecret)
+	momentcli.Init(c.RemoteProxy.Social.ClientID, c.RemoteProxy.Social.ClientSecret)
+	circlecli.Init(c.RemoteProxy.Social.ClientID, c.RemoteProxy.Social.ClientSecret)
 	doccli.Init(c.RemoteProxy.Doc.ClientID, c.RemoteProxy.Doc.ClientSecret)
 
 	return &ServiceContext{
