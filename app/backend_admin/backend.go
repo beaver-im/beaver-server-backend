@@ -24,6 +24,7 @@ package main
 import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/config"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/handler"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/middleware"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/database"
 	"beaver/common/etcd"
@@ -49,10 +50,16 @@ func main() {
 		panic(fmt.Sprintf("beaver_backend 迁移失败: %v", err))
 	}
 
-	server := rest.MustNewServer(c.RestConf)
+	// CORS：管理端前端为独立域名，需要放行自定义头（Token / deviceId / Uuid）。
+	server := rest.MustNewServer(c.RestConf, rest.WithCors(), rest.WithCorsHeaders("Uuid", "Deviceid"))
 	defer server.Stop()
 
 	ctx := svc.NewServiceContext(c)
+
+	// 管理端鉴权收敛在本服务内：原独立网关（gateway_admin）已下线，
+	// 这里自行解析 JWT、校验登录态，并把管理员 ID 写入 Beaver-User-Id 头。
+	server.Use(middleware.NewAdminAuthMiddleware(c.Auth.AccessSecret, c.WhiteList, ctx.Redis))
+
 	handler.RegisterHandlers(server, ctx)
 
 	etcd.DeliveryAddress(c.Etcd, c.Name+"_admin", fmt.Sprintf("%s:%d", c.Host, c.Port))

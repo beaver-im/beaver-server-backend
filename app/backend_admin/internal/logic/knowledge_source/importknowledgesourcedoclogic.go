@@ -10,15 +10,16 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"errors"
 	"strings"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	doccli "beaver/remote/doc"
-	doctype "beaver/types/remote/doc"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	doccli "github.com/wsrh8888/beaver-backend/remote/doc"
+	doctype "github.com/wsrh8888/beaver-backend/types/remote/doc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -76,7 +77,7 @@ func (l *ImportKnowledgeSourceDocLogic) ImportKnowledgeSourceDoc(req *types.Impo
 			continue
 		}
 		// 2) 建立引用：platform 侧 ingest 会按 doc_id 自动拉取并索引源文档。
-		if _, createErr := l.svcCtx.AiRpc.CreateDocument(l.ctx, &platform.CreateDocumentReq{
+		if _, createErr := ai.CreateDocument(l.ctx, nil, &aitype.CreateDocumentReq{
 			CollectionId: collectionID,
 			DocType:      docType,
 			SourceType:   "doc",

@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -45,7 +46,7 @@ func NewGetEmojiListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetE
 // admin 职责：HTTP 入参校验与映射、运营筛选条件组装、响应字段适配前端协议。
 // RPC 职责：表情领域数据查询（ListEmojis），不与本接口 1:1。
 func (l *GetEmojiListLogic) GetEmojiList(req *types.GetEmojiListReq) (resp *types.GetEmojiListRes, err error) {
-	rpcRes, err := l.svcCtx.EmojiRpc.ListEmojis(l.ctx, &assettypes.ListEmojisReq{
+	rpcRes, err := server.ListEmojis(l.ctx, nil, &servertype.ListEmojisReq{
 		Page:      int32(req.Page),
 		PageSize:  int32(req.PageSize),
 		Title:     req.Title,

@@ -24,12 +24,13 @@ package agent
 import (
 	"context"
 	"errors"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type UpdateAgentCredentialLogic struct {
@@ -51,7 +52,7 @@ func (l *UpdateAgentCredentialLogic) UpdateAgentCredential(req *types.UpdateAgen
 	if req.CredentialID == "" {
 		return nil, errors.New("通道 ID 不能为空")
 	}
-	_, err = l.svcCtx.AiRpc.UpdateAgentCredential(l.ctx, &platform_rpc.UpdateAgentCredentialReq{
+	_, err = ai.UpdateAgentCredential(l.ctx, nil, &aitype.UpdateAgentCredentialReq{
 		CredentialId: req.CredentialID,
 		Name:         req.Name,
 		ModelService: req.ModelService,

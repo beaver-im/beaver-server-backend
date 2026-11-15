@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetFeedbackListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *G
 }
 
 func (l *GetFeedbackListLogic) GetFeedbackList(req *types.GetFeedbackListReq) (resp *types.GetFeedbackListRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.ListFeedback(l.ctx, &platform_rpc.ListFeedbackReq{
+	rpcRes, err := server.ListFeedback(l.ctx, nil, &servertype.ListFeedbackReq{
 		Page:     int32(req.Page),
 		PageSize: int32(req.Limit),
 		Status:   int32(req.Status),

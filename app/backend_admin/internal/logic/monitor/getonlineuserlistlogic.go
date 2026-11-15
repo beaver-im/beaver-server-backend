@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	"beaver/core/coreonline"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -63,9 +64,9 @@ func (l *GetOnlineUserListLogic) GetOnlineUserList(req *types.GetOnlineUserListR
 		userIDs = append(userIDs, user.UserID)
 	}
 
-	userMap := map[string]*accttypes.UserInfo{}
+	userMap := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		res, rpcErr := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs})
+		res, rpcErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs})
 		if rpcErr != nil {
 			l.logger.Error(model.LogMsg{
 				Text: "批量获取用户信息失败",

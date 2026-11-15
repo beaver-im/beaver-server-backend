@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -51,7 +52,7 @@ func (l *UnblockFriendUsersLogic) UnblockFriendUsers(req *types.UnblockFriendUse
 		return nil, errors.New("请选择要解除的黑名单记录")
 	}
 
-	_, err = l.svcCtx.FriendRpc.UpdateFriendBlocks(l.ctx, &relationtypes.UpdateFriendBlocksReq{
+	_, err = server.UpdateFriendBlocks(l.ctx, nil, &servertype.UpdateFriendBlocksReq{
 		BlockIds: req.Ids,
 		Action:   1,
 	})

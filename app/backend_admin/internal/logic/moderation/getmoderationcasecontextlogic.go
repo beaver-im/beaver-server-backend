@@ -28,12 +28,10 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	momentcli "beaver/remote/moment"
-	momenttype "beaver/types/remote/moment"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
+	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -88,7 +86,7 @@ func (l *GetModerationCaseContextLogic) GetModerationCaseContext(req *types.GetM
 		res.TargetGroup = l.loadGroup(c.TargetID)
 	}
 
-	reportRes, err := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{
+	reportRes, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
 		Page:       1,
 		PageSize:   20,
 		TargetType: int32(c.TargetType),
@@ -107,9 +105,9 @@ func (l *GetModerationCaseContextLogic) GetModerationCaseContext(req *types.GetM
 			seen[r.ReporterUserId] = struct{}{}
 			userIDs = append(userIDs, r.ReporterUserId)
 		}
-		users := map[string]*accttypes.UserInfo{}
+		users := map[string]*servertype.UserInfo{}
 		if len(userIDs) > 0 {
-			if uRes, uErr := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); uErr == nil && uRes != nil {
+			if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); uErr == nil && uRes != nil {
 				users = uRes.UserInfo
 			}
 		}
@@ -140,7 +138,7 @@ func (l *GetModerationCaseContextLogic) loadUser(userID string) *types.CaseConte
 	if userID == "" {
 		return nil
 	}
-	res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: []string{userID}})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{userID}})
 	if err != nil || res == nil {
 		return nil
 	}
@@ -160,7 +158,7 @@ func (l *GetModerationCaseContextLogic) loadMessage(messageID string) *types.Cas
 	if messageID == "" {
 		return nil
 	}
-	msgRes, err := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{
+	msgRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
 		MessageId:   messageID,
 		WithContent: true,
 		Page:        1,
@@ -172,7 +170,7 @@ func (l *GetModerationCaseContextLogic) loadMessage(messageID string) *types.Cas
 	m := msgRes.List[0]
 	sendName := ""
 	if m.SendUserId != "" {
-		if uRes, uErr := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: []string{m.SendUserId}}); uErr == nil && uRes != nil {
+		if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{m.SendUserId}}); uErr == nil && uRes != nil {
 			if u, ok := uRes.UserInfo[m.SendUserId]; ok && u != nil {
 				sendName = u.NickName
 			}
@@ -190,7 +188,7 @@ func (l *GetModerationCaseContextLogic) loadMessage(messageID string) *types.Cas
 }
 
 func (l *GetModerationCaseContextLogic) loadRecentMessages(conversationID string) []types.CaseContextMessage {
-	msgRes, err := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{
+	msgRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
 		ConversationId: conversationID,
 		WithContent:    true,
 		Order:          2,
@@ -213,9 +211,9 @@ func (l *GetModerationCaseContextLogic) loadRecentMessages(conversationID string
 		seen[m.SendUserId] = struct{}{}
 		userIDs = append(userIDs, m.SendUserId)
 	}
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		if uRes, uErr := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); uErr == nil && uRes != nil {
+		if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); uErr == nil && uRes != nil {
 			users = uRes.UserInfo
 		}
 	}
@@ -263,7 +261,7 @@ func (l *GetModerationCaseContextLogic) loadGroup(groupID string) *types.CaseCon
 	if groupID == "" {
 		return nil
 	}
-	res, err := l.svcCtx.GroupRpc.ListGroups(l.ctx, &relationtypes.ListGroupsReq{
+	res, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
 		GroupId:  groupID,
 		Page:     1,
 		PageSize: 1,

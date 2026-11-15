@@ -10,6 +10,7 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"errors"
 	"strings"
@@ -17,7 +18,7 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -59,7 +60,7 @@ func (l *RetrieveKnowledgeSourceLogic) RetrieveKnowledgeSource(req *types.Retrie
 		topK = backend_models.DefaultAgentKnowledgeSourceTopK
 	}
 
-	res, rpcErr := l.svcCtx.AiRpc.RetrieveCollection(l.ctx, &platform.RetrieveCollectionReq{
+	res, rpcErr := ai.RetrieveCollection(l.ctx, nil, &aitype.RetrieveCollectionReq{
 		CollectionId: collectionID,
 		Query:        query,
 		TopK:         int32(topK),

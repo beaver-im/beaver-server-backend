@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewAddArchitectureLogic(ctx context.Context, svcCtx *svc.ServiceContext) *A
 }
 
 func (l *AddArchitectureLogic) AddArchitecture(req *types.AddArchitectureReq) (resp *types.AddArchitectureRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.CreateArchitecture(l.ctx, &platform_rpc.CreateArchitectureReq{
+	rpcRes, err := server.CreateArchitecture(l.ctx, nil, &servertype.CreateArchitectureReq{
 		AppId:       req.AppID,
 		PlatformId:  uint32(req.PlatformID),
 		ArchId:      uint32(req.ArchID),

@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -48,7 +49,7 @@ func (l *DeleteUserLogic) DeleteUser(req *types.DeleteUserReq) (resp *types.Dele
 		return nil, errors.New("用户ID不能为空")
 	}
 
-	_, err = l.svcCtx.UserRpc.DeleteUsers(l.ctx, &accttypes.DeleteUsersReq{
+	_, err = server.DeleteUsers(l.ctx, nil, &servertype.DeleteUsersReq{
 		UserIds: []string{req.UserID},
 	})
 	if err != nil {

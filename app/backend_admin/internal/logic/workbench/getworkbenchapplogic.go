@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetWorkbenchAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *G
 }
 
 func (l *GetWorkbenchAppLogic) GetWorkbenchApp(req *types.GetWorkbenchAppReq) (*types.GetWorkbenchAppRes, error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.GetWorkbenchApp(l.ctx, &platform_rpc.GetWorkbenchAppReq{
+	rpcRes, err := server.GetWorkbenchApp(l.ctx, nil, &servertype.GetWorkbenchAppReq{
 		WorkbenchAppId: req.WorkbenchAppID,
 	})
 	if err != nil {

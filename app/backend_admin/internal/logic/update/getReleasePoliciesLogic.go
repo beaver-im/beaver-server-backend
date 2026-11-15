@@ -29,7 +29,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -49,7 +50,7 @@ func NewGetReleasePoliciesLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 }
 
 func (l *GetReleasePoliciesLogic) GetReleasePolicies(req *types.GetReleasePoliciesReq) (resp *types.GetReleasePoliciesRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.ListReleasePolicies(l.ctx, &platform_rpc.ListReleasePoliciesReq{
+	rpcRes, err := server.ListReleasePolicies(l.ctx, nil, &servertype.ListReleasePoliciesReq{
 		AppId: req.AppID,
 	})
 	if err != nil {

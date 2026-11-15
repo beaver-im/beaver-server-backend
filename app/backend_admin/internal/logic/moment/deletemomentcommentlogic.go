@@ -27,8 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	momentcli "beaver/remote/moment"
-	momenttype "beaver/types/remote/moment"
+	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )

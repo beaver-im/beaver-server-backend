@@ -22,8 +22,7 @@
 package config
 
 import (
-	"beaver/commonconfig"
-	"github.com/wsrh8888/beaver-backend/remote/server"
+	"github.com/wsrh8888/beaver-backend/commonconfig"
 	"github.com/zeromicro/go-zero/rest"
 )
 
@@ -46,18 +45,11 @@ type Config struct {
 		BlackList []string
 		MaxSize   map[string]float64 // 文件大小限制
 	}
-	// Server A 主体核心能力 S2S 出站端点（datasync_api /internal/*），跨团队必须走 API。
-	Server server.Config
-	// Ai AI 服务（beaver-ai 独立仓）S2S 端点。
-	Ai commonconfig.Endpoint
-	// Open 开放接口服务（beaver-open 独立仓）S2S 端点。
-	Open commonconfig.Endpoint
-	// Moment 圈子动态服务（beaver-server-social/app/moment）S2S 端点。
-	Moment commonconfig.Endpoint
-	// Circle 圈子服务（beaver-server-social/app/circle）S2S 端点。
-	Circle commonconfig.Endpoint
-	// Doc 在线文档服务（beaver-doc 独立仓）S2S 端点。
-	Doc commonconfig.Endpoint
+	// Server A 主体（beaver-server）唯一入口：gateway_api 地址 + 本团队一套 S2S 凭据。
+	// 队内多进程、etcd、各业务端口都不在此登记；remote/server 只基于 ServerUrl 拼 /api/... 路径。
+	Server commonconfig.Server `json:",optional"`
+	// RemoteProxy 只登记其它团队（各自独立的产品整体）的入口，A 主体不在此登记。
+	RemoteProxy commonconfig.RemoteProxy `json:",optional"`
 	Auth    struct {
 		AccessSecret string
 		AccessExpire int

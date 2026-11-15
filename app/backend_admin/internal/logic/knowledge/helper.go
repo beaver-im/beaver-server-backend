@@ -23,11 +23,11 @@ package knowledge
 
 import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 // toCollectionInfo 把 platform_rpc 集合项映射为后台 API 结构体。
-func toCollectionInfo(c *platform_rpc.KnowledgeCollectionItem) types.KnowledgeCollectionInfo {
+func toCollectionInfo(c *aitype.KnowledgeCollectionItem) types.KnowledgeCollectionInfo {
 	if c == nil {
 		return types.KnowledgeCollectionInfo{}
 	}
@@ -47,7 +47,7 @@ func toCollectionInfo(c *platform_rpc.KnowledgeCollectionItem) types.KnowledgeCo
 }
 
 // toDocumentInfo 把 platform_rpc 文档项映射为后台 API 结构体（不含正文）。
-func toDocumentInfo(d *platform_rpc.KnowledgeDocumentItem) types.KnowledgeDocumentInfo {
+func toDocumentInfo(d *aitype.KnowledgeDocumentItem) types.KnowledgeDocumentInfo {
 	if d == nil {
 		return types.KnowledgeDocumentInfo{}
 	}

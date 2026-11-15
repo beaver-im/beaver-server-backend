@@ -12,6 +12,7 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -24,7 +25,7 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 
@@ -100,7 +101,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 	if marshalErr != nil {
 		return marshalErr
 	}
-	listRes, listErr := svcCtx.AiRpc.ListAgentApps(ctx, &platform.ListAgentAppsReq{
+	listRes, listErr := ai.ListAgentApps(ctx, nil, &aitype.ListAgentAppsReq{
 		Scene:    scene,
 		Page:     1,
 		PageSize: 20,
@@ -110,7 +111,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 		return errors.New("同步检索配置失败")
 	}
 	if len(listRes.Apps) == 0 {
-		if _, createErr := svcCtx.AiRpc.CreateAgentApp(ctx, &platform.CreateAgentAppReq{
+		if _, createErr := ai.CreateAgentApp(ctx, nil, &aitype.CreateAgentAppReq{
 			Name:         scene,
 			Scene:        scene,
 			KnowledgeIds: string(payload),
@@ -121,7 +122,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 		}
 		return nil
 	}
-	if _, updateErr := svcCtx.AiRpc.UpdateAgentApp(ctx, &platform.UpdateAgentAppReq{
+	if _, updateErr := ai.UpdateAgentApp(ctx, nil, &aitype.UpdateAgentAppReq{
 		AppId:        listRes.Apps[0].AppId,
 		KnowledgeIds: string(payload),
 	}); updateErr != nil {
@@ -136,7 +137,7 @@ func collectionDocCount(ctx context.Context, svcCtx *svc.ServiceContext, logger 
 	if collectionID == "" {
 		return 0
 	}
-	res, rpcErr := svcCtx.AiRpc.ListDocuments(ctx, &platform.ListDocumentsReq{
+	res, rpcErr := ai.ListDocuments(ctx, nil, &aitype.ListDocumentsReq{
 		CollectionId: collectionID,
 		Page:         1,
 		PageSize:     1,

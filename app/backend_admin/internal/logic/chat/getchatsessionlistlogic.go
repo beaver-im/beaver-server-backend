@@ -28,8 +28,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -56,7 +56,7 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 		return nil, errors.New("请先选择或搜索用户")
 	}
 
-	rpcRes, err := l.svcCtx.ChatRpc.ListConversations(l.ctx, &chat_rpc.ListConversationsReq{
+	rpcRes, err := server.ListConversations(l.ctx, nil, &servertype.ListConversationsReq{
 		UserId:           req.UserID,
 		ConversationType: int32(req.ConversationType),
 		Page:             int32(req.Page),
@@ -70,7 +70,7 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 		return nil, err
 	}
 
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	for _, item := range rpcRes.List {
 		for _, uid := range item.ParticipantIds {
@@ -88,7 +88,7 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 		userIDs = append(userIDs, uid)
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

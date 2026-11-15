@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -46,7 +47,7 @@ func NewDeleteVersionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Del
 }
 
 func (l *DeleteVersionLogic) DeleteVersion(req *types.DeleteVersionReq) (resp *types.DeleteVersionRes, err error) {
-	_, err = l.svcCtx.PlatformRpc.DeleteVersion(l.ctx, &platform_rpc.DeleteVersionReq{
+	_, err = server.DeleteVersion(l.ctx, nil, &servertype.DeleteVersionReq{
 		VersionId: uint64(req.VersionID),
 	})
 	if err != nil {

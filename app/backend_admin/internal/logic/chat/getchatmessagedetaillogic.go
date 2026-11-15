@@ -27,8 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -48,7 +48,7 @@ func (l *GetChatMessageDetailLogic) GetChatMessageDetail(req *types.GetChatMessa
 		return nil, errors.New("消息ID不能为空")
 	}
 
-	rpcRes, err := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{
+	rpcRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
 		MessageId:   req.MessageID,
 		WithContent: true,
 		Page:        1,
@@ -68,7 +68,7 @@ func (l *GetChatMessageDetailLogic) GetChatMessageDetail(req *types.GetChatMessa
 	m := rpcRes.List[0]
 	sendName, sendAvatar := "", ""
 	if m.SendUserId != "" {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: []string{m.SendUserId}}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{m.SendUserId}}); err == nil && res != nil {
 			if u, ok := res.UserInfo[m.SendUserId]; ok && u != nil {
 				sendName, sendAvatar = u.NickName, u.Avatar
 			}

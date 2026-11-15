@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewHandleFeedbackLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ha
 }
 
 func (l *HandleFeedbackLogic) HandleFeedback(req *types.HandleFeedbackReq) (resp *types.HandleFeedbackRes, err error) {
-	_, err = l.svcCtx.PlatformRpc.HandleFeedback(l.ctx, &platform_rpc.HandleFeedbackReq{
+	_, err = server.HandleFeedback(l.ctx, nil, &servertype.HandleFeedbackReq{
 		Id:           uint64(req.Id),
 		Status:       int32(req.Status),
 		HandleResult: req.HandleResult,

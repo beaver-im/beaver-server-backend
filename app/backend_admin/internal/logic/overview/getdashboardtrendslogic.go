@@ -29,7 +29,8 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -150,7 +151,7 @@ func (l *GetDashboardTrendsLogic) countAuditOpsByDay(days []string, since time.T
 
 func (l *GetDashboardTrendsLogic) countReportsByDay(days []string, since time.Time) map[string]int64 {
 	counts := emptyCounts(days)
-	res, err := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{
+	res, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
 		Page: 1, PageSize: 500,
 	})
 	if err != nil {
@@ -175,7 +176,7 @@ func (l *GetDashboardTrendsLogic) countReportsByDay(days []string, since time.Ti
 
 func (l *GetDashboardTrendsLogic) countFeedbackByDay(days []string, since time.Time) map[string]int64 {
 	counts := emptyCounts(days)
-	res, err := l.svcCtx.PlatformRpc.ListFeedback(l.ctx, &platform_rpc.ListFeedbackReq{
+	res, err := server.ListFeedback(l.ctx, nil, &servertype.ListFeedbackReq{
 		Page: 1, PageSize: 500,
 	})
 	if err != nil {

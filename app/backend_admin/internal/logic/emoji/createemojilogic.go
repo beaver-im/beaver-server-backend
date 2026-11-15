@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -53,10 +54,10 @@ func (l *CreateEmojiLogic) CreateEmoji(req *types.CreateEmojiReq) (resp *types.C
 		return nil, errors.New("表情名称不能为空")
 	}
 
-	rpcRes, err := l.svcCtx.EmojiRpc.SaveEmoji(l.ctx, &assettypes.SaveEmojiReq{
+	rpcRes, err := server.SaveEmoji(l.ctx, nil, &servertype.SaveEmojiReq{
 		FileKey: req.FileUrl,
 		Title:   req.Title,
-		EmojiInfo: &assettypes.EmojiInfoMsg{
+		EmojiInfo: &servertype.EmojiInfoMsg{
 			Width:  int32(req.EmojiInfo.Width),
 			Height: int32(req.EmojiInfo.Height),
 		},

@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -55,7 +56,7 @@ func (l *RemoveEmojiFromPackageLogic) RemoveEmojiFromPackage(req *types.RemoveEm
 		return nil, errors.New("表情ID不能为空")
 	}
 
-	_, err = l.svcCtx.EmojiRpc.UpdateEmojiPackageContent(l.ctx, &assettypes.UpdateEmojiPackageContentReq{
+	_, err = server.UpdateEmojiPackageContent(l.ctx, nil, &servertype.UpdateEmojiPackageContentReq{
 		PackageId: req.PackageId,
 		Action:    emojiPackageContentActionRemove,
 		EmojiId:   req.EmojiId,

@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -47,7 +48,7 @@ func (l *UpdateGroupLogic) UpdateGroup(req *types.UpdateGroupReq) (resp *types.U
 		return nil, errors.New("群组ID不能为空")
 	}
 
-	rpcReq := &relationtypes.UpdateGroupReq{
+	rpcReq := &servertype.UpdateGroupReq{
 		Id:     uint64(req.Id),
 		Title:  req.Title,
 		Avatar: req.FileName,
@@ -57,7 +58,7 @@ func (l *UpdateGroupLogic) UpdateGroup(req *types.UpdateGroupReq) (resp *types.U
 	muteAll := req.MuteAll
 	rpcReq.MuteAll = &muteAll
 
-	_, err = l.svcCtx.GroupRpc.UpdateGroup(l.ctx, rpcReq)
+	_, err = server.UpdateGroup(l.ctx, nil, rpcReq)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "更新群组信息失败",

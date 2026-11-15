@@ -23,10 +23,10 @@ package agent
 
 import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
-func toAgentModelInfo(item *platform_rpc.AgentModelItem) types.AgentModelInfo {
+func toAgentModelInfo(item *aitype.AgentModelItem) types.AgentModelInfo {
 	if item == nil {
 		return types.AgentModelInfo{}
 	}

@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -51,7 +52,7 @@ func (l *RemoveGroupMemberLogic) RemoveGroupMember(req *types.RemoveGroupMemberR
 	}
 
 	for _, userID := range req.MemberIds {
-		if _, err = l.svcCtx.GroupRpc.RemoveGroupMember(l.ctx, &relationtypes.RemoveGroupMemberReq{
+		if _, err = server.RemoveGroupMember(l.ctx, nil, &servertype.RemoveGroupMemberReq{
 			GroupId: req.GroupId,
 			UserId:  userID,
 			Kick:    true,

@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewAddAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *AddAppLogi
 }
 
 func (l *AddAppLogic) AddApp(req *types.AddAppReq) (resp *types.AddAppRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.CreateApp(l.ctx, &platform_rpc.CreateAppReq{
+	rpcRes, err := server.CreateApp(l.ctx, nil, &servertype.CreateAppReq{
 		Name:        req.Name,
 		Description: req.Description,
 	})

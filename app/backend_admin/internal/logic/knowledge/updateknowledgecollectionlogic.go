@@ -22,11 +22,12 @@
 package knowledge
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewUpdateKnowledgeCollectionLogic(ctx context.Context, svcCtx *svc.ServiceC
 }
 
 func (l *UpdateKnowledgeCollectionLogic) UpdateKnowledgeCollection(req *types.UpdateKnowledgeCollectionReq) (resp *types.UpdateKnowledgeCollectionRes, err error) {
-	_, err = l.svcCtx.AiRpc.UpdateCollection(l.ctx, &platform_rpc.UpdateCollectionReq{
+	_, err = ai.UpdateCollection(l.ctx, nil, &aitype.UpdateCollectionReq{
 		CollectionId: req.CollectionID,
 		Name:         req.Name,
 		Kind:         req.Kind,

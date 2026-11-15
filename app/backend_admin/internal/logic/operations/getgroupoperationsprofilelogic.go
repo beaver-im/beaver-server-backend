@@ -29,10 +29,8 @@ import (
 	beaverlog "beaver/utils/beaverlog"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	"beaver/utils/beaverlog/model"
 )
 
@@ -51,7 +49,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 		return nil, errors.New("群组ID不能为空")
 	}
 
-	groupRes, err := l.svcCtx.GroupRpc.ListGroups(l.ctx, &relationtypes.ListGroupsReq{
+	groupRes, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
 		GroupId: req.GroupID, Page: 1, PageSize: 1,
 	})
 	if err != nil {
@@ -76,7 +74,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 		Reports:  []types.GroupOpsReportItem{},
 	}
 
-	memberRes, err := l.svcCtx.GroupRpc.ListGroupMembers(l.ctx, &relationtypes.ListGroupMembersReq{
+	memberRes, err := server.ListGroupMembers(l.ctx, nil, &servertype.ListGroupMembersReq{
 		GroupId: req.GroupID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
@@ -91,7 +89,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 
 	convIDs := []string{fmt.Sprintf("group_%s", req.GroupID), req.GroupID}
 	for _, convID := range convIDs {
-		msgRes, msgErr := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{
+		msgRes, msgErr := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
 			ConversationId: convID, Page: 1, PageSize: opsPreviewLimit, Order: 2,
 		})
 		if msgErr != nil || len(msgRes.List) == 0 {
@@ -102,7 +100,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 		break
 	}
 
-	reportRes, err := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{
+	reportRes, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
 		TargetType: 4, TargetId: req.GroupID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
@@ -118,7 +116,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 	return resp, nil
 }
 
-func (l *GetGroupOperationsProfileLogic) mapMembers(list []*relationtypes.GroupMemberItem) []types.GroupOpsMemberItem {
+func (l *GetGroupOperationsProfileLogic) mapMembers(list []*servertype.GroupMemberItem) []types.GroupOpsMemberItem {
 	userIDs := make([]string, 0, len(list))
 	seen := map[string]struct{}{}
 	for _, m := range list {
@@ -131,9 +129,9 @@ func (l *GetGroupOperationsProfileLogic) mapMembers(list []*relationtypes.GroupM
 		seen[m.UserId] = struct{}{}
 		userIDs = append(userIDs, m.UserId)
 	}
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -151,7 +149,7 @@ func (l *GetGroupOperationsProfileLogic) mapMembers(list []*relationtypes.GroupM
 	return out
 }
 
-func (l *GetGroupOperationsProfileLogic) mapMessages(list []*chat_rpc.ChatMessageItem) []types.GroupOpsMessageItem {
+func (l *GetGroupOperationsProfileLogic) mapMessages(list []*servertype.ChatMessageItem) []types.GroupOpsMessageItem {
 	userIDs := make([]string, 0, len(list))
 	seen := map[string]struct{}{}
 	for _, m := range list {
@@ -164,9 +162,9 @@ func (l *GetGroupOperationsProfileLogic) mapMessages(list []*chat_rpc.ChatMessag
 		seen[m.SendUserId] = struct{}{}
 		userIDs = append(userIDs, m.SendUserId)
 	}
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -185,7 +183,7 @@ func (l *GetGroupOperationsProfileLogic) mapMessages(list []*chat_rpc.ChatMessag
 	return out
 }
 
-func (l *GetGroupOperationsProfileLogic) mapGroupReports(list []*platform_rpc.ContentReportItem) []types.GroupOpsReportItem {
+func (l *GetGroupOperationsProfileLogic) mapGroupReports(list []*servertype.ContentReportItem) []types.GroupOpsReportItem {
 	reporterIDs := make([]string, 0, len(list))
 	seen := map[string]struct{}{}
 	for _, r := range list {
@@ -198,9 +196,9 @@ func (l *GetGroupOperationsProfileLogic) mapGroupReports(list []*platform_rpc.Co
 		seen[r.ReporterUserId] = struct{}{}
 		reporterIDs = append(reporterIDs, r.ReporterUserId)
 	}
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	if len(reporterIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: reporterIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: reporterIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

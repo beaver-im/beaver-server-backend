@@ -11,11 +11,11 @@ package agent
 
 import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
-// toAgentAppInfo platform_rpc.AgentAppItem → 后台 types.AgentAppInfo
-func toAgentAppInfo(a *platform_rpc.AgentAppItem) types.AgentAppInfo {
+// toAgentAppInfo aitype.AgentAppItem → 后台 types.AgentAppInfo
+func toAgentAppInfo(a *aitype.AgentAppItem) types.AgentAppInfo {
 	return types.AgentAppInfo{
 		AppID:            a.AppId,
 		Name:             a.Name,
@@ -35,8 +35,8 @@ func toAgentAppInfo(a *platform_rpc.AgentAppItem) types.AgentAppInfo {
 	}
 }
 
-// toAgentToolInfo platform_rpc.AgentToolItem → 后台 types.AgentToolInfo
-func toAgentToolInfo(t *platform_rpc.AgentToolItem) types.AgentToolInfo {
+// toAgentToolInfo aitype.AgentToolItem → 后台 types.AgentToolInfo
+func toAgentToolInfo(t *aitype.AgentToolItem) types.AgentToolInfo {
 	return types.AgentToolInfo{
 		ToolID:      t.ToolId,
 		Name:        t.Name,
@@ -51,8 +51,8 @@ func toAgentToolInfo(t *platform_rpc.AgentToolItem) types.AgentToolInfo {
 	}
 }
 
-// toAgentMcpServerInfo platform_rpc.AgentMcpServerItem → 后台 types.AgentMcpServerInfo
-func toAgentMcpServerInfo(s *platform_rpc.AgentMcpServerItem) types.AgentMcpServerInfo {
+// toAgentMcpServerInfo aitype.AgentMcpServerItem → 后台 types.AgentMcpServerInfo
+func toAgentMcpServerInfo(s *aitype.AgentMcpServerItem) types.AgentMcpServerInfo {
 	return types.AgentMcpServerInfo{
 		McpServerID: s.McpServerId,
 		Name:        s.Name,

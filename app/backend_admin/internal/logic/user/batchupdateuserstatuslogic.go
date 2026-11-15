@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -54,7 +55,7 @@ func (l *BatchUpdateUserStatusLogic) BatchUpdateUserStatus(req *types.BatchUpdat
 	}
 
 	status := int32(req.Status)
-	_, err = l.svcCtx.UserRpc.UpdateUsersStatus(l.ctx, &accttypes.UpdateUsersStatusReq{
+	_, err = server.UpdateUsersStatus(l.ctx, nil, &servertype.UpdateUsersStatusReq{
 		UserIds: req.Ids,
 		Status:  status,
 	})

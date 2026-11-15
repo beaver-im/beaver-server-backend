@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *UpdateEmojiPackageLogic) UpdateEmojiPackage(req *types.UpdateEmojiPacka
 		return nil, errors.New("表情包ID不能为空")
 	}
 
-	rpcReq := &assettypes.SaveEmojiPackageReq{PackageId: req.PackageId}
+	rpcReq := &servertype.SaveEmojiPackageReq{PackageId: req.PackageId}
 	if req.Title != nil {
 		rpcReq.PatchTitle = req.Title
 	}
@@ -68,7 +69,7 @@ func (l *UpdateEmojiPackageLogic) UpdateEmojiPackage(req *types.UpdateEmojiPacka
 		rpcReq.PatchStatus = &status
 	}
 
-	_, err = l.svcCtx.EmojiRpc.SaveEmojiPackage(l.ctx, rpcReq)
+	_, err = server.SaveEmojiPackage(l.ctx, nil, rpcReq)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "更新表情包失败",

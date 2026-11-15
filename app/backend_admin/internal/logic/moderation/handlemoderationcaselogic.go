@@ -31,7 +31,8 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 	"gorm.io/gorm"
@@ -101,7 +102,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 	}
 
 	if req.Status == backend_models.CaseStatusResolved || req.Status == backend_models.CaseStatusRejected {
-		reportRes, listErr := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{
+		reportRes, listErr := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
 			Page:       1,
 			PageSize:   100,
 			TargetType: int32(c.TargetType),
@@ -119,7 +120,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 				if req.Status == backend_models.CaseStatusRejected {
 					action = 2
 				}
-				_, err := l.svcCtx.PlatformRpc.UpdateContentReports(l.ctx, &platform_rpc.UpdateContentReportsReq{
+				_, err := server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
 					Ids:          ids,
 					Action:       action,
 					HandlerId:    req.UserID,

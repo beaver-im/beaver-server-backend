@@ -11,12 +11,13 @@ package agent
 
 import (
 	"context"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type GetAgentAppLogic struct {
@@ -30,7 +31,7 @@ func NewGetAgentAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetAg
 }
 
 func (l *GetAgentAppLogic) GetAgentApp(req *types.GetAgentAppReq) (resp *types.GetAgentAppRes, err error) {
-	rpcRes, err := l.svcCtx.AiRpc.GetAgentApp(l.ctx, &platform_rpc.GetAgentAppReq{
+	rpcRes, err := ai.GetAgentApp(l.ctx, nil, &aitype.GetAgentAppReq{
 		AppId: req.AppID,
 		Scene: req.Scene,
 	})

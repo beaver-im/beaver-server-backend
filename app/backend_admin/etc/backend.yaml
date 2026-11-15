@@ -59,34 +59,37 @@ Qiniu:
   Bucket: your_qiniu_bucket_name
   Domain: 'your_qiniu_domain'
   ExpireTime: 3600 # 签名URL有效期, 单位：秒
-# A 主体核心能力 S2S 出站端点（datasync_api /internal/*，端口 21700）。
-# 跨团队必须走 API：backend_admin 对 user/chat/friend/group/auth/file/emoji/platform
-# 的全部依赖经 client_credentials 换票后调用，凭据须与 datasync_api 的 S2S.Clients 成对。
+# A 主体（beaver-server）对外是一个整体：唯一入口 gateway_api，一套 S2S 凭据。
+# 队内拆进程 / etcd / 各业务端口不对外暴露，禁止在此配置按域直连地址。
 Server:
-  BaseURL: http://127.0.0.1:21700
+  BaseURL: http://127.0.0.1:20800
   ClientID: beaver-backend
   ClientSecret: s2s-dev-secret
-# S2S 出站立其它团队端点。经 client_credentials 换票后调对方网关的 /internal/* 接口，
-# BaseURL 指向对方网关，须与该团队自身的 S2S Secret/Clients 配置成对。
-# 端口与各团队实际监听端口对齐（circle_api=22100 / doc_api=22400 / moment_api=20900 /
-# open_api=21900 / ai_api=22200）。
-Circle:
-  BaseURL: http://127.0.0.1:22100
-  ClientID: beaver-server
-  ClientSecret: s2s-dev-secret
-Doc:
-  BaseURL: http://127.0.0.1:22400
-  ClientID: beaver-server
-  ClientSecret: s2s-dev-secret
-Moment:
-  BaseURL: http://127.0.0.1:20900
-  ClientID: beaver-server
-  ClientSecret: s2s-dev-secret
-Open:
-  BaseURL: http://127.0.0.1:21900
-  ClientID: beaver-server
-  ClientSecret: s2s-dev-secret
-Ai:
-  BaseURL: http://127.0.0.1:22200
-  ClientID: beaver-backend
-  ClientSecret: s2s-dev-secret
+
+# 其它团队（各自独立的产品整体）：各一个 BaseURL 与凭据，不与 A 主体混写。
+RemoteProxy:
+  Circle:
+    BaseURL: http://127.0.0.1:22100
+    Auth: client_credentials
+    ClientID: beaver-backend
+    ClientSecret: s2s-dev-secret
+  Doc:
+    BaseURL: http://127.0.0.1:22400
+    Auth: client_credentials
+    ClientID: beaver-backend
+    ClientSecret: s2s-dev-secret
+  Moment:
+    BaseURL: http://127.0.0.1:20900
+    Auth: client_credentials
+    ClientID: beaver-backend
+    ClientSecret: s2s-dev-secret
+  Open:
+    BaseURL: http://127.0.0.1:21900
+    Auth: client_credentials
+    ClientID: beaver-backend
+    ClientSecret: s2s-dev-secret
+  Ai:
+    BaseURL: http://127.0.0.1:22200
+    Auth: client_credentials
+    ClientID: beaver-backend
+    ClientSecret: s2s-dev-secret

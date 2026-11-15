@@ -22,10 +22,10 @@
 package handler
 
 import (
+	"beaver/common/response"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/logic/file"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/common/response"
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"

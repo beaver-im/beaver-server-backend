@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -52,7 +53,7 @@ func (l *DeleteFriendLogic) DeleteFriend(req *types.DeleteFriendReq) (resp *type
 		return nil, errors.New("好友关系ID不能为空")
 	}
 
-	_, err = l.svcCtx.FriendRpc.UpdateFriends(l.ctx, &relationtypes.UpdateFriendsReq{
+	_, err = server.UpdateFriends(l.ctx, nil, &servertype.UpdateFriendsReq{
 		RelationIds: []string{req.FriendID},
 		Action:      friendActionHardDelete,
 	})

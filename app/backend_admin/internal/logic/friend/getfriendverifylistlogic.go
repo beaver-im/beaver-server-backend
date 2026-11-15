@@ -26,8 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -46,7 +46,7 @@ func NewGetFriendVerifyListLogic(ctx context.Context, svcCtx *svc.ServiceContext
 // admin 职责：运营筛选条件映射、UserRpc 批量组装双方昵称。
 // RPC 职责：ListFriendVerifies 领域查询。
 func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerifyListReq) (resp *types.GetFriendVerifyListRes, err error) {
-	rpcRes, err := l.svcCtx.FriendRpc.ListFriendVerifies(l.ctx, &relationtypes.ListFriendVerifiesReq{
+	rpcRes, err := server.ListFriendVerifies(l.ctx, nil, &servertype.ListFriendVerifiesReq{
 		Page:       int32(req.Page),
 		PageSize:   int32(req.PageSize),
 		SendUserId: req.SendUserId,
@@ -64,7 +64,7 @@ func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerif
 		return nil, err
 	}
 
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List)*2)
 	for _, v := range rpcRes.List {
@@ -80,7 +80,7 @@ func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerif
 		}
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

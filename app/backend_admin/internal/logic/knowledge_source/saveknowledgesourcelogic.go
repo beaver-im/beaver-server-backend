@@ -10,6 +10,7 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"errors"
 	"strings"
@@ -17,7 +18,7 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -55,7 +56,7 @@ func (l *SaveKnowledgeSourceLogic) SaveKnowledgeSource(req *types.SaveKnowledgeS
 			topK = backend_models.DefaultAgentKnowledgeSourceTopK
 		}
 		// 新建知识源时同步建一个 platform 索引集合，文档引用（在线文档 / 本地文件）都挂在这个集合上。
-		collRes, collErr := l.svcCtx.AiRpc.CreateCollection(l.ctx, &platform.CreateCollectionReq{
+		collRes, collErr := ai.CreateCollection(l.ctx, nil, &aitype.CreateCollectionReq{
 			Name:        name,
 			Kind:        "agent_knowledge_source",
 			AclMode:     "internal",

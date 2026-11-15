@@ -25,7 +25,8 @@ import (
 	"context"
 	"errors"
 
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	beaverlog "beaver/utils/beaverlog"
@@ -53,7 +54,7 @@ func (l *ResetUserPasswordLogic) ResetUserPassword(req *types.ResetUserPasswordR
 		return nil, errors.New("新密码不能为空")
 	}
 
-	_, err = l.svcCtx.AuthRpc.ResetPassword(l.ctx, &accttypes.ResetPasswordReq{
+	_, err = server.ResetPassword(l.ctx, nil, &servertype.ResetPasswordReq{
 		UserId:      req.UserID,
 		NewPassword: req.NewPassword,
 	})

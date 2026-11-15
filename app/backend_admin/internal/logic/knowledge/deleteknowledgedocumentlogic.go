@@ -22,11 +22,12 @@
 package knowledge
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewDeleteKnowledgeDocumentLogic(ctx context.Context, svcCtx *svc.ServiceCon
 }
 
 func (l *DeleteKnowledgeDocumentLogic) DeleteKnowledgeDocument(req *types.DeleteKnowledgeDocumentReq) (resp *types.DeleteKnowledgeDocumentRes, err error) {
-	_, err = l.svcCtx.AiRpc.DeleteDocument(l.ctx, &platform_rpc.DeleteDocumentReq{
+	_, err = ai.DeleteDocument(l.ctx, nil, &aitype.DeleteDocumentReq{
 		DocumentId: req.DocumentID,
 	})
 	if err != nil {

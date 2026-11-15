@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetFeedbackDetailLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 }
 
 func (l *GetFeedbackDetailLogic) GetFeedbackDetail(req *types.GetFeedbackDetailReq) (resp *types.GetFeedbackDetailRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.GetFeedback(l.ctx, &platform_rpc.GetFeedbackReq{Id: uint64(req.Id)})
+	rpcRes, err := server.GetFeedback(l.ctx, nil, &servertype.GetFeedbackReq{Id: uint64(req.Id)})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取反馈详情失败",

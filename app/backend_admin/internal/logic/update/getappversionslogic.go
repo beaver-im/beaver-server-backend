@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetAppVersionsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetAppVersionsLogic) GetAppVersions(req *types.GetAppVersionsReq) (resp *types.GetAppVersionsRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.ListAppVersions(l.ctx, &platform_rpc.ListAppVersionsReq{
+	rpcRes, err := server.ListAppVersions(l.ctx, nil, &servertype.ListAppVersionsReq{
 		AppId:    req.AppID,
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),

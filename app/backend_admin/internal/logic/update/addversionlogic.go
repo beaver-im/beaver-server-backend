@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewAddVersionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *AddVer
 }
 
 func (l *AddVersionLogic) AddVersion(req *types.AddVersionReq) (resp *types.AddVersionRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.CreateVersion(l.ctx, &platform_rpc.CreateVersionReq{
+	rpcRes, err := server.CreateVersion(l.ctx, nil, &servertype.CreateVersionReq{
 		ArchitectureId: uint64(req.ArchitectureID),
 		Version:        req.Version,
 		FileUrl:        req.FileUrl,

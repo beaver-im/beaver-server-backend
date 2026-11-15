@@ -11,12 +11,13 @@ package agent
 
 import (
 	"context"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type GetAgentToolLogic struct {
@@ -30,7 +31,7 @@ func NewGetAgentToolLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetA
 }
 
 func (l *GetAgentToolLogic) GetAgentTool(req *types.GetAgentToolReq) (resp *types.GetAgentToolRes, err error) {
-	rpcRes, err := l.svcCtx.AiRpc.GetAgentTool(l.ctx, &platform_rpc.GetAgentToolReq{
+	rpcRes, err := ai.GetAgentTool(l.ctx, nil, &aitype.GetAgentToolReq{
 		ToolId: req.ToolID,
 	})
 	if err != nil {

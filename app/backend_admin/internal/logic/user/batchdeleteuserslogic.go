@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *BatchDeleteUsersLogic) BatchDeleteUsers(req *types.BatchDeleteUsersReq)
 		return nil, errors.New("请选择要删除的用户")
 	}
 
-	_, err = l.svcCtx.UserRpc.DeleteUsers(l.ctx, &accttypes.DeleteUsersReq{
+	_, err = server.DeleteUsers(l.ctx, nil, &servertype.DeleteUsersReq{
 		UserIds: req.Ids,
 	})
 	if err != nil {

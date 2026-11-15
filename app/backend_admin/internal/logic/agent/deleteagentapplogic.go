@@ -11,12 +11,13 @@ package agent
 
 import (
 	"context"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type DeleteAgentAppLogic struct {
@@ -30,7 +31,7 @@ func NewDeleteAgentAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *De
 }
 
 func (l *DeleteAgentAppLogic) DeleteAgentApp(req *types.DeleteAgentAppReq) (resp *types.DeleteAgentAppRes, err error) {
-	_, err = l.svcCtx.AiRpc.DeleteAgentApp(l.ctx, &platform_rpc.DeleteAgentAppReq{
+	_, err = ai.DeleteAgentApp(l.ctx, nil, &aitype.DeleteAgentAppReq{
 		AppId: req.AppID,
 	})
 	if err != nil {

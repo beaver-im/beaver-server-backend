@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *GetUserDetailLogic) GetUserDetail(req *types.GetUserDetailReq) (resp *t
 		return nil, errors.New("用户ID不能为空")
 	}
 
-	rpcRes, err := l.svcCtx.UserRpc.ListUsers(l.ctx, &accttypes.ListUsersReq{UserId: req.UserID})
+	rpcRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{UserId: req.UserID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取用户详情失败",

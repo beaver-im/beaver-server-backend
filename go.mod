@@ -140,9 +140,7 @@ require (
 
 replace beaver => ../../beaver-server
 
-replace github.com/wsrh8888/beaver-ai => ../beaver-ai/server
 
 require (
 	beaver v0.0.0
-	github.com/wsrh8888/beaver-ai v0.0.0
 )

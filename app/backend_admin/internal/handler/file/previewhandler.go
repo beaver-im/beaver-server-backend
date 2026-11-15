@@ -22,20 +22,18 @@
 package handler
 
 import (
+	"beaver/common/response"
+	"fmt"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
-	"beaver/common/response"
-	"errors"
-	"fmt"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
 	"net/http"
 	"time"
 
 	"github.com/qiniu/go-sdk/v7/auth/qbox"
 	"github.com/qiniu/go-sdk/v7/storage"
 	"github.com/zeromicro/go-zero/rest/httpx"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 )
 
 func PreviewHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
@@ -47,14 +45,11 @@ func PreviewHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 			return
 		}
 
-		fileDetail, err := svcCtx.FileRpc.GetFileDetail(r.Context(), &assettypes.GetFileDetailReq{
+		fileDetail, err := server.GetFileDetail(r.Context(), nil, &servertype.GetFileDetailReq{
 			FileKey: req.FileName,
 		})
 		if err != nil {
-			if st, ok := status.FromError(err); ok && st.Code() == codes.NotFound {
-				response.Response(r, w, nil, errors.New("图片不存在"))
-				return
-			}
+			// 出站是 HTTP S2S，错误里没有 gRPC status；对端查不到就是一个普通业务错误。
 			response.Response(r, w, nil, err)
 			return
 		}

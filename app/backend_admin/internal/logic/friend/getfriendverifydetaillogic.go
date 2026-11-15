@@ -27,8 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -51,7 +51,7 @@ func (l *GetFriendVerifyDetailLogic) GetFriendVerifyDetail(req *types.GetFriendV
 		return nil, errors.New("验证记录ID不能为空")
 	}
 
-	rpcRes, err := l.svcCtx.FriendRpc.ListFriendVerifies(l.ctx, &relationtypes.ListFriendVerifiesReq{
+	rpcRes, err := server.ListFriendVerifies(l.ctx, nil, &servertype.ListFriendVerifiesReq{
 		VerifyId: req.VerifyID,
 	})
 	if err != nil {
@@ -66,8 +66,8 @@ func (l *GetFriendVerifyDetailLogic) GetFriendVerifyDetail(req *types.GetFriendV
 	}
 
 	v := rpcRes.List[0]
-	users := map[string]*accttypes.UserInfo{}
-	if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: []string{v.SendUserId, v.RevUserId}}); err == nil && res != nil {
+	users := map[string]*servertype.UserInfo{}
+	if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{v.SendUserId, v.RevUserId}}); err == nil && res != nil {
 		users = res.UserInfo
 	}
 

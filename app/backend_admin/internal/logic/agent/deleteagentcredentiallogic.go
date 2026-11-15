@@ -24,12 +24,13 @@ package agent
 import (
 	"context"
 	"errors"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type DeleteAgentCredentialLogic struct {
@@ -51,7 +52,7 @@ func (l *DeleteAgentCredentialLogic) DeleteAgentCredential(req *types.DeleteAgen
 	if req.CredentialID == "" {
 		return nil, errors.New("通道 ID 不能为空")
 	}
-	_, err = l.svcCtx.AiRpc.DeleteAgentCredential(l.ctx, &platform_rpc.DeleteAgentCredentialReq{
+	_, err = ai.DeleteAgentCredential(l.ctx, nil, &aitype.DeleteAgentCredentialReq{
 		CredentialId: req.CredentialID,
 	})
 	if err != nil {

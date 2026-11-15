@@ -22,11 +22,12 @@
 package knowledge
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetKnowledgeDocumentListLogic(ctx context.Context, svcCtx *svc.ServiceCo
 }
 
 func (l *GetKnowledgeDocumentListLogic) GetKnowledgeDocumentList(req *types.GetKnowledgeDocumentListReq) (resp *types.GetKnowledgeDocumentListRes, err error) {
-	rpcRes, err := l.svcCtx.AiRpc.ListDocuments(l.ctx, &platform_rpc.ListDocumentsReq{
+	rpcRes, err := ai.ListDocuments(l.ctx, nil, &aitype.ListDocumentsReq{
 		CollectionId: req.CollectionID,
 		IndexStatus:  req.IndexStatus,
 		Status:       int32(req.Status),

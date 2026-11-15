@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -47,7 +48,7 @@ func (l *DeleteMessagesByTypeLogic) DeleteMessagesByType(req *types.DeleteMessag
 		return nil, errors.New("消息类型不能为空")
 	}
 
-	rpcRes, err := l.svcCtx.ChatRpc.UpdateChatMessages(l.ctx, &chat_rpc.UpdateChatMessagesReq{
+	rpcRes, err := server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
 		ConversationId: req.ConversationID,
 		MsgType:        int32(req.MsgType),
 		StartTime:      req.StartTime,

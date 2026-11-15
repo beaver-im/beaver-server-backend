@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -51,7 +52,7 @@ func (l *MuteGroupMemberLogic) MuteGroupMember(req *types.MuteGroupMemberReq) (r
 	}
 
 	minutes := int32(req.ProhibitionTime)
-	_, err = l.svcCtx.GroupRpc.UpdateGroupMember(l.ctx, &relationtypes.UpdateGroupMemberReq{
+	_, err = server.UpdateGroupMember(l.ctx, nil, &servertype.UpdateGroupMemberReq{
 		Id:          uint64(req.Id),
 		MuteMinutes: &minutes,
 	})

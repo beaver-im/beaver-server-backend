@@ -24,12 +24,13 @@ package agent
 import (
 	"context"
 	"errors"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type CreateAgentModelLogic struct {
@@ -52,7 +53,7 @@ func (l *CreateAgentModelLogic) CreateAgentModel(req *types.CreateAgentModelReq)
 	if req.CredentialID == "" {
 		return nil, errors.New("请先选择接入通道")
 	}
-	rpcRes, err := l.svcCtx.AiRpc.CreateAgentModel(l.ctx, &platform_rpc.CreateAgentModelReq{
+	rpcRes, err := ai.CreateAgentModel(l.ctx, nil, &aitype.CreateAgentModelReq{
 		Name:             req.Name,
 		Source:           req.Source,
 		UserId:           req.UserID,

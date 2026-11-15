@@ -25,10 +25,11 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"strings"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 // validateKnowledgeBindings 保存 AgentApp 时校验其 knowledge_ids 绑定：
@@ -49,11 +50,11 @@ func validateKnowledgeBindings(ctx context.Context, svcCtx *svc.ServiceContext, 
 		if id == "" {
 			continue
 		}
-		res, err := svcCtx.AiRpc.GetCollection(ctx, &platform_rpc.GetCollectionReq{CollectionId: id})
+		res, err := ai.GetCollection(ctx, nil, &aitype.GetCollectionReq{CollectionId: id})
 		if err != nil {
 			return fmt.Errorf("校验知识库绑定失败 %s: %w", id, err)
 		}
-		if res.GetCollection() == nil || res.GetCollection().GetCollectionId() == "" {
+		if res.Collection == nil || res.Collection.CollectionId == "" {
 			return fmt.Errorf("知识库集合不存在: %s", id)
 		}
 	}

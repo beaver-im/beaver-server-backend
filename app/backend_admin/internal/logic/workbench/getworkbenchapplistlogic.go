@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetWorkbenchAppListLogic(ctx context.Context, svcCtx *svc.ServiceContext
 }
 
 func (l *GetWorkbenchAppListLogic) GetWorkbenchAppList(req *types.GetWorkbenchAppListReq) (*types.GetWorkbenchAppListRes, error) {
-	in := &platform_rpc.ListWorkbenchAppsReq{
+	in := &servertype.ListWorkbenchAppsReq{
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 		Status:   int32(req.Status),
@@ -53,7 +54,7 @@ func (l *GetWorkbenchAppListLogic) GetWorkbenchAppList(req *types.GetWorkbenchAp
 		in.Category = &v
 	}
 
-	rpcRes, err := l.svcCtx.PlatformRpc.ListWorkbenchApps(l.ctx, in)
+	rpcRes, err := server.ListWorkbenchApps(l.ctx, nil, in)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取工作台应用列表失败",

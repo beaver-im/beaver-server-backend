@@ -27,12 +27,10 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	momentcli "beaver/remote/moment"
-	momenttype "beaver/types/remote/moment"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
+	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
 	"beaver/core/coreonline"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -68,7 +66,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	resp = &types.GetDashboardOverviewRes{}
 
 	resp.UserTotal = countRPC(l, "用户", func() (int64, error) {
-		res, err := l.svcCtx.UserRpc.ListUsers(l.ctx, &accttypes.ListUsersReq{Page: 1, PageSize: 1})
+		res, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{Page: 1, PageSize: 1})
 		if err != nil {
 			return 0, err
 		}
@@ -76,7 +74,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	})
 
 	resp.GroupTotal = countRPC(l, "群组", func() (int64, error) {
-		res, err := l.svcCtx.GroupRpc.ListGroups(l.ctx, &relationtypes.ListGroupsReq{Page: 1, PageSize: 1})
+		res, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{Page: 1, PageSize: 1})
 		if err != nil {
 			return 0, err
 		}
@@ -84,7 +82,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	})
 
 	resp.FriendTotal = countRPC(l, "好友", func() (int64, error) {
-		res, err := l.svcCtx.FriendRpc.ListFriends(l.ctx, &relationtypes.ListFriendsReq{Page: 1, PageSize: 1})
+		res, err := server.ListFriends(l.ctx, nil, &servertype.ListFriendsReq{Page: 1, PageSize: 1})
 		if err != nil {
 			return 0, err
 		}
@@ -92,7 +90,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	})
 
 	resp.MessageTotal = countRPC(l, "消息", func() (int64, error) {
-		res, err := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{Page: 1, PageSize: 1})
+		res, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{Page: 1, PageSize: 1})
 		if err != nil {
 			return 0, err
 		}
@@ -108,7 +106,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	})
 
 	resp.BlockTotal = countRPC(l, "黑名单", func() (int64, error) {
-		res, err := l.svcCtx.FriendRpc.ListFriendBlocks(l.ctx, &relationtypes.ListFriendBlocksReq{Page: 1, PageSize: 1})
+		res, err := server.ListFriendBlocks(l.ctx, nil, &servertype.ListFriendBlocksReq{Page: 1, PageSize: 1})
 		if err != nil {
 			return 0, err
 		}
@@ -116,7 +114,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	})
 
 	resp.PendingFeedbackCount = countRPC(l, "待处理反馈", func() (int64, error) {
-		res, err := l.svcCtx.PlatformRpc.ListFeedback(l.ctx, &platform_rpc.ListFeedbackReq{Page: 1, PageSize: 1, Status: 1})
+		res, err := server.ListFeedback(l.ctx, nil, &servertype.ListFeedbackReq{Page: 1, PageSize: 1, Status: 1})
 		if err != nil {
 			return 0, err
 		}
@@ -124,7 +122,7 @@ func (l *GetDashboardOverviewLogic) GetDashboardOverview(req *types.GetDashboard
 	})
 
 	resp.PendingReportCount = countRPC(l, "待处理举报", func() (int64, error) {
-		res, err := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{Page: 1, PageSize: 1, Status: 1})
+		res, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{Page: 1, PageSize: 1, Status: 1})
 		if err != nil {
 			return 0, err
 		}

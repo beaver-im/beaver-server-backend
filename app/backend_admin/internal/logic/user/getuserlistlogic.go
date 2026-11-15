@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -45,7 +46,7 @@ func NewGetUserListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUs
 // admin 职责：运营筛选条件映射、响应字段适配前端协议。
 // RPC 职责：ListUsers 领域查询，不与本 HTTP 接口 1:1。
 func (l *GetUserListLogic) GetUserList(req *types.GetUserListReq) (resp *types.GetUserListRes, err error) {
-	rpcRes, err := l.svcCtx.UserRpc.ListUsers(l.ctx, &accttypes.ListUsersReq{
+	rpcRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 		Email:    req.Email,

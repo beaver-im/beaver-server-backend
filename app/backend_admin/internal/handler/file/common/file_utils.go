@@ -29,9 +29,10 @@ import (
 	"mime/multipart"
 	"strings"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	assettypes "beaver/app/asset/asset_rpc/types"
 	"beaver/utils/md5"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
 )
 
 // FileTypeMapper maps file extensions to file types.
@@ -148,8 +149,8 @@ func BuildQiniuFileURL(domain, path string) string {
 }
 
 // FindFileByMd5 通过 FileRpc 按 MD5 查询文件；found=false 表示未命中（非错误）
-func FindFileByMd5(ctx context.Context, fileMd5 string, svcCtx *svc.ServiceContext) (*assettypes.FileItem, bool, error) {
-	res, err := svcCtx.FileRpc.GetFileByMd5(ctx, &assettypes.GetFileByMd5Req{Md5: fileMd5})
+func FindFileByMd5(ctx context.Context, fileMd5 string, svcCtx *svc.ServiceContext) (*servertype.FileItem, bool, error) {
+	res, err := server.GetFileByMd5(ctx, nil, &servertype.GetFileByMd5Req{Md5: fileMd5})
 	if err != nil {
 		return nil, false, err
 	}

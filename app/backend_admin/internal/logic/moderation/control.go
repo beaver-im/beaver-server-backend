@@ -29,11 +29,10 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	momentcli "beaver/remote/moment"
-	momenttype "beaver/types/remote/moment"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
+	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 
@@ -61,7 +60,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if target == "" {
 			return errors.New("封禁用户需要指定 userId")
 		}
-		_, err = svcCtx.UserRpc.UpdateUsersStatus(ctx, &accttypes.UpdateUsersStatusReq{
+		_, err = server.UpdateUsersStatus(ctx, nil, &servertype.UpdateUsersStatusReq{
 			UserIds: []string{target},
 			Status:  2,
 		})
@@ -69,7 +68,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if target == "" {
 			return errors.New("解封用户需要指定 userId")
 		}
-		_, err = svcCtx.UserRpc.UpdateUsersStatus(ctx, &accttypes.UpdateUsersStatusReq{
+		_, err = server.UpdateUsersStatus(ctx, nil, &servertype.UpdateUsersStatusReq{
 			UserIds: []string{target},
 			Status:  1,
 		})
@@ -77,7 +76,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if target == "" {
 			return errors.New("删除消息需要指定 messageId")
 		}
-		_, err = svcCtx.ChatRpc.UpdateChatMessages(ctx, &chat_rpc.UpdateChatMessagesReq{
+		_, err = server.UpdateChatMessages(ctx, nil, &servertype.UpdateChatMessagesReq{
 			MessageIds: []string{target},
 			Status:     chatMessageStatusDeleted,
 		})
@@ -85,7 +84,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if target == "" {
 			return errors.New("清空会话需要指定 conversationId")
 		}
-		_, err = svcCtx.ChatRpc.UpdateChatMessages(ctx, &chat_rpc.UpdateChatMessagesReq{
+		_, err = server.UpdateChatMessages(ctx, nil, &servertype.UpdateChatMessagesReq{
 			ConversationId: target,
 			Status:         chatMessageStatusDeleted,
 		})
@@ -102,7 +101,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if target == "" {
 			return errors.New("解散群组需要指定 groupId")
 		}
-		res, listErr := svcCtx.GroupRpc.ListGroups(ctx, &relationtypes.ListGroupsReq{
+		res, listErr := server.ListGroups(ctx, nil, &servertype.ListGroupsReq{
 			GroupId:  target,
 			Page:     1,
 			PageSize: 1,
@@ -113,7 +112,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if len(res.List) == 0 {
 			return errors.New("群组不存在")
 		}
-		_, err = svcCtx.GroupRpc.UpdateGroup(ctx, &relationtypes.UpdateGroupReq{
+		_, err = server.UpdateGroup(ctx, nil, &servertype.UpdateGroupReq{
 			Id:     res.List[0].Id,
 			Status: 3,
 		})
@@ -123,7 +122,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 		if groupID == "" || userID == "" {
 			return errors.New("踢出成员需要 extra=groupId 且 target=userId")
 		}
-		_, err = svcCtx.GroupRpc.RemoveGroupMember(ctx, &relationtypes.RemoveGroupMemberReq{
+		_, err = server.RemoveGroupMember(ctx, nil, &servertype.RemoveGroupMemberReq{
 			GroupId: groupID,
 			UserId:  userID,
 			Kick:    true,

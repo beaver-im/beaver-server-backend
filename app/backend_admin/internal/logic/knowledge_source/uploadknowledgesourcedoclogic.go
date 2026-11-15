@@ -10,6 +10,7 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"encoding/base64"
 	"errors"
@@ -18,7 +19,7 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -97,7 +98,7 @@ func (l *UploadKnowledgeSourceDocLogic) UploadKnowledgeSourceDoc(req *types.Uplo
 		mediaType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 	}
 
-	created, createErr := l.svcCtx.AiRpc.CreateDocument(l.ctx, &platform.CreateDocumentReq{
+	created, createErr := ai.CreateDocument(l.ctx, nil, &aitype.CreateDocumentReq{
 		CollectionId: collectionID,
 		Title:        title,
 		MediaType:    mediaType,

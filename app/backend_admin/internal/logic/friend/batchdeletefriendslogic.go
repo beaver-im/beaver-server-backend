@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *BatchDeleteFriendsLogic) BatchDeleteFriends(req *types.BatchDeleteFrien
 		return nil, errors.New("请选择要删除的好友关系")
 	}
 
-	_, err = l.svcCtx.FriendRpc.UpdateFriends(l.ctx, &relationtypes.UpdateFriendsReq{
+	_, err = server.UpdateFriends(l.ctx, nil, &servertype.UpdateFriendsReq{
 		RelationIds: req.Ids,
 		Action:      friendActionHardDelete,
 	})

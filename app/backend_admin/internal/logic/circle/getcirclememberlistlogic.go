@@ -27,9 +27,10 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	circlecli "beaver/remote/circle"
-	circletype "beaver/types/remote/circle"
-	accttypes "beaver/app/account/account_rpc/types"
+	circlecli "github.com/wsrh8888/beaver-backend/remote/circle"
+	circletype "github.com/wsrh8888/beaver-backend/types/remote/circle"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -75,7 +76,7 @@ func (l *GetCircleMemberListLogic) GetCircleMemberList(req *types.GetCircleMembe
 		return nil, err
 	}
 
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List))
 	for _, m := range rpcRes.List {
@@ -89,7 +90,7 @@ func (l *GetCircleMemberListLogic) GetCircleMemberList(req *types.GetCircleMembe
 		userIDs = append(userIDs, m.UserId)
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

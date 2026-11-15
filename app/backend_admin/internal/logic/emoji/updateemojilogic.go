@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *UpdateEmojiLogic) UpdateEmoji(req *types.UpdateEmojiReq) (resp *types.U
 		return nil, errors.New("表情ID不能为空")
 	}
 
-	rpcReq := &assettypes.SaveEmojiReq{EmojiId: req.EmojiId}
+	rpcReq := &servertype.SaveEmojiReq{EmojiId: req.EmojiId}
 	if req.FileUrl != nil {
 		rpcReq.PatchFileKey = req.FileUrl
 	}
@@ -58,7 +59,7 @@ func (l *UpdateEmojiLogic) UpdateEmoji(req *types.UpdateEmojiReq) (resp *types.U
 		rpcReq.PatchTitle = req.Title
 	}
 
-	_, err = l.svcCtx.EmojiRpc.SaveEmoji(l.ctx, rpcReq)
+	_, err = server.SaveEmoji(l.ctx, nil, rpcReq)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "更新表情失败",

@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewDeleteFeedbackLogic(ctx context.Context, svcCtx *svc.ServiceContext) *De
 }
 
 func (l *DeleteFeedbackLogic) DeleteFeedback(req *types.DeleteFeedbackReq) (resp *types.DeleteFeedbackRes, err error) {
-	_, err = l.svcCtx.PlatformRpc.DeleteFeedback(l.ctx, &platform_rpc.DeleteFeedbackReq{Id: uint64(req.Id)})
+	_, err = server.DeleteFeedback(l.ctx, nil, &servertype.DeleteFeedbackReq{Id: uint64(req.Id)})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "删除反馈失败",

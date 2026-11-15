@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *UpdateUserLogic) UpdateUser(req *types.UpdateUserReq) (resp *types.Upda
 		return nil, errors.New("用户ID不能为空")
 	}
 
-	rpcReq := &accttypes.UpdateUsersReq{
+	rpcReq := &servertype.UpdateUsersReq{
 		UserIds: []string{req.UserID},
 	}
 	if req.NickName != nil {
@@ -68,7 +69,7 @@ func (l *UpdateUserLogic) UpdateUser(req *types.UpdateUserReq) (resp *types.Upda
 
 	hasPatch := req.NickName != nil || req.Email != nil || req.Avatar != nil || req.Abstract != nil
 	if hasPatch {
-		_, err = l.svcCtx.UserRpc.UpdateUsers(l.ctx, rpcReq)
+		_, err = server.UpdateUsers(l.ctx, nil, rpcReq)
 		if err != nil {
 			l.logger.Error(model.LogMsg{
 				Text: "更新用户失败",
@@ -79,7 +80,7 @@ func (l *UpdateUserLogic) UpdateUser(req *types.UpdateUserReq) (resp *types.Upda
 	}
 
 	if req.Status != nil {
-		_, err = l.svcCtx.UserRpc.UpdateUsersStatus(l.ctx, &accttypes.UpdateUsersStatusReq{
+		_, err = server.UpdateUsersStatus(l.ctx, nil, &servertype.UpdateUsersStatusReq{
 			UserIds: []string{req.UserID},
 			Status:  int32(*req.Status),
 		})

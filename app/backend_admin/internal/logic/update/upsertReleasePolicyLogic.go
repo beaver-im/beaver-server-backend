@@ -29,7 +29,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -49,7 +50,7 @@ func NewUpsertReleasePolicyLogic(ctx context.Context, svcCtx *svc.ServiceContext
 }
 
 func (l *UpsertReleasePolicyLogic) UpsertReleasePolicy(req *types.UpsertReleasePolicyReq) (resp *types.UpsertReleasePolicyRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.UpsertReleasePolicy(l.ctx, &platform_rpc.UpsertReleasePolicyReq{
+	rpcRes, err := server.UpsertReleasePolicy(l.ctx, nil, &servertype.UpsertReleasePolicyReq{
 		AppId:           req.AppID,
 		ArchitectureId:  uint64(req.ArchitectureID),
 		StableVersionId: uint64(req.StableVersionID),

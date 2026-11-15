@@ -11,12 +11,13 @@ package agent
 
 import (
 	"context"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type GetAgentAppListLogic struct {
@@ -30,10 +31,10 @@ func NewGetAgentAppListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *G
 }
 
 func (l *GetAgentAppListLogic) GetAgentAppList(req *types.GetAgentAppListReq) (resp *types.GetAgentAppListRes, err error) {
-	rpcRes, err := l.svcCtx.AiRpc.ListAgentApps(l.ctx, &platform_rpc.ListAgentAppsReq{
-		Scene:   req.Scene,
-		Status:  int32(req.Status),
-		Page:    int32(req.Page),
+	rpcRes, err := ai.ListAgentApps(l.ctx, nil, &aitype.ListAgentAppsReq{
+		Scene:    req.Scene,
+		Status:   int32(req.Status),
+		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 	})
 	if err != nil {

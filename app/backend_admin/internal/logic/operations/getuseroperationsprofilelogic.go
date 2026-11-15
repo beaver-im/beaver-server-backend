@@ -28,14 +28,12 @@ import (
 	beaverlog "beaver/utils/beaverlog"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	circlecli "beaver/remote/circle"
-	circletype "beaver/types/remote/circle"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	momentcli "beaver/remote/moment"
-	momenttype "beaver/types/remote/moment"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
+	circlecli "github.com/wsrh8888/beaver-backend/remote/circle"
+	circletype "github.com/wsrh8888/beaver-backend/types/remote/circle"
+	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
 	"beaver/utils/beaverlog/model"
 )
 
@@ -56,7 +54,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		return nil, errors.New("用户ID不能为空")
 	}
 
-	userRes, err := l.svcCtx.UserRpc.ListUsers(l.ctx, &accttypes.ListUsersReq{UserId: req.UserID})
+	userRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{UserId: req.UserID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "查询用户失败",
@@ -84,7 +82,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		Blocks:   []types.UserOpsBlockItem{},
 	}
 
-	friendRes, err := l.svcCtx.FriendRpc.ListFriends(l.ctx, &relationtypes.ListFriendsReq{
+	friendRes, err := server.ListFriends(l.ctx, nil, &servertype.ListFriendsReq{
 		UserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
@@ -97,7 +95,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		resp.Friends = l.mapFriends(friendRes.List, req.UserID)
 	}
 
-	groupIDsRes, err := l.svcCtx.GroupRpc.GetUserGroupIDs(l.ctx, &relationtypes.GetUserGroupIDsReq{UserID: req.UserID})
+	groupIDsRes, err := server.GetUserGroupIDs(l.ctx, nil, &servertype.GetUserGroupIDsReq{UserID: req.UserID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "查询用户群组ID失败",
@@ -119,7 +117,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		resp.Circles = l.mapCircles(req.UserID, circleIDsRes.CircleIds)
 	}
 
-	sessionRes, err := l.svcCtx.ChatRpc.ListConversations(l.ctx, &chat_rpc.ListConversationsReq{
+	sessionRes, err := server.ListConversations(l.ctx, nil, &servertype.ListConversationsReq{
 		UserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
@@ -149,7 +147,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		}
 	}
 
-	reportRes, err := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{
+	reportRes, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
 		ReporterUserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
@@ -167,7 +165,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		}
 	}
 
-	blockRes, err := l.svcCtx.FriendRpc.ListFriendBlocks(l.ctx, &relationtypes.ListFriendBlocksReq{
+	blockRes, err := server.ListFriendBlocks(l.ctx, nil, &servertype.ListFriendBlocksReq{
 		UserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
@@ -183,7 +181,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 	return resp, nil
 }
 
-func (l *GetUserOperationsProfileLogic) mapFriends(list []*relationtypes.FriendItem, selfID string) []types.UserOpsFriendItem {
+func (l *GetUserOperationsProfileLogic) mapFriends(list []*servertype.FriendItem, selfID string) []types.UserOpsFriendItem {
 	users := l.loadUsers(list, selfID)
 	out := make([]types.UserOpsFriendItem, 0, len(list))
 	for _, f := range list {
@@ -202,7 +200,7 @@ func (l *GetUserOperationsProfileLogic) mapFriends(list []*relationtypes.FriendI
 	return out
 }
 
-func (l *GetUserOperationsProfileLogic) loadUsers(list []*relationtypes.FriendItem, selfID string) map[string]*accttypes.UserInfo {
+func (l *GetUserOperationsProfileLogic) loadUsers(list []*servertype.FriendItem, selfID string) map[string]*servertype.UserInfo {
 	seen := map[string]struct{}{}
 	ids := make([]string, 0, len(list))
 	for _, f := range list {
@@ -220,7 +218,7 @@ func (l *GetUserOperationsProfileLogic) loadUsers(list []*relationtypes.FriendIt
 	if len(ids) == 0 {
 		return nil
 	}
-	res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: ids})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: ids})
 	if err != nil || res == nil {
 		return nil
 	}
@@ -236,7 +234,7 @@ func (l *GetUserOperationsProfileLogic) mapGroups(groupIDs []string) []types.Use
 		limit = len(groupIDs)
 	}
 	ids := groupIDs[:limit]
-	gRes, err := l.svcCtx.GroupRpc.GetGroupsListByIds(l.ctx, &relationtypes.GetGroupsListByIdsReq{GroupIDs: ids})
+	gRes, err := server.GetGroupsListByIds(l.ctx, nil, &servertype.GetGroupsListByIdsReq{GroupIDs: ids})
 	if err != nil || gRes == nil {
 		out := make([]types.UserOpsGroupItem, 0, len(ids))
 		for _, gid := range ids {
@@ -297,8 +295,8 @@ func (l *GetUserOperationsProfileLogic) mapCircles(userID string, circleIDs []st
 	return out
 }
 
-func (l *GetUserOperationsProfileLogic) mapSessions(list []*chat_rpc.ConversationDetailItem, selfID string) []types.UserOpsSessionItem {
-	users := map[string]*accttypes.UserInfo{}
+func (l *GetUserOperationsProfileLogic) mapSessions(list []*servertype.ConversationDetailItem, selfID string) []types.UserOpsSessionItem {
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	for _, item := range list {
 		for _, uid := range item.ParticipantIds {
@@ -316,7 +314,7 @@ func (l *GetUserOperationsProfileLogic) mapSessions(list []*chat_rpc.Conversatio
 		userIDs = append(userIDs, uid)
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -347,7 +345,7 @@ func (l *GetUserOperationsProfileLogic) mapSessions(list []*chat_rpc.Conversatio
 	return out
 }
 
-func (l *GetUserOperationsProfileLogic) mapBlocks(list []*relationtypes.FriendBlockItem) []types.UserOpsBlockItem {
+func (l *GetUserOperationsProfileLogic) mapBlocks(list []*servertype.FriendBlockItem) []types.UserOpsBlockItem {
 	seen := map[string]struct{}{}
 	ids := make([]string, 0, len(list))
 	for _, b := range list {
@@ -360,9 +358,9 @@ func (l *GetUserOperationsProfileLogic) mapBlocks(list []*relationtypes.FriendBl
 		seen[b.BlockedUserId] = struct{}{}
 		ids = append(ids, b.BlockedUserId)
 	}
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	if len(ids) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: ids}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: ids}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -52,7 +53,7 @@ func (l *DeleteFriendVerifyLogic) DeleteFriendVerify(req *types.DeleteFriendVeri
 		return nil, errors.New("验证记录ID不能为空")
 	}
 
-	_, err = l.svcCtx.FriendRpc.UpdateFriendVerifies(l.ctx, &relationtypes.UpdateFriendVerifiesReq{
+	_, err = server.UpdateFriendVerifies(l.ctx, nil, &servertype.UpdateFriendVerifiesReq{
 		VerifyIds: []string{req.VerifyID},
 		Action:    friendVerifyActionDelete,
 	})

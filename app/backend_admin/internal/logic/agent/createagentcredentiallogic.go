@@ -24,12 +24,13 @@ package agent
 import (
 	"context"
 	"errors"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type CreateAgentCredentialLogic struct {
@@ -51,7 +52,7 @@ func (l *CreateAgentCredentialLogic) CreateAgentCredential(req *types.CreateAgen
 	if req.Name == "" || req.BaseURL == "" {
 		return nil, errors.New("通道名称与接口地址不能为空")
 	}
-	rpcRes, err := l.svcCtx.AiRpc.CreateAgentCredential(l.ctx, &platform_rpc.CreateAgentCredentialReq{
+	rpcRes, err := ai.CreateAgentCredential(l.ctx, nil, &aitype.CreateAgentCredentialReq{
 		Name:         req.Name,
 		ModelService: req.ModelService,
 		ChannelType:  req.ChannelType,

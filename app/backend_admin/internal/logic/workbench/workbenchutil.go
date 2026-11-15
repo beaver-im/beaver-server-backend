@@ -23,21 +23,21 @@ package workbench
 
 import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
 )
 
-func toProtoEntryConfig(cfg *types.WorkbenchEntryConfig) *platform_rpc.WorkbenchEntryConfig {
+func toProtoEntryConfig(cfg *types.WorkbenchEntryConfig) *servertype.WorkbenchEntryConfig {
 	if cfg == nil {
 		return nil
 	}
-	return &platform_rpc.WorkbenchEntryConfig{
+	return &servertype.WorkbenchEntryConfig{
 		Type:   int32(cfg.Type),
 		Pc:     cfg.PC,
 		Mobile: cfg.Mobile,
 	}
 }
 
-func fromProtoEntryConfig(cfg *platform_rpc.WorkbenchEntryConfig) types.WorkbenchEntryConfig {
+func fromProtoEntryConfig(cfg *servertype.WorkbenchEntryConfig) types.WorkbenchEntryConfig {
 	if cfg == nil {
 		return types.WorkbenchEntryConfig{}
 	}
@@ -48,7 +48,7 @@ func fromProtoEntryConfig(cfg *platform_rpc.WorkbenchEntryConfig) types.Workbenc
 	}
 }
 
-func toAdminAppItem(item *platform_rpc.WorkbenchAppItem) types.GetWorkbenchAppListItem {
+func toAdminAppItem(item *servertype.WorkbenchAppItem) types.GetWorkbenchAppListItem {
 	return types.GetWorkbenchAppListItem{
 		WorkbenchAppID: item.WorkbenchAppId,
 		Name:           item.Name,

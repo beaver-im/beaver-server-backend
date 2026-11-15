@@ -22,11 +22,12 @@
 package knowledge
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewReindexKnowledgeDocumentLogic(ctx context.Context, svcCtx *svc.ServiceCo
 }
 
 func (l *ReindexKnowledgeDocumentLogic) ReindexKnowledgeDocument(req *types.ReindexKnowledgeDocumentReq) (resp *types.ReindexKnowledgeDocumentRes, err error) {
-	_, err = l.svcCtx.AiRpc.ReindexDocument(l.ctx, &platform_rpc.ReindexDocumentReq{
+	_, err = ai.ReindexDocument(l.ctx, nil, &aitype.ReindexDocumentReq{
 		DocumentId: req.DocumentID,
 	})
 	if err != nil {

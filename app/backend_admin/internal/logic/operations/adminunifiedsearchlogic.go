@@ -29,9 +29,8 @@ import (
 	beaverlog "beaver/utils/beaverlog"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	"beaver/utils/beaverlog/model"
 )
 
@@ -65,11 +64,11 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 		Conversations: []types.SearchConversationHit{},
 	}
 
-	userReq := &accttypes.ListUsersReq{Keyword: keyword, UserId: keyword, Page: 1, PageSize: int32(limit)}
+	userReq := &servertype.ListUsersReq{Keyword: keyword, UserId: keyword, Page: 1, PageSize: int32(limit)}
 	if strings.Contains(keyword, "@") {
 		userReq.Email = keyword
 	}
-	userRes, err := l.svcCtx.UserRpc.ListUsers(l.ctx, userReq)
+	userRes, err := server.ListUsers(l.ctx, nil, userReq)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "检索用户失败",
@@ -83,7 +82,7 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 		}
 	}
 
-	groupRes, err := l.svcCtx.GroupRpc.ListGroups(l.ctx, &relationtypes.ListGroupsReq{
+	groupRes, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
 		Keywords: keyword, GroupId: keyword, Page: 1, PageSize: int32(limit),
 	})
 	if err != nil {
@@ -99,8 +98,8 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 		}
 	}
 
-	var msgList []*chat_rpc.ChatMessageItem
-	msgRes, err := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{
+	var msgList []*servertype.ChatMessageItem
+	msgRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
 		MessageId: keyword, Page: 1, PageSize: int32(limit), WithContent: false,
 	})
 	if err != nil {
@@ -119,7 +118,7 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 	}
 
 	if len(msgList) == 0 {
-		convRes, convErr := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, &chat_rpc.ListChatMessagesReq{
+		convRes, convErr := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
 			ConversationId: keyword, Page: 1, PageSize: 1,
 		})
 		if convErr == nil && len(convRes.List) > 0 {

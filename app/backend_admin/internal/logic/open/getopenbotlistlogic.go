@@ -26,9 +26,10 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	opencli "beaver/remote/open"
-	opentype "beaver/types/remote/open"
-	accttypes "beaver/app/account/account_rpc/types"
+	opencli "github.com/wsrh8888/beaver-backend/remote/open"
+	opentype "github.com/wsrh8888/beaver-backend/types/remote/open"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -87,7 +88,7 @@ func (l *GetOpenBotListLogic) GetOpenBotList(req *types.GetOpenBotListReq) (resp
 }
 
 // loadUsers 批量取 Bot 与创建者昵称，失败不影响列表本身。
-func (l *GetOpenBotListLogic) loadUsers(bots []*opentype.BotItem) map[string]*accttypes.UserInfo {
+func (l *GetOpenBotListLogic) loadUsers(bots []*opentype.BotItem) map[string]*servertype.UserInfo {
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(bots)*2)
 	add := func(id string) {
@@ -105,11 +106,11 @@ func (l *GetOpenBotListLogic) loadUsers(bots []*opentype.BotItem) map[string]*ac
 		add(bot.OwnerId)
 	}
 	if len(userIDs) == 0 {
-		return map[string]*accttypes.UserInfo{}
+		return map[string]*servertype.UserInfo{}
 	}
-	res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs})
 	if err != nil || res == nil {
-		return map[string]*accttypes.UserInfo{}
+		return map[string]*servertype.UserInfo{}
 	}
 	return res.UserInfo
 }

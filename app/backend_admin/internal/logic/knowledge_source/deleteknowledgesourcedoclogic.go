@@ -10,13 +10,14 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"errors"
 	"strings"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -44,7 +45,7 @@ func (l *DeleteKnowledgeSourceDocLogic) DeleteKnowledgeSourceDoc(req *types.Dele
 	if _, err := loadSource(l.svcCtx.DB, scene, req.KnowledgeSourceID); err != nil {
 		return nil, err
 	}
-	if _, rpcErr := l.svcCtx.AiRpc.DeleteDocument(l.ctx, &platform.DeleteDocumentReq{
+	if _, rpcErr := ai.DeleteDocument(l.ctx, nil, &aitype.DeleteDocumentReq{
 		DocumentId: req.DocumentID,
 	}); rpcErr != nil {
 		l.logger.Error(model.LogMsg{Text: "删除知识源文档引用失败", Data: map[string]interface{}{"documentId": req.DocumentID, "err": rpcErr.Error()}})

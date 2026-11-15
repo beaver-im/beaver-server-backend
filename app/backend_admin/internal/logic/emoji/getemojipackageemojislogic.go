@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +51,7 @@ func (l *GetEmojiPackageEmojisLogic) GetEmojiPackageEmojis(req *types.GetEmojiPa
 		return nil, errors.New("表情包ID不能为空")
 	}
 
-	rpcRes, err := l.svcCtx.EmojiRpc.ListEmojis(l.ctx, &assettypes.ListEmojisReq{
+	rpcRes, err := server.ListEmojis(l.ctx, nil, &servertype.ListEmojisReq{
 		PackageId: req.PackageId,
 		Page:      int32(req.Page),
 		PageSize:  int32(req.PageSize),

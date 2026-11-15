@@ -22,69 +22,52 @@
 package svc
 
 import (
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/config"
-	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	circlecli "beaver/remote/circle"
-	doccli "beaver/remote/doc"
-	momentcli "beaver/remote/moment"
-	opencli "beaver/remote/open"
-	aicli "github.com/wsrh8888/beaver-backend/remote/ai"
-	"github.com/wsrh8888/beaver-backend/remote/server"
 	"beaver/core/coregorm"
 	"beaver/core/coreredis"
 	versionPkg "beaver/core/version"
+	circlecli "github.com/wsrh8888/beaver-backend/remote/circle"
+	doccli "github.com/wsrh8888/beaver-backend/remote/doc"
+	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
+	opencli "github.com/wsrh8888/beaver-backend/remote/open"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/config"
+	"github.com/wsrh8888/beaver-backend/app/backend_models"
+	"github.com/wsrh8888/beaver-backend/commonconfig"
+	aicli "github.com/wsrh8888/beaver-backend/remote/ai"
+	"github.com/wsrh8888/beaver-backend/remote/server"
 
 	"github.com/go-redis/redis"
 	"gorm.io/gorm"
 )
 
 type ServiceContext struct {
-	Config      config.Config
-	DB          *gorm.DB
-	Redis       *redis.Client
-	VersionGen  *versionPkg.VersionGenerator
-	UserRpc     coreUser
-	AuthRpc     coreAuth
-	FileRpc     coreFile
-	PlatformRpc corePlatform
-	// AiRpc AI 服务（beaver-ai 独立仓）S2S 客户端；跨仓禁止 etcd gRPC 直连。
-	AiRpc aicli.Ai
-	FriendRpc   coreFriend
-	GroupRpc    coreGroup
-	ChatRpc     coreChat
-	EmojiRpc    coreEmoji
+	Config     config.Config
+	DB         *gorm.DB
+	Redis      *redis.Client
+	VersionGen *versionPkg.VersionGenerator
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	mysqlDb := coregorm.InitGorm(c.Mysql.DataSource)
 	client := coreredis.InitRedis(c.Redis.Addr, c.Redis.Password, c.Redis.Db)
 
-	// 对 A 主体核心能力的全部依赖统一走 S2S（datasync_api /internal/*）。
-	// 单一 client 实例同时满足 coreUser/coreAuth/coreFile/corePlatform/coreFriend/
-	// coreGroup/coreChat/coreEmoji 八个窄接口；未配置 Server 端点时为 nil，调用即报错。
-	core := server.New(c.Server)
+	// 出站 S2S：Load 灌域名，各 remote 包 Init 只灌凭据。
+	// logic 直接用包级函数（server.UserListInfo / ai.CreateAgentApp），svc 不持有任何客户端。
+	commonconfig.Load(c.Server, c.RemoteProxy)
+	server.Init(c.Server.ClientID, c.Server.ClientSecret)
+	aicli.Init(c.RemoteProxy.Ai.ClientID, c.RemoteProxy.Ai.ClientSecret)
 
-	// 装配跨仓对端的 S2S 出站客户端（域名与凭据来自本服务 yaml）：
-	// open=开放接口服务，moment=圈子动态服务，circle=圈子服务，doc=在线文档服务。
-	opencli.Init(c.Open.ClientID, c.Open.ClientSecret, c.Open.BaseURL)
-	momentcli.Init(c.Moment.ClientID, c.Moment.ClientSecret, c.Moment.BaseURL)
-	circlecli.Init(c.Circle.ClientID, c.Circle.ClientSecret, c.Circle.BaseURL)
-	doccli.Init(c.Doc.ClientID, c.Doc.ClientSecret, c.Doc.BaseURL)
+	// 装配跨仓对端的 S2S 出站客户端（域名与凭据来自本服务 yaml 的 RemoteProxy 段）：
+	// open=开放平台，moment=圈子动态，circle=圈子，doc=在线文档。
+	opencli.Init(c.RemoteProxy.Open.ClientID, c.RemoteProxy.Open.ClientSecret)
+	momentcli.Init(c.RemoteProxy.Moment.ClientID, c.RemoteProxy.Moment.ClientSecret)
+	circlecli.Init(c.RemoteProxy.Circle.ClientID, c.RemoteProxy.Circle.ClientSecret)
+	doccli.Init(c.RemoteProxy.Doc.ClientID, c.RemoteProxy.Doc.ClientSecret)
 
 	return &ServiceContext{
-		Config:      c,
-		DB:          mysqlDb,
-		Redis:       client,
-		VersionGen:  versionPkg.NewVersionGenerator(client, mysqlDb),
-		UserRpc:     core,
-		AuthRpc:     core,
-		FileRpc:     core,
-		PlatformRpc: core,
-		AiRpc:       aicli.NewAi(c.Ai),
-		FriendRpc:   core,
-		GroupRpc:    core,
-		ChatRpc:     core,
-		EmojiRpc:    core,
+		Config:     c,
+		DB:         mysqlDb,
+		Redis:      client,
+		VersionGen: versionPkg.NewVersionGenerator(client, mysqlDb),
 	}
 }
 

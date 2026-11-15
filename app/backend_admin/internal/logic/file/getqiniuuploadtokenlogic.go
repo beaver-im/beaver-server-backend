@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -48,7 +49,7 @@ func NewGetQiniuUploadTokenLogic(ctx context.Context, svcCtx *svc.ServiceContext
 
 func (l *GetQiniuUploadTokenLogic) GetQiniuUploadToken(req *types.GetQiniuUploadTokenReq) (resp *types.GetQiniuUploadTokenRes, err error) {
 	// 调用fileRpc服务获取七牛云上传token
-	rpcResp, err := l.svcCtx.FileRpc.GetQiniuUploadToken(l.ctx, &assettypes.GetQiniuUploadTokenReq{})
+	rpcResp, err := server.GetQiniuUploadToken(l.ctx, nil, &servertype.GetQiniuUploadTokenReq{})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "调用 fileRpc 获取七牛云 token 失败",

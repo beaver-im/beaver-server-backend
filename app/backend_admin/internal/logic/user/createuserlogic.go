@@ -25,7 +25,8 @@ import (
 	"context"
 	"errors"
 
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	beaverlog "beaver/utils/beaverlog"
@@ -53,7 +54,7 @@ func (l *CreateUserLogic) CreateUser(req *types.CreateUserReq) (resp *types.Crea
 		return nil, errors.New("密码不能为空")
 	}
 
-	createRes, err := l.svcCtx.UserRpc.UserCreate(l.ctx, &accttypes.UserCreateReq{
+	createRes, err := server.UserCreate(l.ctx, nil, &servertype.UserCreateReq{
 		Email:    req.Email,
 		NickName: req.NickName,
 		Abstract: req.Abstract,
@@ -67,7 +68,7 @@ func (l *CreateUserLogic) CreateUser(req *types.CreateUserReq) (resp *types.Crea
 		return nil, err
 	}
 
-	credRes, err := l.svcCtx.AuthRpc.CreateCredential(l.ctx, &accttypes.CreateCredentialReq{
+	credRes, err := server.CreateCredential(l.ctx, nil, &servertype.CreateCredentialReq{
 		UserId:   createRes.UserID,
 		Password: req.Password,
 	})

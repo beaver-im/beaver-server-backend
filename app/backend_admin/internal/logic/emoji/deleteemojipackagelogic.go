@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -51,7 +52,7 @@ func (l *DeleteEmojiPackageLogic) DeleteEmojiPackage(req *types.DeleteEmojiPacka
 	}
 
 	del := true
-	_, err = l.svcCtx.EmojiRpc.SaveEmojiPackage(l.ctx, &assettypes.SaveEmojiPackageReq{
+	_, err = server.SaveEmojiPackage(l.ctx, nil, &servertype.SaveEmojiPackageReq{
 		PackageId: req.PackageId,
 		Delete:    &del,
 	})

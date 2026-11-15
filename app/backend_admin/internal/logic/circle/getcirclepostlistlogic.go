@@ -27,8 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	circlecli "beaver/remote/circle"
-	circletype "beaver/types/remote/circle"
+	circlecli "github.com/wsrh8888/beaver-backend/remote/circle"
+	circletype "github.com/wsrh8888/beaver-backend/types/remote/circle"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )

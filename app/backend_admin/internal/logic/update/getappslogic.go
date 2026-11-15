@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewGetAppsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetAppsLo
 }
 
 func (l *GetAppsLogic) GetApps(req *types.GetAppsReq) (resp *types.GetAppsRes, err error) {
-	rpcReq := &platform_rpc.ListAppsReq{
+	rpcReq := &servertype.ListAppsReq{
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 	}
@@ -51,7 +52,7 @@ func (l *GetAppsLogic) GetApps(req *types.GetAppsReq) (resp *types.GetAppsRes, e
 		rpcReq.IsActive = &active
 	}
 
-	rpcRes, err := l.svcCtx.PlatformRpc.ListApps(l.ctx, rpcReq)
+	rpcRes, err := server.ListApps(l.ctx, nil, rpcReq)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取应用列表失败",

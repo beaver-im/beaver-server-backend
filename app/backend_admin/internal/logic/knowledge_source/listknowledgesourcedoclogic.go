@@ -10,13 +10,14 @@
 package knowledge_source
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 	"errors"
 	"strings"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -47,7 +48,7 @@ func (l *ListKnowledgeSourceDocLogic) ListKnowledgeSourceDoc(req *types.ListKnow
 		return &types.ListKnowledgeSourceDocRes{List: []types.KnowledgeSourceDoc{}, Total: 0}, nil
 	}
 
-	res, rpcErr := l.svcCtx.AiRpc.ListDocuments(l.ctx, &platform.ListDocumentsReq{
+	res, rpcErr := ai.ListDocuments(l.ctx, nil, &aitype.ListDocumentsReq{
 		CollectionId: collectionID,
 		Page:         1,
 		PageSize:     200,

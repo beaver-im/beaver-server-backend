@@ -22,11 +22,12 @@
 package knowledge
 
 import (
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 	"context"
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewUpdateKnowledgeDocumentLogic(ctx context.Context, svcCtx *svc.ServiceCon
 }
 
 func (l *UpdateKnowledgeDocumentLogic) UpdateKnowledgeDocument(req *types.UpdateKnowledgeDocumentReq) (resp *types.UpdateKnowledgeDocumentRes, err error) {
-	_, err = l.svcCtx.AiRpc.UpdateDocument(l.ctx, &platform_rpc.UpdateDocumentReq{
+	_, err = ai.UpdateDocument(l.ctx, nil, &aitype.UpdateDocumentReq{
 		DocumentId:   req.DocumentID,
 		Title:        req.Title,
 		DocType:      req.DocType,

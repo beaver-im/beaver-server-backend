@@ -23,11 +23,11 @@ package agent
 
 import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 // toAgentCredentialInfo 接入通道对外项映射。platform 侧已只给 key_hint/key_configured，此处原样透出。
-func toAgentCredentialInfo(item *platform_rpc.AgentCredentialItem) types.AgentCredentialInfo {
+func toAgentCredentialInfo(item *aitype.AgentCredentialItem) types.AgentCredentialInfo {
 	if item == nil {
 		return types.AgentCredentialInfo{}
 	}

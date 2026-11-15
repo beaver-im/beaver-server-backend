@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -45,7 +46,7 @@ func NewGetEmojiCollectListLogic(ctx context.Context, svcCtx *svc.ServiceContext
 // admin 职责：运营筛选条件映射、响应适配；如需展示收藏者昵称，在此通过 UserRpc.UserListInfo 跨域组装。
 // RPC 职责：ListEmojiCollects 查询并 join 表情 title/file_key。
 func (l *GetEmojiCollectListLogic) GetEmojiCollectList(req *types.GetEmojiCollectListReq) (resp *types.GetEmojiCollectListRes, err error) {
-	rpcRes, err := l.svcCtx.EmojiRpc.ListEmojiCollects(l.ctx, &assettypes.ListEmojiCollectsReq{
+	rpcRes, err := server.ListEmojiCollects(l.ctx, nil, &servertype.ListEmojiCollectsReq{
 		Page:      int32(req.Page),
 		PageSize:  int32(req.PageSize),
 		UserId:    req.UserID,

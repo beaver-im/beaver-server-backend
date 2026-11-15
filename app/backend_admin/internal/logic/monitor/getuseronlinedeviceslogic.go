@@ -24,7 +24,8 @@ package monitor
 import (
 	"context"
 
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	beaverlog "beaver/utils/beaverlog"
@@ -46,7 +47,7 @@ func NewGetUserOnlineDevicesLogic(ctx context.Context, svcCtx *svc.ServiceContex
 }
 
 func (l *GetUserOnlineDevicesLogic) GetUserOnlineDevices(req *types.GetUserOnlineDevicesReq) (*types.GetUserOnlineDevicesRes, error) {
-	res, err := l.svcCtx.AuthRpc.ListUserDevices(l.ctx, &accttypes.ListUserDevicesReq{
+	res, err := server.ListUserDevices(l.ctx, nil, &servertype.ListUserDevicesReq{
 		UserId: req.UserID,
 	})
 	if err != nil {

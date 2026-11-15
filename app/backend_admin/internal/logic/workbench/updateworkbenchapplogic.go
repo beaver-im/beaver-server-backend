@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewUpdateWorkbenchAppLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 }
 
 func (l *UpdateWorkbenchAppLogic) UpdateWorkbenchApp(req *types.UpdateWorkbenchAppReq) (*types.UpdateWorkbenchAppRes, error) {
-	in := &platform_rpc.UpdateWorkbenchAppReq{
+	in := &servertype.UpdateWorkbenchAppReq{
 		WorkbenchAppId: req.WorkbenchAppID,
 		Name:           req.Name,
 		Description:    req.Description,
@@ -76,7 +77,7 @@ func (l *UpdateWorkbenchAppLogic) UpdateWorkbenchApp(req *types.UpdateWorkbenchA
 		in.OpenMode = &openMode
 	}
 
-	_, err := l.svcCtx.PlatformRpc.UpdateWorkbenchApp(l.ctx, in)
+	_, err := server.UpdateWorkbenchApp(l.ctx, nil, in)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "更新工作台应用失败",

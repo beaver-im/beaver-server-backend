@@ -26,8 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/message/message_rpc/types/chat_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -45,7 +45,7 @@ func NewGetChatMessageListLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 }
 
 func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageListReq) (resp *types.GetChatMessageListRes, err error) {
-	rpcReq := &chat_rpc.ListChatMessagesReq{
+	rpcReq := &servertype.ListChatMessagesReq{
 		Page:           int32(req.Page),
 		PageSize:       int32(req.PageSize),
 		ConversationId: req.ConversationID,
@@ -64,7 +64,7 @@ func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageLi
 		rpcReq.Status = chatMessageStatusDeleted
 	}
 
-	rpcRes, err := l.svcCtx.ChatRpc.ListChatMessages(l.ctx, rpcReq)
+	rpcRes, err := server.ListChatMessages(l.ctx, nil, rpcReq)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取聊天消息列表失败",
@@ -73,7 +73,7 @@ func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageLi
 		return nil, err
 	}
 
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List))
 	for _, m := range rpcRes.List {
@@ -87,7 +87,7 @@ func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageLi
 		userIDs = append(userIDs, m.SendUserId)
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

@@ -27,7 +27,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -58,7 +59,7 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 		coverFile = *req.CoverFile
 	}
 
-	rpcRes, err := l.svcCtx.EmojiRpc.SaveEmojiPackage(l.ctx, &assettypes.SaveEmojiPackageReq{
+	rpcRes, err := server.SaveEmojiPackage(l.ctx, nil, &servertype.SaveEmojiPackageReq{
 		Title:       req.Title,
 		CoverFile:   coverFile,
 		UserId:      req.UserID,

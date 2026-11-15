@@ -26,8 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -44,7 +44,7 @@ func NewGetContentReportListLogic(ctx context.Context, svcCtx *svc.ServiceContex
 }
 
 func (l *GetContentReportListLogic) GetContentReportList(req *types.GetContentReportListReq) (resp *types.GetContentReportListRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.ListContentReports(l.ctx, &platform_rpc.ListContentReportsReq{
+	rpcRes, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
 		Page:       int32(req.Page),
 		PageSize:   int32(req.PageSize),
 		Status:     int32(req.Status),
@@ -59,7 +59,7 @@ func (l *GetContentReportListLogic) GetContentReportList(req *types.GetContentRe
 		return nil, err
 	}
 
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List))
 	for _, r := range rpcRes.List {
@@ -73,7 +73,7 @@ func (l *GetContentReportListLogic) GetContentReportList(req *types.GetContentRe
 		userIDs = append(userIDs, r.ReporterUserId)
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

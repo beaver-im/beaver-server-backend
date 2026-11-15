@@ -11,12 +11,13 @@ package agent
 
 import (
 	"context"
+	ai "github.com/wsrh8888/beaver-backend/remote/ai"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	platform_rpc "github.com/wsrh8888/beaver-ai/app/ai_rpc/types/ai_rpc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
 )
 
 type CreateAgentMcpServerLogic struct {
@@ -30,7 +31,7 @@ func NewCreateAgentMcpServerLogic(ctx context.Context, svcCtx *svc.ServiceContex
 }
 
 func (l *CreateAgentMcpServerLogic) CreateAgentMcpServer(req *types.CreateAgentMcpServerReq) (resp *types.CreateAgentMcpServerRes, err error) {
-	rpcRes, err := l.svcCtx.AiRpc.CreateAgentMcpServer(l.ctx, &platform_rpc.CreateAgentMcpServerReq{
+	rpcRes, err := ai.CreateAgentMcpServer(l.ctx, nil, &aitype.CreateAgentMcpServerReq{
 		Name:       req.Name,
 		ServerName: req.ServerName,
 		Transport:  req.Transport,

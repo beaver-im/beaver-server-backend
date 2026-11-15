@@ -27,7 +27,8 @@ import (
 	filecommon "github.com/wsrh8888/beaver-backend/app/backend_admin/internal/handler/file/common"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -43,7 +44,7 @@ func NewGetFileListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetFi
 }
 
 func (l *GetFileListLogic) GetFileList(req *types.GetFileListReq) (resp *types.GetFileListRes, err error) {
-	rpcRes, err := l.svcCtx.FileRpc.ListFiles(l.ctx, &assettypes.ListFilesReq{
+	rpcRes, err := server.ListFiles(l.ctx, nil, &servertype.ListFilesReq{
 		Page:     int32(req.Page),
 		PageSize: int32(req.Limit),
 		Type:     req.Type,
@@ -76,7 +77,7 @@ func (l *GetFileListLogic) GetFileList(req *types.GetFileListReq) (resp *types.G
 }
 
 // buildFileAccessURL 按来源拼完整访问 URL（本地用 Domain，七牛用 Qiniu.Domain）
-func buildFileAccessURL(svcCtx *svc.ServiceContext, f *assettypes.FileItem) string {
+func buildFileAccessURL(svcCtx *svc.ServiceContext, f *servertype.FileItem) string {
 	if f == nil {
 		return ""
 	}

@@ -26,8 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	opencli "beaver/remote/open"
-	opentype "beaver/types/remote/open"
+	opencli "github.com/wsrh8888/beaver-backend/remote/open"
+	opentype "github.com/wsrh8888/beaver-backend/types/remote/open"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )

@@ -26,8 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	relationtypes "beaver/app/relation/relation_rpc/types"
-	accttypes "beaver/app/account/account_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -50,7 +50,7 @@ func NewGetFriendBlockListLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 }
 
 func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockListReq) (resp *types.GetFriendBlockListRes, err error) {
-	rpcRes, err := l.svcCtx.FriendRpc.ListFriendBlocks(l.ctx, &relationtypes.ListFriendBlocksReq{
+	rpcRes, err := server.ListFriendBlocks(l.ctx, nil, &servertype.ListFriendBlocksReq{
 		Page:          int32(req.Page),
 		PageSize:      int32(req.PageSize),
 		UserId:        req.UserID,
@@ -64,7 +64,7 @@ func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockLi
 		return nil, err
 	}
 
-	users := map[string]*accttypes.UserInfo{}
+	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List)*2)
 	for _, item := range rpcRes.List {
@@ -80,7 +80,7 @@ func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockLi
 		}
 	}
 	if len(userIDs) > 0 {
-		if res, err := l.svcCtx.UserRpc.UserListInfo(l.ctx, &accttypes.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

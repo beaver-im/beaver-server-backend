@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -46,7 +47,7 @@ func NewQueryLogsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *QueryLo
 }
 
 func (l *QueryLogsLogic) QueryLogs(req *types.QueryLogsReq) (resp *types.QueryLogsRes, err error) {
-	rpcRes, err := l.svcCtx.PlatformRpc.AdminQueryLogs(l.ctx, &platform_rpc.AdminQueryLogsReq{
+	rpcRes, err := server.AdminQueryLogs(l.ctx, nil, &servertype.AdminQueryLogsReq{
 		BucketId:   req.BucketID,
 		Level:      req.Level,
 		StartTime:  req.StartTime,

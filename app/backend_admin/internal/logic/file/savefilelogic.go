@@ -26,7 +26,8 @@ import (
 
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	assettypes "beaver/app/asset/asset_rpc/types"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )
@@ -42,7 +43,7 @@ func NewSaveFileLogic(ctx context.Context, svcCtx *svc.ServiceContext) *SaveFile
 }
 
 func (l *SaveFileLogic) SaveFile(req *types.SaveFileReq) (resp *types.SaveFileRes, err error) {
-	rpcRes, err := l.svcCtx.FileRpc.SaveFile(l.ctx, &assettypes.SaveFileReq{
+	rpcRes, err := server.SaveFile(l.ctx, nil, &servertype.SaveFileReq{
 		OriginalName: req.OriginalName,
 		Size:         req.Size,
 		Path:         req.Path,

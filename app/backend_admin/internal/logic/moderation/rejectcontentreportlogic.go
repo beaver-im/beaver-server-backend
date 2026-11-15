@@ -29,7 +29,8 @@ import (
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
 	report_models "beaver/app/platform/platform_models/report"
-	"beaver/app/platform/platform_rpc/types/platform_rpc"
+	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-backend/remote/server"
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
@@ -50,7 +51,7 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 		return nil, errors.New("举报ID不能为空")
 	}
 
-	reportRes, err := l.svcCtx.PlatformRpc.GetContentReport(l.ctx, &platform_rpc.GetContentReportReq{Id: req.ReportID})
+	reportRes, err := server.GetContentReport(l.ctx, nil, &servertype.GetContentReportReq{Id: req.ReportID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取举报详情失败",
@@ -71,7 +72,7 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 		remark = "举报驳回"
 	}
 
-	_, err = l.svcCtx.PlatformRpc.UpdateContentReports(l.ctx, &platform_rpc.UpdateContentReportsReq{
+	_, err = server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
 		Ids:          []uint64{report.Id},
 		Action:       2,
 		HandlerId:    req.UserID,
