@@ -26,14 +26,14 @@ import (
 	"errors"
 
 	beaverlog "beaver/utils/beaverlog"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
-	server "github.com/wsrh8888/beaver-backend/remote/server"
-	circlecli "github.com/wsrh8888/beaver-backend/remote/circle"
-	circletype "github.com/wsrh8888/beaver-backend/types/remote/circle"
-	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
-	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-server-backend/remote/server"
+	circlecli "github.com/wsrh8888/beaver-server-backend/remote/circle"
+	circletype "github.com/wsrh8888/beaver-server-backend/types/remote/circle"
+	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-server-backend/types/remote/moment"
 	"beaver/utils/beaverlog/model"
 )
 

@@ -1,4 +1,4 @@
-module github.com/wsrh8888/beaver-backend
+module github.com/wsrh8888/beaver-server-backend
 
 go 1.26.8
 

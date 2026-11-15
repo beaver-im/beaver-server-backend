@@ -22,9 +22,9 @@
 package handler
 
 import (
-	operationsLogic "github.com/wsrh8888/beaver-backend/app/backend_admin/internal/logic/operations"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	operationsLogic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/operations"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"beaver/common/response"
 	"net/http"
 

@@ -25,8 +25,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/wsrh8888/beaver-backend/commonconfig"
-	opentype "github.com/wsrh8888/beaver-backend/types/remote/open"
+	"github.com/wsrh8888/beaver-server-backend/commonconfig"
+	opentype "github.com/wsrh8888/beaver-server-backend/types/remote/open"
 )
 
 // ExchangeToken OAuth 授权码换 token。

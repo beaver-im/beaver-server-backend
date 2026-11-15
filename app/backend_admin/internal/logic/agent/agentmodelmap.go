@@ -22,8 +22,8 @@
 package agent
 
 import (
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
 func toAgentModelInfo(item *aitype.AgentModelItem) types.AgentModelInfo {

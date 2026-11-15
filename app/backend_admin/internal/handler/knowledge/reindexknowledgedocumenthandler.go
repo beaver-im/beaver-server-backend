@@ -22,9 +22,9 @@
 package knowledge
 
 import (
-	knowledgeLogic "github.com/wsrh8888/beaver-backend/app/backend_admin/internal/logic/knowledge"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	knowledgeLogic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/knowledge"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"beaver/common/response"
 	"net/http"
 

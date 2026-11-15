@@ -25,8 +25,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/wsrh8888/beaver-backend/commonconfig"
-	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
+	"github.com/wsrh8888/beaver-server-backend/commonconfig"
+	momenttype "github.com/wsrh8888/beaver-server-backend/types/remote/moment"
 )
 
 // ListMoments 列圈子动态（管理后台 / 运营概览）。

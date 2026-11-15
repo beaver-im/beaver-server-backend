@@ -26,11 +26,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	report_models "beaver/app/platform/platform_models/report"
-	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
-	server "github.com/wsrh8888/beaver-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"

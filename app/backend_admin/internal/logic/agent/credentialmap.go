@@ -22,8 +22,8 @@
 package agent
 
 import (
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
 // toAgentCredentialInfo 接入通道对外项映射。platform 侧已只给 key_hint/key_configured，此处原样透出。

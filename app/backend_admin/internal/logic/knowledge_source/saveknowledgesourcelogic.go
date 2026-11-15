@@ -10,15 +10,15 @@
 package knowledge_source
 
 import (
-	ai "github.com/wsrh8888/beaver-backend/remote/ai"
+	ai "github.com/wsrh8888/beaver-server-backend/remote/ai"
 	"context"
 	"errors"
 	"strings"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-backend/app/backend_models"
-	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
+	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )

@@ -24,10 +24,10 @@ package handler
 import (
 	"beaver/common/response"
 	"fmt"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	server "github.com/wsrh8888/beaver-backend/remote/server"
-	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	server "github.com/wsrh8888/beaver-server-backend/remote/server"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 	"net/http"
 	"time"
 

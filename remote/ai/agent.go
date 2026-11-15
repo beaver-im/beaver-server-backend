@@ -29,8 +29,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/wsrh8888/beaver-backend/commonconfig"
-	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
+	"github.com/wsrh8888/beaver-server-backend/commonconfig"
+	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
 func GetAgentApp(ctx context.Context, header http.Header, in *aitype.GetAgentAppReq) (*aitype.GetAgentAppRes, error) {

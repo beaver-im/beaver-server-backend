@@ -13,10 +13,10 @@ import (
 	"context"
 	"strings"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	doccli "github.com/wsrh8888/beaver-backend/remote/doc"
-	doctype "github.com/wsrh8888/beaver-backend/types/remote/doc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	doccli "github.com/wsrh8888/beaver-server-backend/remote/doc"
+	doctype "github.com/wsrh8888/beaver-server-backend/types/remote/doc"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )

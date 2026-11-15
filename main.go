@@ -31,7 +31,7 @@ import (
 	"flag"
 	"fmt"
 
-	"github.com/wsrh8888/beaver-backend/database"
+	"github.com/wsrh8888/beaver-server-backend/database"
 )
 
 const backendDSN = "root:123456@tcp(127.0.0.1:3306)/beaver_backend?charset=utf8mb4&parseTime=True&loc=Local"

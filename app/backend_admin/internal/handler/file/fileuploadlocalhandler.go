@@ -30,10 +30,10 @@ import (
 	"beaver/common/response"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
-	filecommon "github.com/wsrh8888/beaver-backend/app/backend_admin/internal/handler/file/common"
-	logic "github.com/wsrh8888/beaver-backend/app/backend_admin/internal/logic/file"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	filecommon "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/file/common"
+	logic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/file"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 
 	"net/http"
 

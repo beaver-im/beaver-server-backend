@@ -24,10 +24,10 @@ package circle
 import (
 	"context"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	circlecli "github.com/wsrh8888/beaver-backend/remote/circle"
-	circletype "github.com/wsrh8888/beaver-backend/types/remote/circle"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	circlecli "github.com/wsrh8888/beaver-server-backend/remote/circle"
+	circletype "github.com/wsrh8888/beaver-server-backend/types/remote/circle"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 )

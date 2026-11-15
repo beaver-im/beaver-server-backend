@@ -25,8 +25,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-backend/app/backend_models"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
 )
 
 func formatCaseInfo(c backend_models.AdminModerationCase) types.ModerationCaseInfo {

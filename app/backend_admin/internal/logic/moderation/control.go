@@ -27,12 +27,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
-	servertype "github.com/wsrh8888/beaver-backend/types/remote/server"
-	server "github.com/wsrh8888/beaver-backend/remote/server"
-	momentcli "github.com/wsrh8888/beaver-backend/remote/moment"
-	momenttype "github.com/wsrh8888/beaver-backend/types/remote/moment"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
+	server "github.com/wsrh8888/beaver-server-backend/remote/server"
+	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"
+	momenttype "github.com/wsrh8888/beaver-server-backend/types/remote/moment"
 	beaverlog "beaver/utils/beaverlog"
 	"beaver/utils/beaverlog/model"
 

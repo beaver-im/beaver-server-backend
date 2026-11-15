@@ -25,11 +25,11 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	ai "github.com/wsrh8888/beaver-backend/remote/ai"
+	ai "github.com/wsrh8888/beaver-server-backend/remote/ai"
 	"strings"
 
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	aitype "github.com/wsrh8888/beaver-backend/types/remote/ai"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
 // validateKnowledgeBindings 保存 AgentApp 时校验其 knowledge_ids 绑定：

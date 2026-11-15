@@ -23,9 +23,9 @@ package handler
 
 import (
 	"beaver/common/response"
-	logic "github.com/wsrh8888/beaver-backend/app/backend_admin/internal/logic/file"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/types"
+	logic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/file"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"

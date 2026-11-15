@@ -22,11 +22,11 @@
 package main
 
 import (
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/config"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/handler"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/middleware"
-	"github.com/wsrh8888/beaver-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-backend/database"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/config"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/middleware"
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/wsrh8888/beaver-server-backend/database"
 	"beaver/common/etcd"
 	"beaver/utils/beaverlog"
 	"flag"
