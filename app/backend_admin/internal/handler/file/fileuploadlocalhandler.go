@@ -27,9 +27,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"beaver/common/response"
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-server-backend/pkg/common/response"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog/model"
 	filecommon "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/file/common"
 	logic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/file"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"

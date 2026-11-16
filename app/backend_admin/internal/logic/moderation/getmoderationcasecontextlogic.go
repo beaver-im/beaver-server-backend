@@ -33,8 +33,8 @@ import (
 	momenttype "github.com/wsrh8888/beaver-server-backend/types/remote/moment"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog/model"
 
 	"gorm.io/gorm"
 )

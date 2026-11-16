@@ -28,7 +28,7 @@ import (
 	"regexp"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
-	"beaver/core/coregorm"
+	"github.com/wsrh8888/beaver-server-backend/pkg/core/coregorm"
 )
 
 const backendDBName = "beaver_backend"

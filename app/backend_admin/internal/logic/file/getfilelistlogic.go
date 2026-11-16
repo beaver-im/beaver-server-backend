@@ -24,8 +24,8 @@ package logic
 import (
 	"context"
 
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog/model"
 
 	filecommon "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/file/common"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"

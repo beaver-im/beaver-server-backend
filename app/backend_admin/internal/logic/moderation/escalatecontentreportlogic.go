@@ -26,7 +26,7 @@ import (
 	"errors"
 	"fmt"
 
-	report_models "beaver/app/platform/platform_models/report"
+	report_models "github.com/wsrh8888/beaver-server-backend/pkg/app/platform/platform_models/report"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
@@ -34,8 +34,8 @@ import (
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog/model"
 )
 
 type EscalateContentReportLogic struct {

@@ -25,7 +25,7 @@ import (
 	logic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/feedback"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"beaver/common/response"
+	"github.com/wsrh8888/beaver-server-backend/pkg/common/response"
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"

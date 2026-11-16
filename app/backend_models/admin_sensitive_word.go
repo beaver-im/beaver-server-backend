@@ -21,7 +21,7 @@
 
 package backend_models
 
-import "beaver/common/models"
+import "github.com/wsrh8888/beaver-server-backend/pkg/common/models"
 
 // AdminSensitiveWord 运营敏感词库（后台域）
 type AdminSensitiveWord struct {

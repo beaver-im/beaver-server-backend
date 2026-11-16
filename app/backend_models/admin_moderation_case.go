@@ -22,7 +22,7 @@
 package backend_models
 
 import (
-	"beaver/common/models"
+	"github.com/wsrh8888/beaver-server-backend/pkg/common/models"
 	"time"
 )
 

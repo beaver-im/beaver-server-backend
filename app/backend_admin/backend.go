@@ -26,8 +26,8 @@ import (
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/database"
-	"beaver/common/etcd"
-	"beaver/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/pkg/common/etcd"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
 	"flag"
 	"fmt"
 

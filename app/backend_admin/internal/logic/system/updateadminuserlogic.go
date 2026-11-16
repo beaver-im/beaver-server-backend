@@ -25,9 +25,9 @@ import (
 	"context"
 	"errors"
 
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
-	"beaver/utils/pwd"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog/model"
+	"github.com/wsrh8888/beaver-server-backend/pkg/utils/pwd"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
