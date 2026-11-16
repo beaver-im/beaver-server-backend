@@ -117,33 +117,33 @@ type (
 service backend {
 	@doc "获取用户列表"
 	@handler getUserList
-	get /admin/backend/user/v1/list (GetUserListReq) returns (GetUserListRes)
+	get /beaver/admin/backend/user/v1/list (GetUserListReq) returns (GetUserListRes)
 
 	@doc "获取用户详情"
 	@handler getUserDetail
-	get /admin/backend/user/v1/detail (GetUserDetailReq) returns (GetUserDetailRes)
+	get /beaver/admin/backend/user/v1/detail (GetUserDetailReq) returns (GetUserDetailRes)
 
 	@doc "创建用户"
 	@handler createUser
-	post /admin/backend/user/v1/create (CreateUserReq) returns (CreateUserRes)
+	post /beaver/admin/backend/user/v1/create (CreateUserReq) returns (CreateUserRes)
 
 	@doc "更新用户"
 	@handler updateUser
-	post /admin/backend/user/v1/update (UpdateUserReq) returns (UpdateUserRes)
+	post /beaver/admin/backend/user/v1/update (UpdateUserReq) returns (UpdateUserRes)
 
 	@doc "删除用户"
 	@handler deleteUser
-	post /admin/backend/user/v1/delete (DeleteUserReq) returns (DeleteUserRes)
+	post /beaver/admin/backend/user/v1/delete (DeleteUserReq) returns (DeleteUserRes)
 
 	@doc "批量删除用户"
 	@handler batchDeleteUsers
-	post /admin/backend/user/v1/batch_delete (BatchDeleteUsersReq) returns (BatchDeleteUsersRes)
+	post /beaver/admin/backend/user/v1/batch_delete (BatchDeleteUsersReq) returns (BatchDeleteUsersRes)
 
 	@doc "重置用户密码"
 	@handler resetUserPassword
-	post /admin/backend/user/v1/reset_password (ResetUserPasswordReq) returns (ResetUserPasswordRes)
+	post /beaver/admin/backend/user/v1/reset_password (ResetUserPasswordReq) returns (ResetUserPasswordRes)
 
 	@doc "批量更新用户状态"
 	@handler batchUpdateUserStatus
-	post /admin/backend/user/v1/batch_update_status (BatchUpdateUserStatusReq) returns (BatchUpdateUserStatusRes)
+	post /beaver/admin/backend/user/v1/batch_update_status (BatchUpdateUserStatusReq) returns (BatchUpdateUserStatusRes)
 }
