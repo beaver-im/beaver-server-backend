@@ -25,7 +25,7 @@ import (
 	moderationLogic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/moderation"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-server-backend/pkg/common/response"
+	"beaver/common/response"
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"

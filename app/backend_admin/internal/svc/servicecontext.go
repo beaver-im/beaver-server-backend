@@ -22,9 +22,9 @@
 package svc
 
 import (
-	"github.com/wsrh8888/beaver-server-backend/pkg/core/coregorm"
-	"github.com/wsrh8888/beaver-server-backend/pkg/core/coreredis"
-	versionPkg "github.com/wsrh8888/beaver-server-backend/pkg/core/version"
+	"beaver/core/coregorm"
+	"beaver/core/coreredis"
+	versionPkg "beaver/core/version"
 	circlecli "github.com/wsrh8888/beaver-server-backend/remote/circle"
 	doccli "github.com/wsrh8888/beaver-server-backend/remote/doc"
 	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"

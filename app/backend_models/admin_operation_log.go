@@ -21,7 +21,7 @@
 
 package backend_models
 
-import "github.com/wsrh8888/beaver-server-backend/pkg/common/models"
+import "beaver/common/models"
 
 // AdminOperationLog 管理员操作审计日志
 type AdminOperationLog struct {

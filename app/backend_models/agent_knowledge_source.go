@@ -41,7 +41,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/wsrh8888/beaver-server-backend/pkg/common/models"
+	"beaver/common/models"
 )
 
 // DefaultAgentKnowledgeSourceTopK 场景知识源默认召回条数。

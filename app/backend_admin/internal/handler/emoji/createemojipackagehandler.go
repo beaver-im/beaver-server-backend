@@ -22,7 +22,7 @@
 package handler
 
 import (
-	"github.com/wsrh8888/beaver-server-backend/pkg/common/response"
+	"beaver/common/response"
 	"errors"
 	"net/http"
 

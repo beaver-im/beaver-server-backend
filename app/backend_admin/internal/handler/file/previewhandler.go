@@ -22,7 +22,7 @@
 package handler
 
 import (
-	"github.com/wsrh8888/beaver-server-backend/pkg/common/response"
+	"beaver/common/response"
 	"fmt"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"

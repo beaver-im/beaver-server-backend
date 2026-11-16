@@ -15,7 +15,7 @@ import (
 	agentLogic "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/agent"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-server-backend/pkg/common/response"
+	"beaver/common/response"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
 )

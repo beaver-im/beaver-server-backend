@@ -30,8 +30,8 @@ import (
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
 
-	beaverlog "github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog"
-	"github.com/wsrh8888/beaver-server-backend/pkg/utils/beaverlog/model"
+	beaverlog "beaver/utils/beaverlog"
+	"beaver/utils/beaverlog/model"
 )
 
 type CreateSensitiveWordLogic struct {
