@@ -10,7 +10,6 @@
 package agent
 
 import (
-	"beaver/common/identity"
 	"context"
 
 	ai "github.com/wsrh8888/beaver-server-backend/remote/ai"
@@ -52,7 +51,7 @@ func (l *CreateAgentAppLogic) CreateAgentApp(req *types.CreateAgentAppReq) (resp
 		Variables:        req.Variables,
 		Status:           int32(req.Status),
 		Sort:             int32(req.Sort),
-		CreatedBy:        identity.UserID(l.ctx),
+		CreatedBy:        req.AdminID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "创建AI应用失败", Data: map[string]any{"err": err.Error()}})

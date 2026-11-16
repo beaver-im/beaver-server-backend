@@ -132,12 +132,12 @@ func GetFileType(suffix string) string {
 	return "unknown"
 }
 
-// BuildLocalFileURL 生成本地文件的完整访问 URL（与 file_api 保持一致）
+// BuildLocalFileURL 生成本地文件的完整访问 URL（与 asset 服务六段预览路由保持一致）
 func BuildLocalFileURL(domain, fileKey string) string {
 	if domain == "" {
-		return fmt.Sprintf("/api/file/preview/%s", fileKey)
+		return fmt.Sprintf("/beaver/api/file/preview/v1/get?fileKey=%s", fileKey)
 	}
-	return fmt.Sprintf("%s/api/file/preview/%s", strings.TrimRight(domain, "/"), fileKey)
+	return fmt.Sprintf("%s/beaver/api/file/preview/v1/get?fileKey=%s", strings.TrimRight(domain, "/"), fileKey)
 }
 
 // BuildQiniuFileURL 生成七牛云文件的完整访问 URL

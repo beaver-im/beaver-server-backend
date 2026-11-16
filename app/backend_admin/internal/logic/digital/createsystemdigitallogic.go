@@ -22,7 +22,6 @@
 package digital
 
 import (
-	"beaver/common/identity"
 	"context"
 
 	beaverlog "beaver/utils/beaverlog"
@@ -52,7 +51,7 @@ func (l *CreateSystemDigitalLogic) CreateSystemDigital(req *types.CreateSystemDi
 		Runtime:      req.Runtime,
 		Visibility:   req.Visibility,
 		Source:       "system", // 管理后台创建的系统数字伙伴（原 open_models.DigitalSourceSystem）
-		OwnerId:      identity.UserID(l.ctx),
+		OwnerId:      req.AdminID,
 		SystemPrompt: req.SystemPrompt,
 		LlmModelId:   req.LLMModelID,
 		Tools:        req.Tools,

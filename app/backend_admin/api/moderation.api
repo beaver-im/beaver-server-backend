@@ -26,6 +26,7 @@ type (
 		CreatedAt      string `json:"createdAt"`
 	}
 	EscalateContentReportReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		ReportID uint64 `json:"reportId"`
 		Priority int    `json:"priority,optional"`
 	}
@@ -37,6 +38,7 @@ type (
 
 type (
 	RejectContentReportReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		ReportID     uint64 `json:"reportId"`
 		HandleRemark string `json:"handleRemark,optional"`
 	}
@@ -116,6 +118,7 @@ type (
 		Status  int    `json:"status"`
 	}
 	CreateModerationCaseReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		TargetType  int    `json:"targetType"`
 		TargetID    string `json:"targetId"`
 		Title       string `json:"title"`
@@ -127,6 +130,7 @@ type (
 		CaseNo string `json:"caseNo"`
 	}
 	HandleModerationCaseReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		CaseID       uint64                    `json:"id"`
 		Status       int                       `json:"status"`
 		HandleRemark string                    `json:"handleRemark,optional"`
@@ -144,7 +148,8 @@ type (
 // ==================== 快捷管控 ====================
 type (
 	ExecuteUserControlReq {
-		UserID       string `json:"userId"`
+		AdminID      string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+		TargetUserID string `json:"userId"` // 被管控的目标用户ID
 		Action       string `json:"action"`
 		Reason       string `json:"reason,optional"`
 		CaseID       uint64 `json:"caseId,optional"`
@@ -206,6 +211,7 @@ type (
 
 type (
 	CreateSensitiveWordReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Word     string `json:"word"`
 		Category string `json:"category,optional"`
 		Level    int    `json:"level,optional"`
@@ -218,6 +224,7 @@ type (
 
 type (
 	UpdateSensitiveWordReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		ID       uint64 `json:"id"`
 		Word     string `json:"word,optional"`
 		Category string `json:"category,optional"`
@@ -230,6 +237,7 @@ type (
 
 type (
 	DeleteSensitiveWordReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		ID     uint64 `json:"id"`
 	}
 	DeleteSensitiveWordRes {}
@@ -237,7 +245,7 @@ type (
 
 @server (
 	group: moderation
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "内容举报列表"

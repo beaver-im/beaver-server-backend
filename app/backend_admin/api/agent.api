@@ -38,6 +38,7 @@ type (
 	}
 
 	CreateAgentAppReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Name             string `json:"name"`
 		Scene            string `json:"scene"`
 		SystemPrompt     string `json:"systemPrompt,optional"`
@@ -357,7 +358,7 @@ type (
 
 @server (
 	group: agent
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@handler GetAgentAppList

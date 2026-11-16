@@ -54,7 +54,7 @@ type (
 
 @server (
 	group: overview
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "运营工作台概览"

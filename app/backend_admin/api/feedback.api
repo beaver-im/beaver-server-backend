@@ -52,6 +52,7 @@ type (
 // 处理反馈
 type (
 	HandleFeedbackReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Id           uint   `json:"id"`
 		Status       int    `json:"status"`       // 处理状态
 		HandleResult string `json:"handleResult"` // 处理结果
@@ -69,7 +70,7 @@ type (
 
 @server (
 	group: feedback
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "获取反馈列表"

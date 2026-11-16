@@ -40,6 +40,7 @@ type (
 // 获取菜单列表
 type (
 	GetMenuListReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	}
 	GetMenuListRes {
 		List []GetMenuListItem `json:"list"`
@@ -147,6 +148,7 @@ type (
 		AuthorityNames []string `json:"authorityNames"`
 	}
 	CreateAdminUserReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		NickName     string `json:"nickName"`
 		Phone        string `json:"phone"`
 		Password     string `json:"password"`
@@ -167,7 +169,7 @@ type (
 
 @server (
 	group: system
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "创建菜单"

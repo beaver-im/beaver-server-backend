@@ -90,6 +90,7 @@ type (
 // 创建表情包集合
 type (
 	CreateEmojiPackageReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Title       string  `json:"title"`
 		CoverFile   *string `json:"coverFile,optional"`
 		Description string  `json:"description"`
@@ -195,7 +196,7 @@ type (
 
 @server (
 	group: emoji
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "获取表情图片列表"

@@ -22,7 +22,6 @@
 package moderation
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 	"fmt"
@@ -76,7 +75,7 @@ func (l *CreateModerationCaseLogic) CreateModerationCase(req *types.CreateModera
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "create_case", "case", fmt.Sprintf("%d", caseRecord.Id), uint64(caseRecord.Id),
+	l.svcCtx.RecordOperation(req.AdminID, "create_case", "case", fmt.Sprintf("%d", caseRecord.Id), uint64(caseRecord.Id),
 		fmt.Sprintf("手动创建工单 targetType=%d targetId=%s", req.TargetType, req.TargetID), "success", "")
 
 	return &types.CreateModerationCaseRes{CaseID: uint64(caseRecord.Id), CaseNo: caseRecord.CaseNo}, nil

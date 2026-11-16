@@ -22,7 +22,6 @@
 package workbench
 
 import (
-	"beaver/common/identity"
 	"context"
 
 	beaverlog "beaver/utils/beaverlog"
@@ -52,7 +51,7 @@ func (l *UpdateWorkbenchAppLogic) UpdateWorkbenchApp(req *types.UpdateWorkbenchA
 		Icon:           req.Icon,
 		EntryConfig:    toProtoEntryConfig(req.EntryConfig),
 		Remark:         req.Remark,
-		OperatorId:     identity.UserID(l.ctx),
+		OperatorId:     req.AdminID,
 	}
 	if req.AppType != nil {
 		v := int32(*req.AppType)

@@ -22,7 +22,6 @@
 package moderation
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 	"fmt"
@@ -102,7 +101,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		Ids:          []uint64{report.Id},
 		Action:       1,
 		CaseId:       uint64(caseRecord.Id),
-		HandlerId:    identity.UserID(l.ctx),
+		HandlerId:    req.AdminID,
 		HandleRemark: "举报立案",
 	})
 	if err != nil {
@@ -113,7 +112,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "escalate_report", "report", fmt.Sprintf("%d", report.Id), uint64(caseRecord.Id),
+	l.svcCtx.RecordOperation(req.AdminID, "escalate_report", "report", fmt.Sprintf("%d", report.Id), uint64(caseRecord.Id),
 		fmt.Sprintf("举报立案 targetType=%d targetId=%s", report.TargetType, report.TargetId), "success", "")
 
 	return &types.EscalateContentReportRes{CaseID: uint64(caseRecord.Id), CaseNo: caseRecord.CaseNo}, nil

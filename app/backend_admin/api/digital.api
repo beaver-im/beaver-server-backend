@@ -30,6 +30,7 @@ type (
 
 type (
 	CreateSystemDigitalReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Name        string `json:"name"`
 		Description string `json:"description,optional"`
 		Avatar      string `json:"avatar,optional"`
@@ -63,7 +64,7 @@ type (
 
 @server (
 	group: digital
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@handler GetDigitalList

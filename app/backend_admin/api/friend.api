@@ -173,7 +173,7 @@ type (
 
 @server (
 	group: friend
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "获取好友关系列表"

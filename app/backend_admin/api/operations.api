@@ -169,7 +169,7 @@ type (
 
 @server (
 	group: operations
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "用户运营360"

@@ -81,6 +81,7 @@ type (
 // 文件上传七牛云
 type (
 	FileUploadQiniuReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Source string `form:"source,optional"` // 文件来源：qiniu 或 local
 	}
 	FileUploadQiniuRes {
@@ -116,7 +117,7 @@ type (
 
 @server (
 	group: file
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "获取文件列表"

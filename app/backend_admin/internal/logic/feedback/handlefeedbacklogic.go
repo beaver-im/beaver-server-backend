@@ -22,7 +22,6 @@
 package logic
 
 import (
-	"beaver/common/identity"
 	"context"
 
 	beaverlog "beaver/utils/beaverlog"
@@ -49,7 +48,7 @@ func (l *HandleFeedbackLogic) HandleFeedback(req *types.HandleFeedbackReq) (resp
 		Id:           uint64(req.Id),
 		Status:       int32(req.Status),
 		HandleResult: req.HandleResult,
-		HandlerId:    identity.UserID(l.ctx),
+		HandlerId:    req.AdminID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

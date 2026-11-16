@@ -149,7 +149,7 @@ type (
 
 @server (
 	group: knowledge_source
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@handler ListKnowledgeSource

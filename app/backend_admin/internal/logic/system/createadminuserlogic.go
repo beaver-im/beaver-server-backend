@@ -22,7 +22,6 @@
 package system
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 	"fmt"
@@ -66,7 +65,7 @@ func (l *CreateAdminUserLogic) CreateAdminUser(req *types.CreateAdminUserReq) (r
 		Phone:     req.Phone,
 		Password:  pwd.HahPwd(req.Password),
 		Status:    1,
-		CreatedBy: identity.UserID(l.ctx),
+		CreatedBy: req.AdminID,
 	}
 	if err = l.svcCtx.DB.Create(&adminUser).Error; err != nil {
 		l.logger.Error(model.LogMsg{
@@ -96,7 +95,7 @@ func (l *CreateAdminUserLogic) CreateAdminUser(req *types.CreateAdminUserReq) (r
 		Text: "管理员账号创建成功",
 		Data: map[string]interface{}{
 			"userId":     userID,
-			"operatorId": identity.UserID(l.ctx),
+			"operatorId": req.AdminID,
 		},
 	})
 	return &types.CreateAdminUserRes{UserID: userID}, nil

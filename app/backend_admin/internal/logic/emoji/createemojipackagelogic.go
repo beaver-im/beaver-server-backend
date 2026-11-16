@@ -22,7 +22,6 @@
 package logic
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 
@@ -52,7 +51,7 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 	if req.Title == "" {
 		return nil, errors.New("表情包名称不能为空")
 	}
-	if identity.UserID(l.ctx) == "" {
+	if req.AdminID == "" {
 		return nil, errors.New("用户ID不能为空")
 	}
 
@@ -64,7 +63,7 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 	rpcRes, err := server.SaveEmojiPackage(l.ctx, nil, &servertype.SaveEmojiPackageReq{
 		Title:       req.Title,
 		CoverFile:   coverFile,
-		UserId:      identity.UserID(l.ctx),
+		UserId:      req.AdminID,
 		Description: req.Description,
 		Type:        req.Type,
 	})

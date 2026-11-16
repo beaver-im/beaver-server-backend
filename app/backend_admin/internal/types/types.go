@@ -288,6 +288,7 @@ type ContentReportInfo struct {
 }
 
 type CreateAdminUserReq struct {
+	AdminID      string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	NickName     string `json:"nickName"`
 	Phone        string `json:"phone"`
 	Password     string `json:"password"`
@@ -299,6 +300,7 @@ type CreateAdminUserRes struct {
 }
 
 type CreateAgentAppReq struct {
+	AdminID          string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	Name             string `json:"name"`
 	Scene            string `json:"scene"`
 	SystemPrompt     string `json:"systemPrompt,optional"`
@@ -388,6 +390,7 @@ type CreateAuthorityRes struct {
 }
 
 type CreateEmojiPackageReq struct {
+	AdminID     string  `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	Title       string  `json:"title"`
 	CoverFile   *string `json:"coverFile,optional"`
 	Description string  `json:"description"`
@@ -455,6 +458,7 @@ type CreateMenuRes struct {
 }
 
 type CreateModerationCaseReq struct {
+	AdminID     string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	TargetType  int    `json:"targetType"`
 	TargetID    string `json:"targetId"`
 	Title       string `json:"title"`
@@ -468,6 +472,7 @@ type CreateModerationCaseRes struct {
 }
 
 type CreateSensitiveWordReq struct {
+	AdminID  string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	Word     string `json:"word"`
 	Category string `json:"category,optional"`
 	Level    int    `json:"level,optional"`
@@ -479,6 +484,7 @@ type CreateSensitiveWordRes struct {
 }
 
 type CreateSystemDigitalReq struct {
+	AdminID      string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	Name         string `json:"name"`
 	Description  string `json:"description,optional"`
 	Avatar       string `json:"avatar,optional"`
@@ -508,6 +514,7 @@ type CreateUserRes struct {
 }
 
 type CreateWorkbenchAppReq struct {
+	AdminID     string               `header:"Beaver-Admin-Id"`    // 当前管理员ID（网关注入的可信身份头）
 	Name        string               `json:"name"`                 // string 应用名称
 	Description string               `json:"description,optional"` // string 应用描述，可选
 	Icon        string               `json:"icon,optional"`        // string 图标 URL，可选
@@ -725,7 +732,8 @@ type DeleteMomentRes struct {
 }
 
 type DeleteSensitiveWordReq struct {
-	ID uint64 `json:"id"`
+	AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+	ID      uint64 `json:"id"`
 }
 
 type DeleteSensitiveWordRes struct {
@@ -785,6 +793,7 @@ type EmojiInfo struct {
 }
 
 type EscalateContentReportReq struct {
+	AdminID  string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	ReportID uint64 `json:"reportId"`
 	Priority int    `json:"priority,optional"`
 }
@@ -795,10 +804,11 @@ type EscalateContentReportRes struct {
 }
 
 type ExecuteUserControlReq struct {
-	UserID string `json:"userId"`
-	Action string `json:"action"`
-	Reason string `json:"reason,optional"`
-	CaseID uint64 `json:"caseId,optional"`
+	AdminID      string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+	TargetUserID string `json:"userId"`            // 被管控的目标用户ID
+	Action       string `json:"action"`
+	Reason       string `json:"reason,optional"`
+	CaseID       uint64 `json:"caseId,optional"`
 }
 
 type ExecuteUserControlRes struct {
@@ -814,7 +824,8 @@ type FileUploadLocalRes struct {
 }
 
 type FileUploadQiniuReq struct {
-	Source string `form:"source,optional"` // 文件来源：qiniu 或 local
+	AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+	Source  string `form:"source,optional"`   // 文件来源：qiniu 或 local
 }
 
 type FileUploadQiniuRes struct {
@@ -1686,6 +1697,7 @@ type GetMenuListItem struct {
 }
 
 type GetMenuListReq struct {
+	AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 }
 
 type GetMenuListRes struct {
@@ -2062,6 +2074,7 @@ type GroupOpsReportItem struct {
 }
 
 type HandleFeedbackReq struct {
+	AdminID      string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	Id           uint   `json:"id"`
 	Status       int    `json:"status"`       // 处理状态
 	HandleResult string `json:"handleResult"` // 处理结果
@@ -2071,6 +2084,7 @@ type HandleFeedbackRes struct {
 }
 
 type HandleModerationCaseReq struct {
+	AdminID      string                    `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	CaseID       uint64                    `json:"id"`
 	Status       int                       `json:"status"`
 	HandleRemark string                    `json:"handleRemark,optional"`
@@ -2322,6 +2336,7 @@ type ReindexKnowledgeDocumentRes struct {
 }
 
 type RejectContentReportReq struct {
+	AdminID      string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	ReportID     uint64 `json:"reportId"`
 	HandleRemark string `json:"handleRemark,optional"`
 }
@@ -2719,6 +2734,7 @@ type UpdateOpenBotStatusRes struct {
 }
 
 type UpdateOpenOAuthStatusReq struct {
+	AdminID  string   `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	OAuthIDs []string `json:"oauthIds"`
 	Status   int      `json:"status"` // 0禁用 1启用
 }
@@ -2728,6 +2744,7 @@ type UpdateOpenOAuthStatusRes struct {
 }
 
 type UpdateSensitiveWordReq struct {
+	AdminID  string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	ID       uint64 `json:"id"`
 	Word     string `json:"word,optional"`
 	Category string `json:"category,optional"`
@@ -2752,6 +2769,7 @@ type UpdateUserRes struct {
 }
 
 type UpdateWorkbenchAppReq struct {
+	AdminID        string                `header:"Beaver-Admin-Id"`    // 当前管理员ID（网关注入的可信身份头）
 	WorkbenchAppID string                `json:"workbenchAppId"`       // string 应用业务 ID
 	Name           string                `json:"name,optional"`        // string 应用名称，可选
 	Description    string                `json:"description,optional"` // string 应用描述，可选

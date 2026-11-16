@@ -142,7 +142,7 @@ type (
 
 @server (
 	group: knowledge
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@handler GetKnowledgeCollectionList

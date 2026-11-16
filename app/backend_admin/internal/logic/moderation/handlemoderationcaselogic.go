@@ -22,7 +22,6 @@
 package moderation
 
 import (
-	"beaver/common/identity"
 	"context"
 	"encoding/json"
 	"errors"
@@ -71,7 +70,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 	}
 
 	for _, act := range req.Actions {
-		if actErr := executeControlAction(l.ctx, l.svcCtx, identity.UserID(l.ctx), uint64(c.Id), act); actErr != nil {
+		if actErr := executeControlAction(l.ctx, l.svcCtx, req.AdminID, uint64(c.Id), act); actErr != nil {
 			l.logger.Error(model.LogMsg{
 				Text: "执行管控动作失败",
 				Data: map[string]interface{}{"action": act.Action, "err": actErr.Error()},
@@ -90,7 +89,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 	now := time.Now()
 	updates := map[string]interface{}{
 		"status":        req.Status,
-		"handler_id":    identity.UserID(l.ctx),
+		"handler_id":    req.AdminID,
 		"handle_remark": req.HandleRemark,
 		"handle_time":   &now,
 		"actions_taken": actionsJSON,
@@ -125,7 +124,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 				_, err := server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
 					Ids:          ids,
 					Action:       action,
-					HandlerId:    identity.UserID(l.ctx),
+					HandlerId:    req.AdminID,
 					HandleRemark: req.HandleRemark,
 				})
 				if err != nil {
@@ -135,14 +134,14 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 		}
 	}
 
-	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "handle_case", "case", fmt.Sprintf("%d", c.Id), uint64(c.Id),
+	l.svcCtx.RecordOperation(req.AdminID, "handle_case", "case", fmt.Sprintf("%d", c.Id), uint64(c.Id),
 		fmt.Sprintf("处置工单 status=%d remark=%s", req.Status, req.HandleRemark), "success", "")
 
 	l.logger.Info(model.LogMsg{
 		Text: "审核工单处置成功",
 		Data: map[string]interface{}{
 			"caseId":     req.CaseID,
-			"operatorId": identity.UserID(l.ctx),
+			"operatorId": req.AdminID,
 			"status":     req.Status,
 		},
 	})

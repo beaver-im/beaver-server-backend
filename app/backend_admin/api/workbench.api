@@ -12,6 +12,7 @@ type (
 
 type (
 	CreateWorkbenchAppReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		Name        string               `json:"name"` // string 应用名称
 		Description string               `json:"description,optional"` // string 应用描述，可选
 		Icon        string               `json:"icon,optional"` // string 图标 URL，可选
@@ -31,6 +32,7 @@ type (
 
 type (
 	UpdateWorkbenchAppReq {
+		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 		WorkbenchAppID string                `json:"workbenchAppId"` // string 应用业务 ID
 		Name           string                `json:"name,optional"` // string 应用名称，可选
 		Description    string                `json:"description,optional"` // string 应用描述，可选
@@ -112,7 +114,7 @@ type (
 
 @server (
 	group: workbench
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "获取工作台应用列表"

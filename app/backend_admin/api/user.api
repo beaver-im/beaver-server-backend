@@ -112,7 +112,7 @@ type (
 
 @server (
 	group: user
-	middleware: AdminAuth
+	middleware: JwtS2s
 )
 service backend {
 	@doc "获取用户列表"

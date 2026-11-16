@@ -22,7 +22,6 @@
 package open
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 
@@ -56,7 +55,7 @@ func (l *UpdateOpenOAuthStatusLogic) UpdateOpenOAuthStatus(req *types.UpdateOpen
 	rpcRes, err := opencli.UpdateOpenOAuth(l.ctx, nil, &opentype.UpdateOpenOAuthReq{
 		OauthIds:   req.OAuthIDs,
 		Status:     int32(req.Status),
-		OperatorId: identity.UserID(l.ctx),
+		OperatorId: req.AdminID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

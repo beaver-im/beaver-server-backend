@@ -22,7 +22,6 @@
 package handler
 
 import (
-	"beaver/common/identity"
 	"beaver/common/response"
 	"errors"
 	"net/http"
@@ -49,10 +48,6 @@ func CreateEmojiHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 		}
 		if req.Title == "" {
 			response.Response(r, w, nil, errors.New("表情名称不能为空"))
-			return
-		}
-		if identity.UserID(r.Context()) == "" {
-			response.Response(r, w, nil, errors.New("创建者ID不能为空"))
 			return
 		}
 

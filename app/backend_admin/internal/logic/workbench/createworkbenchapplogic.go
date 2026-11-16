@@ -22,7 +22,6 @@
 package workbench
 
 import (
-	"beaver/common/identity"
 	"context"
 
 	beaverlog "beaver/utils/beaverlog"
@@ -57,7 +56,7 @@ func (l *CreateWorkbenchAppLogic) CreateWorkbenchApp(req *types.CreateWorkbenchA
 		Sort:        int32(req.Sort),
 		Status:      int32(req.Status),
 		Remark:      req.Remark,
-		OperatorId:  identity.UserID(l.ctx),
+		OperatorId:  req.AdminID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

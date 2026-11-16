@@ -23,6 +23,7 @@ package config
 
 import (
 	"github.com/wsrh8888/beaver-server-backend/commonconfig"
+	"github.com/wsrh8888/beaver-server-backend/utils/s2s"
 	"github.com/zeromicro/go-zero/rest"
 )
 
@@ -51,6 +52,11 @@ type Config struct {
 	Auth    struct {
 		AccessSecret string
 		AccessExpire int
+	}
+	// S2S 入站机器票：后台管理面统一在网关注验 Admin 票，网关注入机器票（受众 admin:internal）。
+	S2S struct {
+		Secret  string                     `json:",optional"`
+		Clients map[string]s2s.ClientEntry `json:",optional"`
 	}
 	Local struct {
 		UploadDir   string // 本地文件上传目录

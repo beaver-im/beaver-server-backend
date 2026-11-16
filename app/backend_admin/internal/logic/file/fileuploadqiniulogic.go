@@ -22,7 +22,6 @@
 package logic
 
 import (
-	"beaver/common/identity"
 	"context"
 
 	beaverlog "beaver/utils/beaverlog"
@@ -54,7 +53,7 @@ func (l *FileUploadQiniuLogic) FileUploadQiniu(req *types.FileUploadQiniuReq) (r
 
 	l.logger.Info(model.LogMsg{
 		Text: "七牛云文件上传请求",
-		Data: map[string]interface{}{"userId": identity.UserID(l.ctx)},
+		Data: map[string]interface{}{"adminId": req.AdminID},
 	})
 
 	return &types.FileUploadQiniuRes{

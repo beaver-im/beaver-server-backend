@@ -22,7 +22,6 @@
 package moderation
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 
@@ -44,7 +43,10 @@ func NewExecuteUserControlLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 }
 
 func (l *ExecuteUserControlLogic) ExecuteUserControl(req *types.ExecuteUserControlReq) (resp *types.ExecuteUserControlRes, err error) {
-	if req.UserID == "" {
+	if req.AdminID == "" {
+		return nil, errors.New("操作者ID不能为空")
+	}
+	if req.TargetUserID == "" {
 		return nil, errors.New("用户ID不能为空")
 	}
 	if req.Action != "ban_user" && req.Action != "unban_user" {
@@ -53,10 +55,10 @@ func (l *ExecuteUserControlLogic) ExecuteUserControl(req *types.ExecuteUserContr
 
 	act := types.ModerationControlAction{
 		Action: req.Action,
-		Target: req.UserID,
+		Target: req.TargetUserID,
 		Reason: req.Reason,
 	}
-	if err = executeControlAction(l.ctx, l.svcCtx, identity.UserID(l.ctx), req.CaseID, act); err != nil {
+	if err = executeControlAction(l.ctx, l.svcCtx, req.AdminID, req.CaseID, act); err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "用户管控失败",
 			Data: map[string]interface{}{"err": err.Error()},
@@ -66,8 +68,8 @@ func (l *ExecuteUserControlLogic) ExecuteUserControl(req *types.ExecuteUserContr
 	l.logger.Info(model.LogMsg{
 		Text: "用户管控执行成功",
 		Data: map[string]interface{}{
-			"operatorId": identity.UserID(l.ctx),
-			"userId":     req.UserID,
+			"operatorId": req.AdminID,
+			"userId":     req.TargetUserID,
 			"action":     req.Action,
 		},
 	})

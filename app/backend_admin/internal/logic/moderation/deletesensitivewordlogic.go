@@ -22,7 +22,6 @@
 package moderation
 
 import (
-	"beaver/common/identity"
 	"context"
 	"errors"
 
@@ -67,6 +66,6 @@ func (l *DeleteSensitiveWordLogic) DeleteSensitiveWord(req *types.DeleteSensitiv
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(identity.UserID(l.ctx), "delete_sensitive_word", "sensitive_word", row.Word, 0, "删除敏感词", "success", "")
+	l.svcCtx.RecordOperation(req.AdminID, "delete_sensitive_word", "sensitive_word", row.Word, 0, "删除敏感词", "success", "")
 	return &types.DeleteSensitiveWordRes{}, nil
 }

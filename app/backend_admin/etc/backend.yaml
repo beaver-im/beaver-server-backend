@@ -9,6 +9,9 @@ Log:
 Timeout: 600000 # 10分钟超时，单位毫秒，文件上传需要更长的处理时间
 Auth:
   AccessSecret: f81d1b2d8f69a503d848a2ad0b9908186bc435d36cf5a885c33491b51613240f38ff672700d60ffdf19466cc9a687620
+# 入站 S2S 机器票：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
+S2S:
+  Secret: s2s-dev-secret
   AccessExpire: 3600
 Etcd: 127.0.0.1:2379
 Mysql:

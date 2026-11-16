@@ -46,9 +46,8 @@ type ServiceContext struct {
 	DB         *gorm.DB
 	Redis      *redis.Client
 	VersionGen *versionPkg.VersionGenerator
-	// AdminAuth 由 .api 的 `middleware: AdminAuth` 声明接线，供 goctl 生成的
-	// rest.WithMiddlewares 注入；只挂在需要登录的管理面分组上。
-	AdminAuth rest.Middleware
+	// JwtS2s 由 .api 的 `@server middleware: JwtS2s` 声明接线，goctl 生成 WithMiddlewares 注入。
+	JwtS2s rest.Middleware
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
@@ -78,7 +77,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		DB:         mysqlDb,
 		Redis:      client,
 		VersionGen: versionPkg.NewVersionGenerator(client, mysqlDb),
-		AdminAuth:  middleware.NewAdminAuthMiddleware(c).Handle,
+		JwtS2s:     middleware.NewJwtS2sMiddleware(c).Handle,
 	}
 }
 

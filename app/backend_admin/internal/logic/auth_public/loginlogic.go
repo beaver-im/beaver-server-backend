@@ -88,7 +88,7 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginRes, err error
 	token, err := jwts.GenToken(jwts.JwtPayLoad{
 		NickName: adminUser.NickName,
 		UserID:   adminUser.UserID,
-	}, l.svcCtx.Config.Auth.AccessSecret, l.svcCtx.Config.Auth.AccessExpire)
+	}, l.svcCtx.Config.Auth.AccessSecret, l.svcCtx.Config.Auth.AccessExpire, jwts.AudienceAdmin)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "生成 token 失败",
