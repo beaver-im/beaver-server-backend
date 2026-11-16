@@ -29,7 +29,7 @@ import (
 	"mime/multipart"
 	"strings"
 
-	"beaver/utils/md5"
+	"github.com/wsrh8888/beaver-server-backend/utils/md5"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"

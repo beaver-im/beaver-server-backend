@@ -25,7 +25,7 @@ import (
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/user"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"beaver/common/response"
+	"github.com/wsrh8888/beaver-server-backend/common/response"
 	"net/http"
 
 	"github.com/zeromicro/go-zero/rest/httpx"

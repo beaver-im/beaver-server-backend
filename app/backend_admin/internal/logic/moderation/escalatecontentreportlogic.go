@@ -26,7 +26,6 @@ import (
 	"errors"
 	"fmt"
 
-	report_models "beaver/app/platform/platform_models/report"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
@@ -34,8 +33,8 @@ import (
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/utils/beaverlog/model"
 )
 
 type EscalateContentReportLogic struct {
@@ -65,7 +64,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		return nil, errors.New("举报不存在")
 	}
 	report := reportRes.Report
-	if report.Status != report_models.ReportStatusPending {
+	if report.Status != contentReportStatusPending {
 		return nil, errors.New("仅待处理举报可立案")
 	}
 	if report.CaseId > 0 {

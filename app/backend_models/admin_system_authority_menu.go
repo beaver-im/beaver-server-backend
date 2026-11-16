@@ -21,7 +21,7 @@
 
 package backend_models
 
-import "beaver/common/models"
+import "github.com/wsrh8888/beaver-server-backend/common/models"
 
 /**
  * @description: 表示角色-菜单关联关系数据模型

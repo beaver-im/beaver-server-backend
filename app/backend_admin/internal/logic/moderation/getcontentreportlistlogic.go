@@ -29,8 +29,8 @@ import (
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
 
-	beaverlog "beaver/utils/beaverlog"
-	"beaver/utils/beaverlog/model"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/utils/beaverlog/model"
 )
 
 type GetContentReportListLogic struct {
