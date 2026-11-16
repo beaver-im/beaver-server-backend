@@ -41,28 +41,28 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver/admin/backend/agent/v1/app_create",
-					Handler: agent.CreateAgentAppHandler(serverCtx),
+					Path:    "/beaver/admin/backend/agent/v1/create",
+					Handler: agent.CreateAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver/admin/backend/agent/v1/app_delete",
-					Handler: agent.DeleteAgentAppHandler(serverCtx),
+					Path:    "/beaver/admin/backend/agent/v1/delete",
+					Handler: agent.DeleteAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver/admin/backend/agent/v1/app_detail",
-					Handler: agent.GetAgentAppHandler(serverCtx),
+					Path:    "/beaver/admin/backend/agent/v1/detail",
+					Handler: agent.GetAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver/admin/backend/agent/v1/app_list",
-					Handler: agent.GetAgentAppListHandler(serverCtx),
+					Path:    "/beaver/admin/backend/agent/v1/list",
+					Handler: agent.GetAgentListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver/admin/backend/agent/v1/app_update",
-					Handler: agent.UpdateAgentAppHandler(serverCtx),
+					Path:    "/beaver/admin/backend/agent/v1/update",
+					Handler: agent.UpdateAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,

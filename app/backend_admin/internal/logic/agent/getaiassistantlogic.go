@@ -52,17 +52,13 @@ func (l *GetAiAssistantLogic) GetAiAssistant(req *types.GetAiAssistantReq) (resp
 	}
 	item := rpcRes.Assistant
 	if item == nil {
-		return &types.GetAiAssistantRes{Assistant: types.AiAssistantInfo{Scene: req.Scene, Status: 1, Tools: "[]", McpServerIDs: "[]"}}, nil
+		return &types.GetAiAssistantRes{Assistant: types.AiAssistantInfo{Scene: req.Scene, Status: 1}}, nil
 	}
 	return &types.GetAiAssistantRes{Assistant: types.AiAssistantInfo{
-		Scene:          item.Scene,
-		Name:           item.Name,
-		SystemPrompt:   item.SystemPrompt,
-		LLMModelID:     item.LlmModelId,
-		ModelParams:    item.ModelParams,
-		Tools:          item.Tools,
-		McpServerIDs:   item.McpServerIds,
-		OpeningMessage: item.OpeningMessage,
-		Status:         int(item.Status),
+		Scene:   item.Scene,
+		AgentID: item.AgentID,
+		Name:    item.Name,
+		Status:  int(item.Status),
+		Version: item.Version,
 	}}, nil
 }

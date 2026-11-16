@@ -6,7 +6,7 @@
 //
 // 知识源只持有引用：新建时在 platform 域建一个专属索引集合，
 // 在线文档以 source_type=doc 挂引用、本地文件解析成正文以 source_type=file 入库，
-// 运行时只认 agent_apps.knowledge_ids（各知识源集合合并去重后回写）。
+// 运行时只认 agents.knowledge_ids（各知识源集合合并去重后回写）。
 
 type (
 	// KnowledgeSourceItem 知识源实体

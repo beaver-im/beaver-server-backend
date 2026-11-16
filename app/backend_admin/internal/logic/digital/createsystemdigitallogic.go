@@ -62,8 +62,8 @@ func (l *CreateSystemDigitalLogic) CreateSystemDigital(req *types.CreateSystemDi
 		return nil, err
 	}
 	return &types.CreateSystemDigitalRes{
-		DigitalID: rpcRes.DigitalId,
-		AppKey:    rpcRes.AppKey,
-		AppSecret: rpcRes.AppSecret,
+		DigitalID:     rpcRes.DigitalId,
+		DigitalKey:    rpcRes.DigitalKey,
+		DigitalSecret: rpcRes.DigitalSecret,
 	}, nil
 }

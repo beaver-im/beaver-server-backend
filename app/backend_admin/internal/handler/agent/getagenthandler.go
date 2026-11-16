@@ -20,15 +20,15 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-func GetAgentAppHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+func GetAgentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.GetAgentAppReq
+		var req types.GetAgentReq
 		if err := httpx.Parse(r, &req); err != nil {
 			response.Response(r, w, nil, err)
 			return
 		}
-		l := agentLogic.NewGetAgentAppLogic(r.Context(), svcCtx)
-		resp, err := l.GetAgentApp(&req)
+		l := agentLogic.NewGetAgentLogic(r.Context(), svcCtx)
+		resp, err := l.GetAgent(&req)
 		response.Response(r, w, resp, err)
 	}
 }

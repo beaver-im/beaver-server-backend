@@ -20,15 +20,15 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-func DeleteAgentAppHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+func CreateAgentHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.DeleteAgentAppReq
+		var req types.CreateAgentReq
 		if err := httpx.Parse(r, &req); err != nil {
 			response.Response(r, w, nil, err)
 			return
 		}
-		l := agentLogic.NewDeleteAgentAppLogic(r.Context(), svcCtx)
-		resp, err := l.DeleteAgentApp(&req)
+		l := agentLogic.NewCreateAgentLogic(r.Context(), svcCtx)
+		resp, err := l.CreateAgent(&req)
 		response.Response(r, w, resp, err)
 	}
 }

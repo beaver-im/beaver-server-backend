@@ -76,21 +76,26 @@ type AdminUserInfo struct {
 	AuthorityNames []string `json:"authorityNames"`
 }
 
-type AgentAppInfo struct {
-	AppID            string `json:"appId"`
+type AgentInfo struct {
+	AgentID          string `json:"agentId"`
 	Name             string `json:"name"`
-	Scene            string `json:"scene"` // 场景标签：digital_builtin/window_default/chat/moment
+	Description      string `json:"description"`
+	OwnerUserID      string `json:"ownerUserId"`
+	Source           string `json:"source"`  // official | custom
+	Runtime          string `json:"runtime"` // builtin | workflow
 	SystemPrompt     string `json:"systemPrompt"`
 	LLMModelID       string `json:"llmModelId"`
 	ModelParams      string `json:"modelParams"`  // JSON
 	Tools            string `json:"tools"`        // JSON [toolId]
 	McpServerIDs     string `json:"mcpServerIds"` // JSON [mcpServerId]
-	KnowledgeIDs     string `json:"knowledgeIds"` // JSON [knowledgeId]
+	KnowledgeIDs     string `json:"knowledgeIds"` // 来自 agent_knowledge_bindings
 	OpeningMessage   string `json:"openingMessage"`
 	OpeningQuestions string `json:"openingQuestions"` // JSON
 	Variables        string `json:"variables"`        // JSON
-	Status           int    `json:"status"`
+	WorkflowConfig   string `json:"workflowConfig"`   // JSON，仅 runtime=workflow
+	Status           int    `json:"status"`           // 1启用 2停用
 	Sort             int    `json:"sort"`
+	Version          int64  `json:"version"` // 乐观锁
 	CreatedBy        string `json:"createdBy"`
 }
 
@@ -147,15 +152,11 @@ type AgentToolInfo struct {
 }
 
 type AiAssistantInfo struct {
-	Scene          string `json:"scene"`
-	Name           string `json:"name"`
-	SystemPrompt   string `json:"systemPrompt"`
-	LLMModelID     string `json:"llmModelId"`
-	ModelParams    string `json:"modelParams"`
-	Tools          string `json:"tools"`
-	McpServerIDs   string `json:"mcpServerIds"`
-	OpeningMessage string `json:"openingMessage"`
-	Status         int    `json:"status"`
+	Scene   string `json:"scene"`
+	AgentID string `json:"agentId"`
+	Name    string `json:"name"`
+	Status  int    `json:"status"`
+	Version int64  `json:"version"`
 }
 
 type AuthenticationReq struct {
@@ -299,10 +300,14 @@ type CreateAdminUserRes struct {
 	UserID string `json:"userId"`
 }
 
-type CreateAgentAppReq struct {
+type CreateAgentReq struct {
 	AdminID          string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+	AgentID          string `json:"agentId,optional"`
 	Name             string `json:"name"`
-	Scene            string `json:"scene"`
+	Scene            string `json:"scene,optional"` // 传入时创建后绑定 scene↔agent_id
+	Description      string `json:"description,optional"`
+	Source           string `json:"source,optional"`  // official | custom
+	Runtime          string `json:"runtime,optional"` // builtin | workflow
 	SystemPrompt     string `json:"systemPrompt,optional"`
 	LLMModelID       string `json:"llmModelId,optional"`
 	ModelParams      string `json:"modelParams,optional"`  // JSON
@@ -312,12 +317,13 @@ type CreateAgentAppReq struct {
 	OpeningMessage   string `json:"openingMessage,optional"`
 	OpeningQuestions string `json:"openingQuestions,optional"` // JSON
 	Variables        string `json:"variables,optional"`        // JSON
+	WorkflowConfig   string `json:"workflowConfig,optional"`   // JSON
 	Status           int    `json:"status,optional,default=1"`
 	Sort             int    `json:"sort,optional"`
 }
 
-type CreateAgentAppRes struct {
-	AppID string `json:"appId"`
+type CreateAgentRes struct {
+	AgentID string `json:"agentId"`
 }
 
 type CreateAgentCredentialReq struct {
@@ -497,9 +503,9 @@ type CreateSystemDigitalReq struct {
 }
 
 type CreateSystemDigitalRes struct {
-	DigitalID string `json:"digitalId"`
-	AppKey    string `json:"appKey,optional"`
-	AppSecret string `json:"appSecret,optional"` // 仅 external 创建时返回一次
+	DigitalID     string `json:"digitalId"`
+	DigitalKey    string `json:"digitalKey,optional"`
+	DigitalSecret string `json:"digitalSecret,optional"` // 仅 external 创建时返回一次
 }
 
 type CreateUserReq struct {
@@ -547,11 +553,11 @@ type DashboardTrendSeries struct {
 	Values []int64 `json:"values"`
 }
 
-type DeleteAgentAppReq struct {
-	AppID string `json:"appId"`
+type DeleteAgentReq struct {
+	AgentID string `json:"agentId"`
 }
 
-type DeleteAgentAppRes struct {
+type DeleteAgentRes struct {
 }
 
 type DeleteAgentCredentialReq struct {
@@ -779,7 +785,6 @@ type DigitalAdminInfo struct {
 	Visibility   string `json:"visibility"` // private|partial|public
 	Status       int    `json:"status"`     // 1启用 0禁用
 	Source       string `json:"source"`     // system|open
-	AppID        string `json:"appId"`
 	SystemPrompt string `json:"systemPrompt"`
 	LLMModelID   string `json:"llmModelId"`
 	Tools        string `json:"tools"`
@@ -845,25 +850,27 @@ type GetAdminUserListRes struct {
 	Total int64           `json:"total"`
 }
 
-type GetAgentAppListReq struct {
-	Scene    string `form:"scene,optional"`  // 可选过滤
-	Status   int    `form:"status,optional"` // 0全部 1启用 2停用
+type GetAgentListReq struct {
+	Scene    string `form:"scene,optional"`   // 传入时经 ai_assistant 解析出 agent_id 单查
+	Source   string `form:"source,optional"`  // official | custom
+	Runtime  string `form:"runtime,optional"` // builtin | workflow
+	Status   int    `form:"status,optional"`  // 0全部 1启用 2停用
 	Page     int    `form:"page,default=1"`
 	PageSize int    `form:"pageSize,default=10"`
 }
 
-type GetAgentAppListRes struct {
-	Total int64          `json:"total"`
-	List  []AgentAppInfo `json:"list"`
+type GetAgentListRes struct {
+	Total int64       `json:"total"`
+	List  []AgentInfo `json:"list"`
 }
 
-type GetAgentAppReq struct {
-	AppID string `form:"appId,optional"`
-	Scene string `form:"scene,optional"` // 按 app_id 取，或按 scene 取默认（sort 最小启用项）
+type GetAgentReq struct {
+	AgentID string `form:"agentId,optional"`
+	Scene   string `form:"scene,optional"` // 传 scene 时经 ai_assistant 解析出 agent_id
 }
 
-type GetAgentAppRes struct {
-	App AgentAppInfo `json:"app"`
+type GetAgentRes struct {
+	Agent AgentInfo `json:"agent"`
 }
 
 type GetAgentCredentialListReq struct {
@@ -2419,15 +2426,10 @@ type RetrieveKnowledgeSourceRes struct {
 }
 
 type SaveAiAssistantReq struct {
-	Scene          string `json:"scene"`
-	Name           string `json:"name,optional"`
-	SystemPrompt   string `json:"systemPrompt,optional"`
-	LLMModelID     string `json:"llmModelId,optional"`
-	ModelParams    string `json:"modelParams,optional"`
-	Tools          string `json:"tools,optional"`
-	McpServerIDs   string `json:"mcpServerIds,optional"`
-	OpeningMessage string `json:"openingMessage,optional"`
-	Status         int    `json:"status,optional"`
+	Scene   string `json:"scene"`
+	AgentID string `json:"agentId"`
+	Name    string `json:"name,optional"`
+	Status  int    `json:"status,optional"`
 }
 
 type SaveAiAssistantRes struct {
@@ -2514,10 +2516,12 @@ type UpdateAdminUserReq struct {
 type UpdateAdminUserRes struct {
 }
 
-type UpdateAgentAppReq struct {
-	AppID            string `json:"appId"`
+type UpdateAgentReq struct {
+	AgentID          string `json:"agentId"`
 	Name             string `json:"name,optional"`
-	Scene            string `json:"scene,optional"`
+	Description      string `json:"description,optional"`
+	Source           string `json:"source,optional"`
+	Runtime          string `json:"runtime,optional"`
 	SystemPrompt     string `json:"systemPrompt,optional"`
 	LLMModelID       string `json:"llmModelId,optional"`
 	ModelParams      string `json:"modelParams,optional"`
@@ -2527,11 +2531,13 @@ type UpdateAgentAppReq struct {
 	OpeningMessage   string `json:"openingMessage,optional"`
 	OpeningQuestions string `json:"openingQuestions,optional"`
 	Variables        string `json:"variables,optional"`
+	WorkflowConfig   string `json:"workflowConfig,optional"`
 	Status           int    `json:"status,optional"`
 	Sort             int    `json:"sort,optional"`
+	Version          int64  `json:"version,optional"`
 }
 
-type UpdateAgentAppRes struct {
+type UpdateAgentRes struct {
 }
 
 type UpdateAgentCredentialReq struct {

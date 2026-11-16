@@ -66,7 +66,6 @@ func (l *GetDigitalListLogic) GetDigitalList(req *types.GetDigitalListReq) (resp
 			Visibility:   item.Visibility,
 			Status:       int(item.Status),
 			Source:       item.Source,
-			AppID:        item.AppId,
 			SystemPrompt: item.SystemPrompt,
 			LLMModelID:   item.LlmModelId,
 			Tools:        item.Tools,

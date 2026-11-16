@@ -30,7 +30,7 @@
  *     由 platform 的 ingest 自动拉取并索引源文档（引用云文档语义）；
  *   - 本地上传的文件解析成正文后以 source_type=file 写入同一个集合。
  *
- * 运行时只认 agent_apps.knowledge_ids：本表任何增删改都由后端把各知识源的索引集合
+ * 运行时只认 agent_knowledge_bindings：本表任何增删改都由后端把各知识源的索引集合
  * 合并去重后回写，agent 侧不感知分组。
  */
 

@@ -34,7 +34,7 @@ import (
 	"gorm.io/gorm"
 )
 
-// sceneMaxLen 场景标识最大长度，与 agent_apps.scene 列宽保持一致。
+// sceneMaxLen 场景标识最大长度，与 ai_assistant.scene 列宽保持一致。
 const sceneMaxLen = 32
 
 // requireScene 场景是知识源唯一的归属维度，空值一律拒绝。
@@ -75,7 +75,7 @@ func sourceCollectionID(ids backend_models.KnowledgeIDList) string {
 
 // loadSceneKnowledgeIDs 把该场景所有知识源引入的索引集合合并去重。
 //
-// 这是运行时检索列表的唯一来源：agent 侧只认 agent_apps.knowledge_ids，
+// 这是运行时检索列表的唯一来源：agent 侧只认 agent_knowledge_bindings，
 // 知识源任何增删改后都调用它重算，同一个集合被多个知识源引入也只检索一次。
 func loadSceneKnowledgeIDs(db *gorm.DB, scene string) []string {
 	var rows []backend_models.AgentKnowledgeSource
@@ -96,39 +96,49 @@ func loadSceneKnowledgeIDs(db *gorm.DB, scene string) []string {
 	return ids
 }
 
-// syncSceneKnowledgeIDs 知识源增删改后回写运行时扁平列表。
-// agent_apps 里没有该场景记录时补建一条（只带 scene 与 knowledge_ids，其余字段留空）。
+// syncSceneKnowledgeIDs 知识源增删改后回写 agent 的知识绑定。
+// scene → agent_id 走 ai_assistant；绑定缺失时补建一个最小 Agent 并绑定，
+// knowledge_ids 由 AI 侧落成 agent_knowledge_bindings，Agent 表不再存该 JSON。
 func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logger *beaverlog.Logger, scene string) error {
 	payload, marshalErr := json.Marshal(loadSceneKnowledgeIDs(svcCtx.DB, scene))
 	if marshalErr != nil {
 		return marshalErr
 	}
-	listRes, listErr := ai.ListAgentApps(ctx, nil, &aitype.ListAgentAppsReq{
-		Scene:    scene,
-		Page:     1,
-		PageSize: 20,
-	})
-	if listErr != nil {
-		logger.Error(model.LogMsg{Text: "查询场景应用失败", Data: map[string]interface{}{"scene": scene, "err": listErr.Error()}})
+	assistantRes, err := ai.GetAiAssistant(ctx, nil, &aitype.GetAiAssistantReq{Scene: scene})
+	if err != nil {
+		logger.Error(model.LogMsg{Text: "查询场景 Agent 绑定失败", Data: map[string]interface{}{"scene": scene, "err": err.Error()}})
 		return errors.New("同步检索配置失败")
 	}
-	if len(listRes.Apps) == 0 {
-		if _, createErr := ai.CreateAgentApp(ctx, nil, &aitype.CreateAgentAppReq{
+	agentID := ""
+	if assistantRes.Assistant != nil {
+		agentID = strings.TrimSpace(assistantRes.Assistant.AgentID)
+	}
+	if agentID == "" {
+		createRes, createErr := ai.CreateAgent(ctx, nil, &aitype.CreateAgentReq{
 			Name:         scene,
-			Scene:        scene,
+			Source:       "custom",
+			Runtime:      "builtin",
 			KnowledgeIds: string(payload),
 			Status:       1,
-		}); createErr != nil {
-			logger.Error(model.LogMsg{Text: "补建场景应用失败", Data: map[string]interface{}{"scene": scene, "err": createErr.Error()}})
+		})
+		if createErr != nil {
+			logger.Error(model.LogMsg{Text: "补建场景 Agent 失败", Data: map[string]interface{}{"scene": scene, "err": createErr.Error()}})
+			return errors.New("同步检索配置失败")
+		}
+		agentID = createRes.AgentID
+		if _, bindErr := ai.SaveAiAssistant(ctx, nil, &aitype.SaveAiAssistantReq{
+			Scene: scene, AgentID: agentID, Status: 1,
+		}); bindErr != nil {
+			logger.Error(model.LogMsg{Text: "绑定场景 Agent 失败", Data: map[string]interface{}{"scene": scene, "err": bindErr.Error()}})
 			return errors.New("同步检索配置失败")
 		}
 		return nil
 	}
-	if _, updateErr := ai.UpdateAgentApp(ctx, nil, &aitype.UpdateAgentAppReq{
-		AppId:        listRes.Apps[0].AppId,
+	if _, updateErr := ai.UpdateAgent(ctx, nil, &aitype.UpdateAgentReq{
+		AgentID:      agentID,
 		KnowledgeIds: string(payload),
 	}); updateErr != nil {
-		logger.Error(model.LogMsg{Text: "回写场景知识列表失败", Data: map[string]interface{}{"scene": scene, "err": updateErr.Error()}})
+		logger.Error(model.LogMsg{Text: "回写 Agent 知识绑定失败", Data: map[string]interface{}{"scene": scene, "err": updateErr.Error()}})
 		return errors.New("同步检索配置失败")
 	}
 	return nil

@@ -22,23 +22,23 @@ import (
 	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
-type DeleteAgentAppLogic struct {
+type DeleteAgentLogic struct {
 	logger *beaverlog.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-func NewDeleteAgentAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *DeleteAgentAppLogic {
-	return &DeleteAgentAppLogic{logger: beaverlog.New("delete_agent_app", ctx), ctx: ctx, svcCtx: svcCtx}
+func NewDeleteAgentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *DeleteAgentLogic {
+	return &DeleteAgentLogic{logger: beaverlog.New("delete_agent", ctx), ctx: ctx, svcCtx: svcCtx}
 }
 
-func (l *DeleteAgentAppLogic) DeleteAgentApp(req *types.DeleteAgentAppReq) (resp *types.DeleteAgentAppRes, err error) {
-	_, err = ai.DeleteAgentApp(l.ctx, nil, &aitype.DeleteAgentAppReq{
-		AppId: req.AppID,
+func (l *DeleteAgentLogic) DeleteAgent(req *types.DeleteAgentReq) (resp *types.DeleteAgentRes, err error) {
+	_, err = ai.DeleteAgent(l.ctx, nil, &aitype.DeleteAgentReq{
+		AgentID: req.AgentID,
 	})
 	if err != nil {
-		l.logger.Error(model.LogMsg{Text: "删除AI应用失败", Data: map[string]any{"appId": req.AppID, "err": err.Error()}})
+		l.logger.Error(model.LogMsg{Text: "删除AI应用失败", Data: map[string]any{"agentId": req.AgentID, "err": err.Error()}})
 		return nil, err
 	}
-	return &types.DeleteAgentAppRes{}, nil
+	return &types.DeleteAgentRes{}, nil
 }

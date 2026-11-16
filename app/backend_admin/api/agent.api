@@ -1,84 +1,100 @@
 type (
-	// AgentAppInfo AI 应用配置项（对应 platform_rpc.AgentAppItem）
-	AgentAppInfo {
-		AppID           string `json:"appId"`
-		Name            string `json:"name"`
-		Scene           string `json:"scene"`           // 场景标签：digital_builtin/window_default/chat/moment
-		SystemPrompt    string `json:"systemPrompt"`
-		LLMModelID      string `json:"llmModelId"`
-		ModelParams     string `json:"modelParams"`     // JSON
-		Tools           string `json:"tools"`          // JSON [toolId]
-		McpServerIDs    string `json:"mcpServerIds"`    // JSON [mcpServerId]
-		KnowledgeIDs    string `json:"knowledgeIds"`   // JSON [knowledgeId]
-		OpeningMessage  string `json:"openingMessage"`
-		OpeningQuestions string `json:"openingQuestions"` // JSON
-		Variables       string `json:"variables"`       // JSON
-		Status          int    `json:"status"`
-		Sort            int    `json:"sort"`
-		CreatedBy       string `json:"createdBy"`
+	// AgentInfo 渠道无关的 AI 编排定义（agents 表）。scene 归属在 ai_assistant，不在 Agent 上。
+	AgentInfo {
+		AgentID           string `json:"agentId"`
+		Name              string `json:"name"`
+		Description       string `json:"description"`
+		OwnerUserID       string `json:"ownerUserId"`
+		Source            string `json:"source"`   // official | custom
+		Runtime           string `json:"runtime"`  // builtin | workflow
+		SystemPrompt      string `json:"systemPrompt"`
+		LLMModelID        string `json:"llmModelId"`
+		ModelParams       string `json:"modelParams"`      // JSON
+		Tools             string `json:"tools"`            // JSON [toolId]
+		McpServerIDs      string `json:"mcpServerIds"`     // JSON [mcpServerId]
+		KnowledgeIDs      string `json:"knowledgeIds"`     // 来自 agent_knowledge_bindings
+		OpeningMessage    string `json:"openingMessage"`
+		OpeningQuestions  string `json:"openingQuestions"` // JSON
+		Variables         string `json:"variables"`        // JSON
+		WorkflowConfig    string `json:"workflowConfig"`   // JSON，仅 runtime=workflow
+		Status            int    `json:"status"`           // 1启用 2停用
+		Sort              int    `json:"sort"`
+		Version           int64  `json:"version"`          // 乐观锁
+		CreatedBy         string `json:"createdBy"`
 	}
 
-	GetAgentAppListReq {
-		Scene     string `form:"scene,optional"`     // 可选过滤
+	GetAgentListReq {
+		Scene     string `form:"scene,optional"`     // 传入时经 ai_assistant 解析出 agent_id 单查
+		Source    string `form:"source,optional"`    // official | custom
+		Runtime   string `form:"runtime,optional"`   // builtin | workflow
 		Status    int    `form:"status,optional"`    // 0全部 1启用 2停用
 		Page      int    `form:"page,default=1"`
 		PageSize  int    `form:"pageSize,default=10"`
 	}
-	GetAgentAppListRes {
-		Total int64           `json:"total"`
-		List  []AgentAppInfo  `json:"list"`
+	GetAgentListRes {
+		Total int64        `json:"total"`
+		List  []AgentInfo  `json:"list"`
 	}
 
-	GetAgentAppReq {
-		AppID string `form:"appId,optional"`
-		Scene string `form:"scene,optional"` // 按 app_id 取，或按 scene 取默认（sort 最小启用项）
+	GetAgentReq {
+		AgentID string `form:"agentId,optional"`
+		Scene   string `form:"scene,optional"` // 传 scene 时经 ai_assistant 解析出 agent_id
 	}
-	GetAgentAppRes {
-		App AgentAppInfo `json:"app"`
+	GetAgentRes {
+		Agent AgentInfo `json:"agent"`
 	}
 
-	CreateAgentAppReq {
+	CreateAgentReq {
 		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
-		Name             string `json:"name"`
-		Scene            string `json:"scene"`
-		SystemPrompt     string `json:"systemPrompt,optional"`
-		LLMModelID       string `json:"llmModelId,optional"`
-		ModelParams      string `json:"modelParams,optional"`      // JSON
-		Tools            string `json:"tools,optional"`            // JSON [toolId]
-		McpServerIDs     string `json:"mcpServerIds,optional"`     // JSON [mcpServerId]
-		KnowledgeIDs     string `json:"knowledgeIds,optional"`     // JSON [knowledgeId]
-		OpeningMessage   string `json:"openingMessage,optional"`
-		OpeningQuestions string `json:"openingQuestions,optional"` // JSON
-		Variables        string `json:"variables,optional"`        // JSON
-		Status           int    `json:"status,optional,default=1"`
-		Sort             int    `json:"sort,optional"`
+		AgentID           string `json:"agentId,optional"`
+		Name              string `json:"name"`
+		Scene             string `json:"scene,optional"` // 传入时创建后绑定 scene↔agent_id
+		Description       string `json:"description,optional"`
+		Source            string `json:"source,optional"`     // official | custom
+		Runtime           string `json:"runtime,optional"`    // builtin | workflow
+		SystemPrompt      string `json:"systemPrompt,optional"`
+		LLMModelID        string `json:"llmModelId,optional"`
+		ModelParams       string `json:"modelParams,optional"`      // JSON
+		Tools             string `json:"tools,optional"`            // JSON [toolId]
+		McpServerIDs      string `json:"mcpServerIds,optional"`     // JSON [mcpServerId]
+		KnowledgeIDs      string `json:"knowledgeIds,optional"`     // JSON [knowledgeId]
+		OpeningMessage    string `json:"openingMessage,optional"`
+		OpeningQuestions  string `json:"openingQuestions,optional"` // JSON
+		Variables         string `json:"variables,optional"`        // JSON
+		WorkflowConfig    string `json:"workflowConfig,optional"`   // JSON
+		Status            int    `json:"status,optional,default=1"`
+		Sort              int    `json:"sort,optional"`
 	}
-	CreateAgentAppRes {
-		AppID string `json:"appId"`
+	CreateAgentRes {
+		AgentID string `json:"agentId"`
 	}
 
-	UpdateAgentAppReq {
-		AppID            string `json:"appId"`
-		Name             string `json:"name,optional"`
-		Scene            string `json:"scene,optional"`
-		SystemPrompt     string `json:"systemPrompt,optional"`
-		LLMModelID       string `json:"llmModelId,optional"`
-		ModelParams      string `json:"modelParams,optional"`
-		Tools            string `json:"tools,optional"`
-		McpServerIDs     string `json:"mcpServerIds,optional"`
-		KnowledgeIDs     string `json:"knowledgeIds,optional"`
-		OpeningMessage   string `json:"openingMessage,optional"`
-		OpeningQuestions string `json:"openingQuestions,optional"`
-		Variables        string `json:"variables,optional"`
-		Status           int    `json:"status,optional"`
-		Sort             int    `json:"sort,optional"`
+	UpdateAgentReq {
+		AgentID           string `json:"agentId"`
+		Name              string `json:"name,optional"`
+		Description       string `json:"description,optional"`
+		Source            string `json:"source,optional"`
+		Runtime           string `json:"runtime,optional"`
+		SystemPrompt      string `json:"systemPrompt,optional"`
+		LLMModelID        string `json:"llmModelId,optional"`
+		ModelParams       string `json:"modelParams,optional"`
+		Tools             string `json:"tools,optional"`
+		McpServerIDs      string `json:"mcpServerIds,optional"`
+		KnowledgeIDs      string `json:"knowledgeIds,optional"`
+		OpeningMessage    string `json:"openingMessage,optional"`
+		OpeningQuestions  string `json:"openingQuestions,optional"`
+		Variables         string `json:"variables,optional"`
+		WorkflowConfig    string `json:"workflowConfig,optional"`
+		Status            int    `json:"status,optional"`
+		Sort              int    `json:"sort,optional"`
+		Version           int64  `json:"version,optional"`
 	}
-	UpdateAgentAppRes {}
+	UpdateAgentRes {}
 
-	DeleteAgentAppReq {
-		AppID string `json:"appId"`
+	DeleteAgentReq {
+		AgentID string `json:"agentId"`
 	}
-	DeleteAgentAppRes {}
+	DeleteAgentRes {}
 
 	// —— 技能目录（agent_tools，一个技能 = 一份 SKILL.md）——
 	AgentToolInfo {
@@ -325,16 +341,13 @@ type (
 	GetAiAssistantReq {
 		Scene string `form:"scene"` // assistant|chat|moment|workbench
 	}
+	// AiAssistantInfo 只是 scene ↔ agent_id 的绑定，编排字段一律去 GetAgent 取。
 	AiAssistantInfo {
-		Scene          string `json:"scene"`
-		Name           string `json:"name"`
-		SystemPrompt   string `json:"systemPrompt"`
-		LLMModelID     string `json:"llmModelId"`
-		ModelParams    string `json:"modelParams"`
-		Tools          string `json:"tools"`
-		McpServerIDs   string `json:"mcpServerIds"`
-		OpeningMessage string `json:"openingMessage"`
-		Status         int    `json:"status"`
+		Scene   string `json:"scene"`
+		AgentID string `json:"agentId"`
+		Name    string `json:"name"`
+		Status  int    `json:"status"`
+		Version int64  `json:"version"`
 	}
 	GetAiAssistantRes {
 		Assistant AiAssistantInfo `json:"assistant"`
@@ -343,15 +356,10 @@ type (
 
 type (
 	SaveAiAssistantReq {
-		Scene          string `json:"scene"`
-		Name           string `json:"name,optional"`
-		SystemPrompt   string `json:"systemPrompt,optional"`
-		LLMModelID     string `json:"llmModelId,optional"`
-		ModelParams    string `json:"modelParams,optional"`
-		Tools          string `json:"tools,optional"`
-		McpServerIDs   string `json:"mcpServerIds,optional"`
-		OpeningMessage string `json:"openingMessage,optional"`
-		Status         int    `json:"status,optional"`
+		Scene   string `json:"scene"`
+		AgentID string `json:"agentId"`
+		Name    string `json:"name,optional"`
+		Status  int    `json:"status,optional"`
 	}
 	SaveAiAssistantRes {}
 )
@@ -361,20 +369,20 @@ type (
 	middleware: JwtS2s
 )
 service backend {
-	@handler GetAgentAppList
-	get /beaver/admin/backend/agent/v1/app_list (GetAgentAppListReq) returns (GetAgentAppListRes)
+	@handler GetAgentList
+	get /beaver/admin/backend/agent/v1/list (GetAgentListReq) returns (GetAgentListRes)
 
-	@handler GetAgentApp
-	get /beaver/admin/backend/agent/v1/app_detail (GetAgentAppReq) returns (GetAgentAppRes)
+	@handler GetAgent
+	get /beaver/admin/backend/agent/v1/detail (GetAgentReq) returns (GetAgentRes)
 
-	@handler CreateAgentApp
-	post /beaver/admin/backend/agent/v1/app_create (CreateAgentAppReq) returns (CreateAgentAppRes)
+	@handler CreateAgent
+	post /beaver/admin/backend/agent/v1/create (CreateAgentReq) returns (CreateAgentRes)
 
-	@handler UpdateAgentApp
-	put /beaver/admin/backend/agent/v1/app_update (UpdateAgentAppReq) returns (UpdateAgentAppRes)
+	@handler UpdateAgent
+	put /beaver/admin/backend/agent/v1/update (UpdateAgentReq) returns (UpdateAgentRes)
 
-	@handler DeleteAgentApp
-	delete /beaver/admin/backend/agent/v1/app_delete (DeleteAgentAppReq) returns (DeleteAgentAppRes)
+	@handler DeleteAgent
+	delete /beaver/admin/backend/agent/v1/delete (DeleteAgentReq) returns (DeleteAgentRes)
 
 	@handler GetAgentToolList
 	get /beaver/admin/backend/agent/v1/tool_list (GetAgentToolListReq) returns (GetAgentToolListRes)

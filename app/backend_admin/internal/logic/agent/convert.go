@@ -14,12 +14,15 @@ import (
 	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
-// toAgentAppInfo aitype.AgentAppItem → 后台 types.AgentAppInfo
-func toAgentAppInfo(a *aitype.AgentAppItem) types.AgentAppInfo {
-	return types.AgentAppInfo{
-		AppID:            a.AppId,
+// toAgentInfo aitype.AgentItem → 后台 types.AgentInfo
+func toAgentInfo(a *aitype.AgentItem) types.AgentInfo {
+	return types.AgentInfo{
+		AgentID:          a.AgentID,
 		Name:             a.Name,
-		Scene:            a.Scene,
+		Description:      a.Description,
+		OwnerUserID:      a.OwnerUserId,
+		Source:           a.Source,
+		Runtime:          a.Runtime,
 		SystemPrompt:     a.SystemPrompt,
 		LLMModelID:       a.LlmModelId,
 		ModelParams:      a.ModelParams,
@@ -29,8 +32,10 @@ func toAgentAppInfo(a *aitype.AgentAppItem) types.AgentAppInfo {
 		OpeningMessage:   a.OpeningMessage,
 		OpeningQuestions: a.OpeningQuestions,
 		Variables:        a.Variables,
+		WorkflowConfig:   a.WorkflowConfig,
 		Status:           int(a.Status),
 		Sort:             int(a.Sort),
+		Version:          a.Version,
 		CreatedBy:        a.CreatedBy,
 	}
 }

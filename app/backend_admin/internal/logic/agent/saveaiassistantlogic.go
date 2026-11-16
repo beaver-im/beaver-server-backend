@@ -46,15 +46,10 @@ func NewSaveAiAssistantLogic(ctx context.Context, svcCtx *svc.ServiceContext) *S
 
 func (l *SaveAiAssistantLogic) SaveAiAssistant(req *types.SaveAiAssistantReq) (resp *types.SaveAiAssistantRes, err error) {
 	_, err = ai.SaveAiAssistant(l.ctx, nil, &aitype.SaveAiAssistantReq{
-		Scene:          req.Scene,
-		Name:           req.Name,
-		SystemPrompt:   req.SystemPrompt,
-		LlmModelId:     req.LLMModelID,
-		ModelParams:    req.ModelParams,
-		Tools:          req.Tools,
-		McpServerIds:   req.McpServerIDs,
-		OpeningMessage: req.OpeningMessage,
-		Status:         int32(req.Status),
+		Scene:   req.Scene,
+		AgentID: req.AgentID,
+		Name:    req.Name,
+		Status:  int32(req.Status),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "保存场景智能体失败", Data: map[string]any{"err": err.Error()}})

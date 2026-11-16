@@ -22,25 +22,27 @@ import (
 	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
-type UpdateAgentAppLogic struct {
+type UpdateAgentLogic struct {
 	logger *beaverlog.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-func NewUpdateAgentAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateAgentAppLogic {
-	return &UpdateAgentAppLogic{logger: beaverlog.New("update_agent_app", ctx), ctx: ctx, svcCtx: svcCtx}
+func NewUpdateAgentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *UpdateAgentLogic {
+	return &UpdateAgentLogic{logger: beaverlog.New("update_agent", ctx), ctx: ctx, svcCtx: svcCtx}
 }
 
-func (l *UpdateAgentAppLogic) UpdateAgentApp(req *types.UpdateAgentAppReq) (resp *types.UpdateAgentAppRes, err error) {
+func (l *UpdateAgentLogic) UpdateAgent(req *types.UpdateAgentReq) (resp *types.UpdateAgentRes, err error) {
 	if err := validateKnowledgeBindings(l.ctx, l.svcCtx, req.KnowledgeIDs); err != nil {
-		l.logger.Error(model.LogMsg{Text: "更新AI应用：知识库绑定校验失败", Data: map[string]any{"appId": req.AppID, "err": err.Error()}})
+		l.logger.Error(model.LogMsg{Text: "更新AI应用：知识库绑定校验失败", Data: map[string]any{"agentId": req.AgentID, "err": err.Error()}})
 		return nil, err
 	}
-	_, err = ai.UpdateAgentApp(l.ctx, nil, &aitype.UpdateAgentAppReq{
-		AppId:            req.AppID,
+	_, err = ai.UpdateAgent(l.ctx, nil, &aitype.UpdateAgentReq{
+		AgentID:          req.AgentID,
 		Name:             req.Name,
-		Scene:            req.Scene,
+		Description:      req.Description,
+		Source:           req.Source,
+		Runtime:          req.Runtime,
 		SystemPrompt:     req.SystemPrompt,
 		LlmModelId:       req.LLMModelID,
 		ModelParams:      req.ModelParams,
@@ -50,12 +52,14 @@ func (l *UpdateAgentAppLogic) UpdateAgentApp(req *types.UpdateAgentAppReq) (resp
 		OpeningMessage:   req.OpeningMessage,
 		OpeningQuestions: req.OpeningQuestions,
 		Variables:        req.Variables,
+		WorkflowConfig:   req.WorkflowConfig,
 		Status:           int32(req.Status),
 		Sort:             int32(req.Sort),
+		Version:          req.Version,
 	})
 	if err != nil {
-		l.logger.Error(model.LogMsg{Text: "更新AI应用失败", Data: map[string]any{"appId": req.AppID, "err": err.Error()}})
+		l.logger.Error(model.LogMsg{Text: "更新AI应用失败", Data: map[string]any{"agentId": req.AgentID, "err": err.Error()}})
 		return nil, err
 	}
-	return &types.UpdateAgentAppRes{}, nil
+	return &types.UpdateAgentRes{}, nil
 }

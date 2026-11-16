@@ -48,7 +48,6 @@ type CreateDigitalReq struct {
 	Avatar       string `json:"avatar,omitempty"`
 	Runtime      string `json:"runtime,omitempty"`
 	Visibility   string `json:"visibility,omitempty"`
-	AppId        string `json:"app_id,omitempty"`
 	Source       string `json:"source,omitempty"`
 	OwnerId      string `json:"owner_id,omitempty"`
 	SystemPrompt string `json:"system_prompt,omitempty"`
@@ -58,9 +57,9 @@ type CreateDigitalReq struct {
 }
 
 type CreateDigitalRes struct {
-	DigitalId string `json:"digital_id,omitempty"`
-	AppKey    string `json:"app_key,omitempty"`
-	AppSecret string `json:"app_secret,omitempty"`
+	DigitalId     string `json:"digital_id,omitempty"`
+	DigitalKey    string `json:"digitalKey,omitempty"`
+	DigitalSecret string `json:"digitalSecret,omitempty"`
 }
 
 type DigitalItem struct {
@@ -73,7 +72,6 @@ type DigitalItem struct {
 	Visibility   string `json:"visibility,omitempty"`
 	Status       int32  `json:"status,omitempty"`
 	Source       string `json:"source,omitempty"`
-	AppId        string `json:"app_id,omitempty"`
 	CreatedAt    int64  `json:"created_at,omitempty"`
 	SystemPrompt string `json:"system_prompt,omitempty"`
 	LlmModelId   string `json:"llm_model_id,omitempty"`
@@ -100,7 +98,7 @@ type GetDigitalByUserIDReq struct {
 
 type GetDigitalByUserIDRes struct {
 	Found         bool   `json:"found,omitempty"`
-	AppKey        string `json:"app_key,omitempty"`
+	DigitalKey    string `json:"digitalKey,omitempty"`
 	DigitalUserId string `json:"digital_user_id,omitempty"`
 	Runtime       string `json:"runtime,omitempty"`
 }
@@ -109,13 +107,13 @@ type GetDigitalConfigReq struct {
 	DigitalId string `json:"digital_id,omitempty"`
 }
 
+// GetDigitalConfigRes 数字伙伴只有渠道身份 + agent_id 引用；
+// 编排配置去 beaver-ai 的 GetAgent 取，这里不再平铺 builtin/workflow 大脑 JSON。
 type GetDigitalConfigRes struct {
 	DigitalId      string `json:"digital_id,omitempty"`
 	Runtime        string `json:"runtime,omitempty"`
-	BuiltinConfig  string `json:"builtin_config,omitempty"`
+	AgentID        string `json:"agent_id,omitempty"`
 	ExternalConfig string `json:"external_config,omitempty"`
-	WorkflowConfig string `json:"workflow_config,omitempty"`
-	AppId          string `json:"app_id,omitempty"`
 }
 
 type ListBotsReq struct {
@@ -182,7 +180,6 @@ type UpdateDigitalReq struct {
 	Name         string `json:"name,omitempty"`
 	Visibility   string `json:"visibility,omitempty"`
 	Status       int32  `json:"status,omitempty"`
-	AppId        string `json:"app_id,omitempty"`
 	SystemPrompt string `json:"system_prompt,omitempty"`
 	LlmModelId   string `json:"llm_model_id,omitempty"`
 	Tools        string `json:"tools,omitempty"`

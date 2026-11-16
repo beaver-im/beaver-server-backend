@@ -22,28 +22,28 @@ import (
 	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
 )
 
-type GetAgentAppLogic struct {
+type GetAgentLogic struct {
 	logger *beaverlog.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
 }
 
-func NewGetAgentAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetAgentAppLogic {
-	return &GetAgentAppLogic{logger: beaverlog.New("get_agent_app", ctx), ctx: ctx, svcCtx: svcCtx}
+func NewGetAgentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetAgentLogic {
+	return &GetAgentLogic{logger: beaverlog.New("get_agent", ctx), ctx: ctx, svcCtx: svcCtx}
 }
 
-func (l *GetAgentAppLogic) GetAgentApp(req *types.GetAgentAppReq) (resp *types.GetAgentAppRes, err error) {
-	rpcRes, err := ai.GetAgentApp(l.ctx, nil, &aitype.GetAgentAppReq{
-		AppId: req.AppID,
-		Scene: req.Scene,
+func (l *GetAgentLogic) GetAgent(req *types.GetAgentReq) (resp *types.GetAgentRes, err error) {
+	rpcRes, err := ai.GetAgent(l.ctx, nil, &aitype.GetAgentReq{
+		AgentID: req.AgentID,
+		Scene:   req.Scene,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "获取AI应用失败", Data: map[string]any{"err": err.Error()}})
 		return nil, err
 	}
-	out := types.GetAgentAppRes{}
-	if rpcRes.App != nil {
-		out.App = toAgentAppInfo(rpcRes.App)
+	out := types.GetAgentRes{}
+	if rpcRes.Agent != nil {
+		out.Agent = toAgentInfo(rpcRes.Agent)
 	}
 	return &out, nil
 }

@@ -15,7 +15,6 @@ type (
 		Visibility  string `json:"visibility"` // private|partial|public
 		Status      int    `json:"status"`     // 1启用 0禁用
 		Source      string `json:"source"`     // system|open
-		AppID       string `json:"appId"`
 		SystemPrompt string `json:"systemPrompt"`
 		LLMModelID   string `json:"llmModelId"`
 		Tools        string `json:"tools"`
@@ -43,8 +42,8 @@ type (
 	}
 	CreateSystemDigitalRes {
 		DigitalID string `json:"digitalId"`
-		AppKey    string `json:"appKey,optional"`
-		AppSecret string `json:"appSecret,optional"` // 仅 external 创建时返回一次
+		DigitalKey    string `json:"digitalKey,optional"`
+		DigitalSecret string `json:"digitalSecret,optional"` // 仅 external 创建时返回一次
 	}
 )
 
