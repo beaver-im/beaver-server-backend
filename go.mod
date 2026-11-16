@@ -138,7 +138,7 @@ require (
 	github.com/qiniu/go-sdk/v7 v7.25.1
 )
 
-replace beaver => ../beaver-server
+replace beaver => ../../beaver-server
 
 
 require (
