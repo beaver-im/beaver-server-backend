@@ -53,7 +53,7 @@ func (l *UpdateUserLogic) UpdateUser(req *types.UpdateUserReq) (resp *types.Upda
 	}
 
 	rpcReq := &servertype.UpdateUsersReq{
-		UserIds: []string{req.UserID},
+		UserIDs: []string{req.UserID},
 	}
 	if req.NickName != nil {
 		rpcReq.PatchNickName = req.NickName
@@ -82,7 +82,7 @@ func (l *UpdateUserLogic) UpdateUser(req *types.UpdateUserReq) (resp *types.Upda
 
 	if req.Status != nil {
 		_, err = server.UpdateUsersStatus(l.ctx, nil, &servertype.UpdateUsersStatusReq{
-			UserIds: []string{req.UserID},
+			UserIDs: []string{req.UserID},
 			Status:  int32(*req.Status),
 		})
 		if err != nil {

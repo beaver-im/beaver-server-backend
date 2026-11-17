@@ -50,7 +50,7 @@ func (l *GetGroupDetailLogic) GetGroupDetail(req *types.GetGroupDetailReq) (resp
 	}
 
 	rpcRes, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
-		Id:       uint64(req.Id),
+		ID:       uint64(req.Id),
 		Page:     1,
 		PageSize: 1,
 	})
@@ -66,12 +66,12 @@ func (l *GetGroupDetailLogic) GetGroupDetail(req *types.GetGroupDetailReq) (resp
 	}
 	g := rpcRes.List[0]
 	return &types.GetGroupDetailRes{
-		Id:        uint(g.Id),
-		GroupId:   g.GroupId,
+		Id:        uint(g.ID),
+		GroupId:   g.GroupID,
 		Type:      int(g.Type),
 		Title:     g.Title,
 		FileName:  g.Avatar,
-		CreatorId: g.CreatorId,
+		CreatorId: g.CreatorID,
 		Notice:    g.Notice,
 		Status:    int(g.Status),
 		CreatedAt: g.CreatedAt,

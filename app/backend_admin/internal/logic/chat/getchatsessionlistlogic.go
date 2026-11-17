@@ -58,7 +58,7 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 	}
 
 	rpcRes, err := server.ListConversations(l.ctx, nil, &servertype.ListConversationsReq{
-		UserId:           req.UserID,
+		UserID:           req.UserID,
 		ConversationType: int32(req.ConversationType),
 		Page:             int32(req.Page),
 		PageSize:         int32(req.PageSize),
@@ -74,7 +74,7 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	for _, item := range rpcRes.List {
-		for _, uid := range item.ParticipantIds {
+		for _, uid := range item.ParticipantIDs {
 			if uid == "" {
 				continue
 			}
@@ -89,15 +89,15 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 		userIDs = append(userIDs, uid)
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
 
 	list := make([]types.GetChatSessionListItem, 0, len(rpcRes.List))
 	for _, item := range rpcRes.List {
-		names := make([]string, 0, len(item.ParticipantIds))
-		for _, uid := range item.ParticipantIds {
+		names := make([]string, 0, len(item.ParticipantIDs))
+		for _, uid := range item.ParticipantIDs {
 			name := uid
 			if u, ok := users[uid]; ok && u != nil && u.NickName != "" {
 				name = u.NickName
@@ -107,9 +107,9 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 
 		peerID := ""
 		peerName := ""
-		title := item.ConversationId
+		title := item.ConversationID
 		if item.Type == 1 {
-			for _, uid := range item.ParticipantIds {
+			for _, uid := range item.ParticipantIDs {
 				if uid != req.UserID {
 					peerID = uid
 					if u, ok := users[uid]; ok && u != nil {
@@ -123,16 +123,16 @@ func (l *GetChatSessionListLogic) GetChatSessionList(req *types.GetChatSessionLi
 				}
 			}
 		} else if item.Type == 2 {
-			title = fmt.Sprintf("群聊 · %s", shortenID(item.ConversationId))
+			title = fmt.Sprintf("群聊 · %s", shortenID(item.ConversationID))
 		}
 
 		list = append(list, types.GetChatSessionListItem{
-			ConversationID:   item.ConversationId,
+			ConversationID:   item.ConversationID,
 			ConversationType: int(item.Type),
 			Title:            title,
 			PeerUserID:       peerID,
 			PeerUserName:     peerName,
-			ParticipantIDs:   item.ParticipantIds,
+			ParticipantIDs:   item.ParticipantIDs,
 			ParticipantNames: names,
 			LastMessage:      item.LastMessage,
 			LastMessageTime:  item.LastMessageTime,

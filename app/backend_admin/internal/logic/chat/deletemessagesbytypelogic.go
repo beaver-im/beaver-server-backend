@@ -50,7 +50,7 @@ func (l *DeleteMessagesByTypeLogic) DeleteMessagesByType(req *types.DeleteMessag
 	}
 
 	rpcRes, err := server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
-		ConversationId: req.ConversationID,
+		ConversationID: req.ConversationID,
 		MsgType:        int32(req.MsgType),
 		StartTime:      req.StartTime,
 		EndTime:        req.EndTime,

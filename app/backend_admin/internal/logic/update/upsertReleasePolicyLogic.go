@@ -52,10 +52,10 @@ func NewUpsertReleasePolicyLogic(ctx context.Context, svcCtx *svc.ServiceContext
 
 func (l *UpsertReleasePolicyLogic) UpsertReleasePolicy(req *types.UpsertReleasePolicyReq) (resp *types.UpsertReleasePolicyRes, err error) {
 	rpcRes, err := server.UpsertReleasePolicy(l.ctx, nil, &servertype.UpsertReleasePolicyReq{
-		AppId:           req.AppID,
-		ArchitectureId:  uint64(req.ArchitectureID),
-		StableVersionId: uint64(req.StableVersionID),
-		GrayVersionId:   uint64(req.GrayVersionID),
+		AppID:           req.AppID,
+		ArchitectureID:  uint64(req.ArchitectureID),
+		StableVersionID: uint64(req.StableVersionID),
+		GrayVersionID:   uint64(req.GrayVersionID),
 		RolloutPercent:  uint32(req.RolloutPercent),
 		MinVersion:      req.MinVersion,
 		ForceUpdate:     req.ForceUpdate,
@@ -68,5 +68,5 @@ func (l *UpsertReleasePolicyLogic) UpsertReleasePolicy(req *types.UpsertReleaseP
 		})
 		return nil, err
 	}
-	return &types.UpsertReleasePolicyRes{ID: uint(rpcRes.Id)}, nil
+	return &types.UpsertReleasePolicyRes{ID: uint(rpcRes.ID)}, nil
 }

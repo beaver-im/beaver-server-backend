@@ -63,7 +63,7 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 	rpcRes, err := server.SaveEmojiPackage(l.ctx, nil, &servertype.SaveEmojiPackageReq{
 		Title:       req.Title,
 		CoverFile:   coverFile,
-		UserId:      req.AdminID,
+		UserID:      req.AdminID,
 		Description: req.Description,
 		Type:        req.Type,
 	})
@@ -74,5 +74,5 @@ func (l *CreateEmojiPackageLogic) CreateEmojiPackage(req *types.CreateEmojiPacka
 		})
 		return nil, err
 	}
-	return &types.CreateEmojiPackageRes{PackageId: rpcRes.PackageId}, nil
+	return &types.CreateEmojiPackageRes{PackageId: rpcRes.PackageID}, nil
 }

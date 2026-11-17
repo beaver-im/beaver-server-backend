@@ -53,7 +53,7 @@ func (l *BatchDeleteFriendsLogic) BatchDeleteFriends(req *types.BatchDeleteFrien
 	}
 
 	_, err = server.UpdateFriends(l.ctx, nil, &servertype.UpdateFriendsReq{
-		RelationIds: req.Ids,
+		RelationIDs: req.Ids,
 		Action:      friendActionHardDelete,
 	})
 	if err != nil {

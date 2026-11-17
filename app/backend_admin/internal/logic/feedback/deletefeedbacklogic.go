@@ -44,7 +44,7 @@ func NewDeleteFeedbackLogic(ctx context.Context, svcCtx *svc.ServiceContext) *De
 }
 
 func (l *DeleteFeedbackLogic) DeleteFeedback(req *types.DeleteFeedbackReq) (resp *types.DeleteFeedbackRes, err error) {
-	_, err = server.DeleteFeedback(l.ctx, nil, &servertype.DeleteFeedbackReq{Id: uint64(req.Id)})
+	_, err = server.DeleteFeedback(l.ctx, nil, &servertype.DeleteFeedbackReq{ID: uint64(req.Id)})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "删除反馈失败",

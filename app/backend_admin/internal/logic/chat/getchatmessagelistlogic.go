@@ -49,8 +49,8 @@ func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageLi
 	rpcReq := &servertype.ListChatMessagesReq{
 		Page:           int32(req.Page),
 		PageSize:       int32(req.PageSize),
-		ConversationId: req.ConversationID,
-		SendUserId:     req.SendUserID,
+		ConversationID: req.ConversationID,
+		SendUserID:     req.SendUserID,
 		MsgType:        int32(req.MsgType),
 		StartTime:      req.StartTime,
 		EndTime:        req.EndTime,
@@ -78,17 +78,17 @@ func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageLi
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List))
 	for _, m := range rpcRes.List {
-		if m.SendUserId == "" {
+		if m.SendUserID == "" {
 			continue
 		}
-		if _, ok := seen[m.SendUserId]; ok {
+		if _, ok := seen[m.SendUserID]; ok {
 			continue
 		}
-		seen[m.SendUserId] = struct{}{}
-		userIDs = append(userIDs, m.SendUserId)
+		seen[m.SendUserID] = struct{}{}
+		userIDs = append(userIDs, m.SendUserID)
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -96,15 +96,15 @@ func (l *GetChatMessageListLogic) GetChatMessageList(req *types.GetChatMessageLi
 	list := make([]types.GetChatMessageListItem, 0, len(rpcRes.List))
 	for _, m := range rpcRes.List {
 		sendName := ""
-		if u, ok := users[m.SendUserId]; ok && u != nil {
+		if u, ok := users[m.SendUserID]; ok && u != nil {
 			sendName = u.NickName
 		}
 		list = append(list, types.GetChatMessageListItem{
-			Id:               m.MessageId,
-			MessageID:        m.MessageId,
-			ConversationID:   m.ConversationId,
+			Id:               m.MessageID,
+			MessageID:        m.MessageID,
+			ConversationID:   m.ConversationID,
 			ConversationType: int(m.ConversationType),
-			SendUserID:       m.SendUserId,
+			SendUserID:       m.SendUserID,
 			SendUserName:     sendName,
 			MsgType:          int(m.MsgType),
 			MsgPreview:       m.MsgPreview,

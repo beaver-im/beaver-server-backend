@@ -45,7 +45,7 @@ func NewGetArchitecturesLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 
 func (l *GetArchitecturesLogic) GetArchitectures(req *types.GetArchitecturesReq) (resp *types.GetArchitecturesRes, err error) {
 	rpcReq := &servertype.ListArchitecturesReq{
-		AppId:    req.AppID,
+		AppID:    req.AppID,
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 	}
@@ -66,11 +66,11 @@ func (l *GetArchitecturesLogic) GetArchitectures(req *types.GetArchitecturesReq)
 	list := make([]types.GetArchitecturesItem, 0, len(rpcRes.Architectures))
 	for _, arch := range rpcRes.Architectures {
 		list = append(list, types.GetArchitecturesItem{
-			Id:          uint(arch.Id),
-			AppID:       arch.AppId,
+			Id:          uint(arch.ID),
+			AppID:       arch.AppID,
 			AppName:     arch.AppName,
-			PlatformID:  uint(arch.PlatformId),
-			ArchID:      uint(arch.ArchId),
+			PlatformID:  uint(arch.PlatformID),
+			ArchID:      uint(arch.ArchID),
 			Description: arch.Description,
 			IsActive:    arch.IsActive,
 			CreatedAt:   arch.CreatedAt,

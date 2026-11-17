@@ -56,7 +56,7 @@ func (l *CreateWorkbenchAppLogic) CreateWorkbenchApp(req *types.CreateWorkbenchA
 		Sort:        int32(req.Sort),
 		Status:      int32(req.Status),
 		Remark:      req.Remark,
-		OperatorId:  req.AdminID,
+		OperatorID:  req.AdminID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -66,5 +66,5 @@ func (l *CreateWorkbenchAppLogic) CreateWorkbenchApp(req *types.CreateWorkbenchA
 		return nil, err
 	}
 
-	return &types.CreateWorkbenchAppRes{WorkbenchAppID: rpcRes.WorkbenchAppId}, nil
+	return &types.CreateWorkbenchAppRes{WorkbenchAppID: rpcRes.WorkbenchAppID}, nil
 }

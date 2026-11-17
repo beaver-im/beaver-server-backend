@@ -53,7 +53,7 @@ func (l *BatchDeleteFriendVerifyLogic) BatchDeleteFriendVerify(req *types.BatchD
 	}
 
 	_, err = server.UpdateFriendVerifies(l.ctx, nil, &servertype.UpdateFriendVerifiesReq{
-		VerifyIds: req.Ids,
+		VerifyIDs: req.Ids,
 		Action:    friendVerifyActionDelete,
 	})
 	if err != nil {

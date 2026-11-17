@@ -54,7 +54,7 @@ func (l *MuteGroupMemberLogic) MuteGroupMember(req *types.MuteGroupMemberReq) (r
 
 	minutes := int32(req.ProhibitionTime)
 	_, err = server.UpdateGroupMember(l.ctx, nil, &servertype.UpdateGroupMemberReq{
-		Id:          uint64(req.Id),
+		ID:          uint64(req.Id),
 		MuteMinutes: &minutes,
 	})
 	if err != nil {

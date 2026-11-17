@@ -49,8 +49,10 @@ func main() {
 		panic(fmt.Sprintf("beaver_backend 迁移失败: %v", err))
 	}
 
-	// CORS：管理端前端为独立域名，需要放行自定义头（Token / deviceId / Uuid）。
-	server := rest.MustNewServer(c.RestConf, rest.WithCors(), rest.WithCorsHeaders("Uuid", "Deviceid"))
+	// CORS 由 gateway_api 统一承担：网关对所有路由都写了 Access-Control-*，并自行短路 OPTIONS 预检。
+	// 本服务若再开 rest.WithCors()，网关透传上游头时是 Add 而非 Set，响应会出现两个
+	// Access-Control-Allow-Origin（"*, *"），浏览器直接判定跨域失败，故此处不再设置。
+	server := rest.MustNewServer(c.RestConf)
 	defer server.Stop()
 
 	ctx := svc.NewServiceContext(c)

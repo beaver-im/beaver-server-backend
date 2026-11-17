@@ -26,7 +26,7 @@
 package server
 
 type BatchDeleteFilesReq struct {
-	Ids []uint64 `json:"ids,omitempty"`
+	IDs []uint64 `json:"ids,omitempty"`
 }
 
 type BatchDeleteFilesRes struct {
@@ -34,7 +34,7 @@ type BatchDeleteFilesRes struct {
 }
 
 type DeleteFileReq struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type DeleteFileRes struct {
@@ -42,13 +42,13 @@ type DeleteFileRes struct {
 }
 
 type EmojiCollectItem struct {
-	CollectId    string `json:"collect_id,omitempty"`
-	UserId       string `json:"user_id,omitempty"`
-	EmojiId      string `json:"emoji_id,omitempty"`
-	EmojiTitle   string `json:"emoji_title,omitempty"`
-	EmojiFileKey string `json:"emoji_file_key,omitempty"`
-	CreatedAt    string `json:"created_at,omitempty"`
-	UpdatedAt    string `json:"updated_at,omitempty"`
+	CollectID    string `json:"collectId,omitempty"`
+	UserID       string `json:"userId,omitempty"`
+	EmojiID      string `json:"emojiId,omitempty"`
+	EmojiTitle   string `json:"emojiTitle,omitempty"`
+	EmojiFileKey string `json:"emojiFileKey,omitempty"`
+	CreatedAt    string `json:"createdAt,omitempty"`
+	UpdatedAt    string `json:"updatedAt,omitempty"`
 }
 
 type EmojiInfoMsg struct {
@@ -57,42 +57,42 @@ type EmojiInfoMsg struct {
 }
 
 type EmojiItem struct {
-	EmojiId   string        `json:"emoji_id,omitempty"`
-	FileKey   string        `json:"file_key,omitempty"`
+	EmojiID   string        `json:"emojiId,omitempty"`
+	FileKey   string        `json:"fileKey,omitempty"`
 	Title     string        `json:"title,omitempty"`
-	EmojiInfo *EmojiInfoMsg `json:"emoji_info,omitempty"`
+	EmojiInfo *EmojiInfoMsg `json:"emojiInfo,omitempty"`
 	Status    int32         `json:"status,omitempty"`
-	CreatedAt string        `json:"created_at,omitempty"`
-	UpdatedAt string        `json:"updated_at,omitempty"`
+	CreatedAt string        `json:"createdAt,omitempty"`
+	UpdatedAt string        `json:"updatedAt,omitempty"`
 }
 
 type EmojiPackageItem struct {
-	PackageId   string `json:"package_id,omitempty"`
+	PackageID   string `json:"packageId,omitempty"`
 	Title       string `json:"title,omitempty"`
-	CoverFile   string `json:"cover_file,omitempty"`
-	UserId      string `json:"user_id,omitempty"`
+	CoverFile   string `json:"coverFile,omitempty"`
+	UserID      string `json:"userId,omitempty"`
 	Description string `json:"description,omitempty"`
 	Type        string `json:"type,omitempty"`
 	Status      int32  `json:"status,omitempty"`
-	CreatedAt   string `json:"created_at,omitempty"`
-	UpdatedAt   string `json:"updated_at,omitempty"`
+	CreatedAt   string `json:"createdAt,omitempty"`
+	UpdatedAt   string `json:"updatedAt,omitempty"`
 }
 
 type FileItem struct {
-	Id           uint64 `json:"id,omitempty"`
-	FileKey      string `json:"file_key,omitempty"`
-	OriginalName string `json:"original_name,omitempty"`
+	ID           uint64 `json:"id,omitempty"`
+	FileKey      string `json:"fileKey,omitempty"`
+	OriginalName string `json:"originalName,omitempty"`
 	Size         int64  `json:"size,omitempty"`
 	Path         string `json:"path,omitempty"`
 	Md5          string `json:"md5,omitempty"`
 	Type         string `json:"type,omitempty"`
 	Source       string `json:"source,omitempty"`
-	CreatedAt    string `json:"created_at,omitempty"`
-	UpdatedAt    string `json:"updated_at,omitempty"`
+	CreatedAt    string `json:"createdAt,omitempty"`
+	UpdatedAt    string `json:"updatedAt,omitempty"`
 }
 
 type GetFileByIdReq struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type GetFileByIdRes struct {
@@ -131,11 +131,11 @@ type GetQiniuUploadTokenRes struct {
 
 type ListEmojiCollectsReq struct {
 	Page      int32  `json:"page,omitempty"`
-	PageSize  int32  `json:"page_size,omitempty"`
-	UserId    string `json:"user_id,omitempty"`
-	EmojiId   string `json:"emoji_id,omitempty"`
-	StartTime string `json:"start_time,omitempty"`
-	EndTime   string `json:"end_time,omitempty"`
+	PageSize  int32  `json:"pageSize,omitempty"`
+	UserID    string `json:"userId,omitempty"`
+	EmojiID   string `json:"emojiId,omitempty"`
+	StartTime string `json:"startTime,omitempty"`
+	EndTime   string `json:"endTime,omitempty"`
 }
 
 type ListEmojiCollectsRes struct {
@@ -145,14 +145,14 @@ type ListEmojiCollectsRes struct {
 
 type ListEmojiPackagesReq struct {
 	Page      int32  `json:"page,omitempty"`
-	PageSize  int32  `json:"page_size,omitempty"`
-	UserId    string `json:"user_id,omitempty"`
+	PageSize  int32  `json:"pageSize,omitempty"`
+	UserID    string `json:"userId,omitempty"`
 	Type      string `json:"type,omitempty"`
 	Status    int32  `json:"status,omitempty"`
 	Title     string `json:"title,omitempty"`
-	StartTime string `json:"start_time,omitempty"`
-	EndTime   string `json:"end_time,omitempty"`
-	PackageId string `json:"package_id,omitempty"`
+	StartTime string `json:"startTime,omitempty"`
+	EndTime   string `json:"endTime,omitempty"`
+	PackageID string `json:"packageId,omitempty"`
 }
 
 type ListEmojiPackagesRes struct {
@@ -162,12 +162,12 @@ type ListEmojiPackagesRes struct {
 
 type ListEmojisReq struct {
 	Page      int32  `json:"page,omitempty"`
-	PageSize  int32  `json:"page_size,omitempty"`
+	PageSize  int32  `json:"pageSize,omitempty"`
 	Title     string `json:"title,omitempty"`
-	StartTime string `json:"start_time,omitempty"`
-	EndTime   string `json:"end_time,omitempty"`
-	EmojiId   string `json:"emoji_id,omitempty"`
-	PackageId string `json:"package_id,omitempty"`
+	StartTime string `json:"startTime,omitempty"`
+	EndTime   string `json:"endTime,omitempty"`
+	EmojiID   string `json:"emojiId,omitempty"`
+	PackageID string `json:"packageId,omitempty"`
 }
 
 type ListEmojisRes struct {
@@ -177,7 +177,7 @@ type ListEmojisRes struct {
 
 type ListFilesReq struct {
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 	Type     string `json:"type,omitempty"`
 	Keywords string `json:"keywords,omitempty"`
 }
@@ -188,62 +188,62 @@ type ListFilesRes struct {
 }
 
 type SaveEmojiPackageReq struct {
-	PackageId        string  `json:"package_id,omitempty"`
+	PackageID        string  `json:"packageId,omitempty"`
 	Title            string  `json:"title,omitempty"`
-	CoverFile        string  `json:"cover_file,omitempty"`
-	UserId           string  `json:"user_id,omitempty"`
+	CoverFile        string  `json:"coverFile,omitempty"`
+	UserID           string  `json:"userId,omitempty"`
 	Description      string  `json:"description,omitempty"`
 	Type             string  `json:"type,omitempty"`
-	PatchTitle       *string `json:"patch_title,omitempty"`
-	PatchCoverFile   *string `json:"patch_cover_file,omitempty"`
-	PatchDescription *string `json:"patch_description,omitempty"`
-	PatchType        *string `json:"patch_type,omitempty"`
-	PatchStatus      *int32  `json:"patch_status,omitempty"`
+	PatchTitle       *string `json:"patchTitle,omitempty"`
+	PatchCoverFile   *string `json:"patchCoverFile,omitempty"`
+	PatchDescription *string `json:"patchDescription,omitempty"`
+	PatchType        *string `json:"patchType,omitempty"`
+	PatchStatus      *int32  `json:"patchStatus,omitempty"`
 	Delete           *bool   `json:"delete,omitempty"`
 }
 
 type SaveEmojiPackageRes struct {
-	PackageId string `json:"package_id,omitempty"`
+	PackageID string `json:"packageId,omitempty"`
 }
 
 type SaveEmojiReq struct {
-	EmojiId      string        `json:"emoji_id,omitempty"`
-	FileKey      string        `json:"file_key,omitempty"`
+	EmojiID      string        `json:"emojiId,omitempty"`
+	FileKey      string        `json:"fileKey,omitempty"`
 	Title        string        `json:"title,omitempty"`
-	EmojiInfo    *EmojiInfoMsg `json:"emoji_info,omitempty"`
-	PatchFileKey *string       `json:"patch_file_key,omitempty"`
-	PatchTitle   *string       `json:"patch_title,omitempty"`
+	EmojiInfo    *EmojiInfoMsg `json:"emojiInfo,omitempty"`
+	PatchFileKey *string       `json:"patchFileKey,omitempty"`
+	PatchTitle   *string       `json:"patchTitle,omitempty"`
 	Delete       *bool         `json:"delete,omitempty"`
 }
 
 type SaveEmojiRes struct {
-	EmojiId string `json:"emoji_id,omitempty"`
+	EmojiID string `json:"emojiId,omitempty"`
 }
 
 type SaveFileReq struct {
-	OriginalName string `json:"original_name,omitempty"`
+	OriginalName string `json:"originalName,omitempty"`
 	Size         int64  `json:"size,omitempty"`
 	Path         string `json:"path,omitempty"`
 	Md5          string `json:"md5,omitempty"`
 	Type         string `json:"type,omitempty"`
 	Source       string `json:"source,omitempty"`
-	FileInfoJson string `json:"file_info_json,omitempty"`
+	FileInfoJSON string `json:"fileInfoJson,omitempty"`
 }
 
 type SaveFileRes struct {
-	FileKey string `json:"file_key,omitempty"`
+	FileKey string `json:"fileKey,omitempty"`
 }
 
 type UpdateEmojiPackageContentReq struct {
-	PackageId string        `json:"package_id,omitempty"`
+	PackageID string        `json:"packageId,omitempty"`
 	Action    int32         `json:"action,omitempty"`
-	EmojiId   string        `json:"emoji_id,omitempty"`
-	FileKey   string        `json:"file_key,omitempty"`
+	EmojiID   string        `json:"emojiId,omitempty"`
+	FileKey   string        `json:"fileKey,omitempty"`
 	Title     string        `json:"title,omitempty"`
-	EmojiInfo *EmojiInfoMsg `json:"emoji_info,omitempty"`
+	EmojiInfo *EmojiInfoMsg `json:"emojiInfo,omitempty"`
 }
 
 type UpdateEmojiPackageContentRes struct {
-	RelationId string `json:"relation_id,omitempty"`
-	EmojiId    string `json:"emoji_id,omitempty"`
+	RelationID string `json:"relationId,omitempty"`
+	EmojiID    string `json:"emojiId,omitempty"`
 }

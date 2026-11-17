@@ -91,42 +91,42 @@ func (l *GetModerationCaseContextLogic) GetModerationCaseContext(req *types.GetM
 		Page:       1,
 		PageSize:   20,
 		TargetType: int32(c.TargetType),
-		TargetId:   c.TargetID,
+		TargetID:   c.TargetID,
 	})
 	if err == nil && reportRes != nil {
 		userIDs := make([]string, 0)
 		seen := map[string]struct{}{}
 		for _, r := range reportRes.List {
-			if r.ReporterUserId == "" {
+			if r.ReporterUserID == "" {
 				continue
 			}
-			if _, ok := seen[r.ReporterUserId]; ok {
+			if _, ok := seen[r.ReporterUserID]; ok {
 				continue
 			}
-			seen[r.ReporterUserId] = struct{}{}
-			userIDs = append(userIDs, r.ReporterUserId)
+			seen[r.ReporterUserID] = struct{}{}
+			userIDs = append(userIDs, r.ReporterUserID)
 		}
 		users := map[string]*servertype.UserInfo{}
 		if len(userIDs) > 0 {
-			if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); uErr == nil && uRes != nil {
+			if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); uErr == nil && uRes != nil {
 				users = uRes.UserInfo
 			}
 		}
 		for _, r := range reportRes.List {
 			name := ""
-			if u, ok := users[r.ReporterUserId]; ok && u != nil {
+			if u, ok := users[r.ReporterUserID]; ok && u != nil {
 				name = u.NickName
 			}
 			res.RelatedReports = append(res.RelatedReports, types.ContentReportInfo{
-				ID:             r.Id,
-				ReporterUserID: r.ReporterUserId,
+				ID:             r.ID,
+				ReporterUserID: r.ReporterUserID,
 				ReporterName:   name,
 				TargetType:     int(r.TargetType),
-				TargetID:       r.TargetId,
+				TargetID:       r.TargetID,
 				ReasonType:     int(r.ReasonType),
 				Content:        r.Content,
 				Status:         int(r.Status),
-				CaseID:         r.CaseId,
+				CaseID:         r.CaseID,
 				CreatedAt:      r.CreatedAt,
 			})
 		}
@@ -139,7 +139,7 @@ func (l *GetModerationCaseContextLogic) loadUser(userID string) *types.CaseConte
 	if userID == "" {
 		return nil
 	}
-	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{userID}})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: []string{userID}})
 	if err != nil || res == nil {
 		return nil
 	}
@@ -148,7 +148,7 @@ func (l *GetModerationCaseContextLogic) loadUser(userID string) *types.CaseConte
 		return nil
 	}
 	return &types.CaseContextUser{
-		UserID:   u.UserId,
+		UserID:   u.UserID,
 		NickName: u.NickName,
 		Email:    u.Email,
 		Status:   int(u.Status),
@@ -160,7 +160,7 @@ func (l *GetModerationCaseContextLogic) loadMessage(messageID string) *types.Cas
 		return nil
 	}
 	msgRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
-		MessageId:   messageID,
+		MessageID:   messageID,
 		WithContent: true,
 		Page:        1,
 		PageSize:    1,
@@ -170,17 +170,17 @@ func (l *GetModerationCaseContextLogic) loadMessage(messageID string) *types.Cas
 	}
 	m := msgRes.List[0]
 	sendName := ""
-	if m.SendUserId != "" {
-		if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{m.SendUserId}}); uErr == nil && uRes != nil {
-			if u, ok := uRes.UserInfo[m.SendUserId]; ok && u != nil {
+	if m.SendUserID != "" {
+		if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: []string{m.SendUserID}}); uErr == nil && uRes != nil {
+			if u, ok := uRes.UserInfo[m.SendUserID]; ok && u != nil {
 				sendName = u.NickName
 			}
 		}
 	}
 	return &types.CaseContextMessage{
-		MessageID:      m.MessageId,
-		ConversationID: m.ConversationId,
-		SendUserID:     m.SendUserId,
+		MessageID:      m.MessageID,
+		ConversationID: m.ConversationID,
+		SendUserID:     m.SendUserID,
 		SendUserName:   sendName,
 		MsgPreview:     m.MsgPreview,
 		IsDeleted:      m.Status == chatMessageStatusDeleted,
@@ -190,7 +190,7 @@ func (l *GetModerationCaseContextLogic) loadMessage(messageID string) *types.Cas
 
 func (l *GetModerationCaseContextLogic) loadRecentMessages(conversationID string) []types.CaseContextMessage {
 	msgRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
-		ConversationId: conversationID,
+		ConversationID: conversationID,
 		WithContent:    true,
 		Order:          2,
 		Page:           1,
@@ -203,18 +203,18 @@ func (l *GetModerationCaseContextLogic) loadRecentMessages(conversationID string
 	userIDs := make([]string, 0)
 	seen := map[string]struct{}{}
 	for _, m := range msgRes.List {
-		if m.SendUserId == "" {
+		if m.SendUserID == "" {
 			continue
 		}
-		if _, ok := seen[m.SendUserId]; ok {
+		if _, ok := seen[m.SendUserID]; ok {
 			continue
 		}
-		seen[m.SendUserId] = struct{}{}
-		userIDs = append(userIDs, m.SendUserId)
+		seen[m.SendUserID] = struct{}{}
+		userIDs = append(userIDs, m.SendUserID)
 	}
 	users := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); uErr == nil && uRes != nil {
+		if uRes, uErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); uErr == nil && uRes != nil {
 			users = uRes.UserInfo
 		}
 	}
@@ -222,13 +222,13 @@ func (l *GetModerationCaseContextLogic) loadRecentMessages(conversationID string
 	list := make([]types.CaseContextMessage, 0, len(msgRes.List))
 	for _, m := range msgRes.List {
 		sendName := ""
-		if u, ok := users[m.SendUserId]; ok && u != nil {
+		if u, ok := users[m.SendUserID]; ok && u != nil {
 			sendName = u.NickName
 		}
 		list = append(list, types.CaseContextMessage{
-			MessageID:      m.MessageId,
-			ConversationID: m.ConversationId,
-			SendUserID:     m.SendUserId,
+			MessageID:      m.MessageID,
+			ConversationID: m.ConversationID,
+			SendUserID:     m.SendUserID,
 			SendUserName:   sendName,
 			MsgPreview:     m.MsgPreview,
 			IsDeleted:      m.Status == chatMessageStatusDeleted,
@@ -263,7 +263,7 @@ func (l *GetModerationCaseContextLogic) loadGroup(groupID string) *types.CaseCon
 		return nil
 	}
 	res, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
-		GroupId:  groupID,
+		GroupID:  groupID,
 		Page:     1,
 		PageSize: 1,
 	})
@@ -272,7 +272,7 @@ func (l *GetModerationCaseContextLogic) loadGroup(groupID string) *types.CaseCon
 	}
 	g := res.List[0]
 	return &types.CaseContextGroup{
-		GroupID: g.GroupId,
+		GroupID: g.GroupID,
 		Title:   g.Title,
 		Status:  int(g.Status),
 	}

@@ -86,7 +86,7 @@ func (l *GetSensitiveWordListLogic) GetSensitiveWordList(req *types.GetSensitive
 	list := make([]types.SensitiveWordInfo, 0, len(rows))
 	for _, row := range rows {
 		list = append(list, types.SensitiveWordInfo{
-			ID:        uint64(row.Id),
+			ID:        uint64(row.ID),
 			Word:      row.Word,
 			Category:  row.Category,
 			Level:     row.Level,

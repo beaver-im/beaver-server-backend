@@ -102,7 +102,7 @@ func (l *GetOpenOAuthListLogic) loadUsers(apps []*opentype.OpenOAuthItem) map[st
 	if len(userIDs) == 0 {
 		return map[string]*servertype.UserInfo{}
 	}
-	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs})
 	if err != nil || res == nil {
 		return map[string]*servertype.UserInfo{}
 	}

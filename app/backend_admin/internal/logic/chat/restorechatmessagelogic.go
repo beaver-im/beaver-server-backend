@@ -50,7 +50,7 @@ func (l *RestoreChatMessageLogic) RestoreChatMessage(req *types.RestoreChatMessa
 	}
 
 	_, err = server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
-		MessageIds: []string{req.MessageID},
+		MessageIDs: []string{req.MessageID},
 		Status:     1,
 	})
 	if err != nil {

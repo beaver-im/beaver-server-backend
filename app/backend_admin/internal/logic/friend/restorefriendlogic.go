@@ -55,7 +55,7 @@ func (l *RestoreFriendLogic) RestoreFriend(req *types.RestoreFriendReq) (resp *t
 	}
 
 	_, err = server.UpdateFriends(l.ctx, nil, &servertype.UpdateFriendsReq{
-		RelationIds: []string{req.FriendID},
+		RelationIDs: []string{req.FriendID},
 		Action:      friendActionRestore,
 	})
 	if err != nil {

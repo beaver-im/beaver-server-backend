@@ -45,10 +45,10 @@ func NewHandleFeedbackLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ha
 
 func (l *HandleFeedbackLogic) HandleFeedback(req *types.HandleFeedbackReq) (resp *types.HandleFeedbackRes, err error) {
 	_, err = server.HandleFeedback(l.ctx, nil, &servertype.HandleFeedbackReq{
-		Id:           uint64(req.Id),
+		ID:           uint64(req.Id),
 		Status:       int32(req.Status),
 		HandleResult: req.HandleResult,
-		HandlerId:    req.AdminID,
+		HandlerID:    req.AdminID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

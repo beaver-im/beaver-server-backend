@@ -67,7 +67,7 @@ func (l *GetOnlineUserListLogic) GetOnlineUserList(req *types.GetOnlineUserListR
 
 	userMap := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		res, rpcErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs})
+		res, rpcErr := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs})
 		if rpcErr != nil {
 			l.logger.Error(model.LogMsg{
 				Text: "批量获取用户信息失败",

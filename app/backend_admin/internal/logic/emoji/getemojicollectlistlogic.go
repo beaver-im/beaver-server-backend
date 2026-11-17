@@ -50,8 +50,8 @@ func (l *GetEmojiCollectListLogic) GetEmojiCollectList(req *types.GetEmojiCollec
 	rpcRes, err := server.ListEmojiCollects(l.ctx, nil, &servertype.ListEmojiCollectsReq{
 		Page:      int32(req.Page),
 		PageSize:  int32(req.PageSize),
-		UserId:    req.UserID,
-		EmojiId:   req.EmojiID,
+		UserID:    req.UserID,
+		EmojiID:   req.EmojiID,
 		StartTime: req.StartTime,
 		EndTime:   req.EndTime,
 	})
@@ -66,9 +66,9 @@ func (l *GetEmojiCollectListLogic) GetEmojiCollectList(req *types.GetEmojiCollec
 	list := make([]types.GetEmojiCollectListItem, 0, len(rpcRes.List))
 	for _, c := range rpcRes.List {
 		list = append(list, types.GetEmojiCollectListItem{
-			CollectId:    c.CollectId,
-			UserID:       c.UserId,
-			EmojiId:      c.EmojiId,
+			CollectId:    c.CollectID,
+			UserID:       c.UserID,
+			EmojiId:      c.EmojiID,
 			EmojiTitle:   c.EmojiTitle,
 			EmojiFileUrl: c.EmojiFileKey,
 			CreateTime:   c.CreatedAt,

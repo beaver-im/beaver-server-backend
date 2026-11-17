@@ -65,7 +65,7 @@ func (l *GetEmojiListLogic) GetEmojiList(req *types.GetEmojiListReq) (resp *type
 	list := make([]types.GetEmojiListItem, 0, len(rpcRes.List))
 	for _, e := range rpcRes.List {
 		list = append(list, types.GetEmojiListItem{
-			EmojiId:    e.EmojiId,
+			EmojiId:    e.EmojiID,
 			FileUrl:    e.FileKey,
 			Title:      e.Title,
 			AuthorID:   req.AuthorID, // 领域表无 author 字段，仅回显筛选条件

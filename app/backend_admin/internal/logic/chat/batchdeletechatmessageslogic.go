@@ -50,7 +50,7 @@ func (l *BatchDeleteChatMessagesLogic) BatchDeleteChatMessages(req *types.BatchD
 	}
 
 	_, err = server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
-		MessageIds: req.Ids,
+		MessageIDs: req.Ids,
 		Status:     chatMessageStatusDeleted,
 	})
 	if err != nil {

@@ -53,7 +53,7 @@ func (l *GetFriendVerifyDetailLogic) GetFriendVerifyDetail(req *types.GetFriendV
 	}
 
 	rpcRes, err := server.ListFriendVerifies(l.ctx, nil, &servertype.ListFriendVerifiesReq{
-		VerifyId: req.VerifyID,
+		VerifyID: req.VerifyID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -68,24 +68,24 @@ func (l *GetFriendVerifyDetailLogic) GetFriendVerifyDetail(req *types.GetFriendV
 
 	v := rpcRes.List[0]
 	users := map[string]*servertype.UserInfo{}
-	if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{v.SendUserId, v.RevUserId}}); err == nil && res != nil {
+	if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: []string{v.SendUserID, v.RevUserID}}); err == nil && res != nil {
 		users = res.UserInfo
 	}
 
 	sendName, sendAvatar, revName, revAvatar := "", "", "", ""
-	if u, ok := users[v.SendUserId]; ok && u != nil {
+	if u, ok := users[v.SendUserID]; ok && u != nil {
 		sendName, sendAvatar = u.NickName, u.Avatar
 	}
-	if u, ok := users[v.RevUserId]; ok && u != nil {
+	if u, ok := users[v.RevUserID]; ok && u != nil {
 		revName, revAvatar = u.NickName, u.Avatar
 	}
 
 	return &types.GetFriendVerifyDetailRes{
-		Id:               v.VerifyId,
-		SendUserId:       v.SendUserId,
+		Id:               v.VerifyID,
+		SendUserId:       v.SendUserID,
 		SendUserName:     sendName,
 		SendUserFileName: sendAvatar,
-		RevUserId:        v.RevUserId,
+		RevUserId:        v.RevUserID,
 		RevUserName:      revName,
 		RevUserFileName:  revAvatar,
 		SendStatus:       int(v.SendStatus),

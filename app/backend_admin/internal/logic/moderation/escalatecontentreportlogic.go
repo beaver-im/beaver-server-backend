@@ -52,7 +52,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		return nil, errors.New("举报ID不能为空")
 	}
 
-	reportRes, err := server.GetContentReport(l.ctx, nil, &servertype.GetContentReportReq{Id: req.ReportID})
+	reportRes, err := server.GetContentReport(l.ctx, nil, &servertype.GetContentReportReq{ID: req.ReportID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取举报详情失败",
@@ -67,7 +67,7 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 	if report.Status != contentReportStatusPending {
 		return nil, errors.New("仅待处理举报可立案")
 	}
-	if report.CaseId > 0 {
+	if report.CaseID > 0 {
 		return nil, errors.New("该举报已关联工单")
 	}
 
@@ -76,13 +76,13 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		priority = 1
 	}
 
-	title := fmt.Sprintf("内容举报-%s", report.TargetId)
+	title := fmt.Sprintf("内容举报-%s", report.TargetID)
 	caseRecord := backend_models.AdminModerationCase{
 		CaseNo:      newCaseNo(),
 		Source:      backend_models.CaseSourceReport,
-		SourceID:    report.Id,
+		SourceID:    report.ID,
 		TargetType:  int(report.TargetType),
-		TargetID:    report.TargetId,
+		TargetID:    report.TargetID,
 		Title:       title,
 		Description: report.Content,
 		Priority:    priority,
@@ -97,10 +97,10 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 	}
 
 	_, err = server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
-		Ids:          []uint64{report.Id},
+		IDs:          []uint64{report.ID},
 		Action:       1,
-		CaseId:       uint64(caseRecord.Id),
-		HandlerId:    req.AdminID,
+		CaseID:       uint64(caseRecord.ID),
+		HandlerID:    req.AdminID,
 		HandleRemark: "举报立案",
 	})
 	if err != nil {
@@ -111,8 +111,8 @@ func (l *EscalateContentReportLogic) EscalateContentReport(req *types.EscalateCo
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(req.AdminID, "escalate_report", "report", fmt.Sprintf("%d", report.Id), uint64(caseRecord.Id),
-		fmt.Sprintf("举报立案 targetType=%d targetId=%s", report.TargetType, report.TargetId), "success", "")
+	l.svcCtx.RecordOperation(req.AdminID, "escalate_report", "report", fmt.Sprintf("%d", report.ID), uint64(caseRecord.ID),
+		fmt.Sprintf("举报立案 targetType=%d targetId=%s", report.TargetType, report.TargetID), "success", "")
 
-	return &types.EscalateContentReportRes{CaseID: uint64(caseRecord.Id), CaseNo: caseRecord.CaseNo}, nil
+	return &types.EscalateContentReportRes{CaseID: uint64(caseRecord.ID), CaseNo: caseRecord.CaseNo}, nil
 }

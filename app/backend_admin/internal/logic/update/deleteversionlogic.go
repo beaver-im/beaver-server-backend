@@ -49,7 +49,7 @@ func NewDeleteVersionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Del
 
 func (l *DeleteVersionLogic) DeleteVersion(req *types.DeleteVersionReq) (resp *types.DeleteVersionRes, err error) {
 	_, err = server.DeleteVersion(l.ctx, nil, &servertype.DeleteVersionReq{
-		VersionId: uint64(req.VersionID),
+		VersionID: uint64(req.VersionID),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

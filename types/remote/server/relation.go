@@ -26,45 +26,45 @@
 package server
 
 type AddGroupMemberReq struct {
-	GroupId    string `json:"group_id,omitempty"`
-	UserId     string `json:"user_id,omitempty"`
-	OperatedBy string `json:"operated_by,omitempty"`
+	GroupID    string `json:"groupId,omitempty"`
+	UserID     string `json:"userId,omitempty"`
+	OperatedBy string `json:"operatedBy,omitempty"`
 }
 
 type AddGroupMemberRes struct {
 	Added         bool  `json:"added,omitempty"`
-	MemberVersion int64 `json:"member_version,omitempty"`
+	MemberVersion int64 `json:"memberVersion,omitempty"`
 }
 
 type FriendBlockItem struct {
-	BlockId       string `json:"block_id,omitempty"`
-	UserId        string `json:"user_id,omitempty"`
-	BlockedUserId string `json:"blocked_user_id,omitempty"`
-	CreatedAt     string `json:"created_at,omitempty"`
+	BlockID       string `json:"blockId,omitempty"`
+	UserID        string `json:"userId,omitempty"`
+	BlockedUserID string `json:"blockedUserId,omitempty"`
+	CreatedAt     string `json:"createdAt,omitempty"`
 }
 
 type FriendItem struct {
-	FriendId       string `json:"friend_id,omitempty"`
-	SendUserId     string `json:"send_user_id,omitempty"`
-	RevUserId      string `json:"rev_user_id,omitempty"`
-	SendUserNotice string `json:"send_user_notice,omitempty"`
-	RevUserNotice  string `json:"rev_user_notice,omitempty"`
+	FriendID       string `json:"friendId,omitempty"`
+	SendUserID     string `json:"sendUserId,omitempty"`
+	RevUserID      string `json:"revUserId,omitempty"`
+	SendUserNotice string `json:"sendUserNotice,omitempty"`
+	RevUserNotice  string `json:"revUserNotice,omitempty"`
 	Source         string `json:"source,omitempty"`
-	IsDeleted      bool   `json:"is_deleted,omitempty"`
-	CreatedAt      string `json:"created_at,omitempty"`
-	UpdatedAt      string `json:"updated_at,omitempty"`
+	IsDeleted      bool   `json:"isDeleted,omitempty"`
+	CreatedAt      string `json:"createdAt,omitempty"`
+	UpdatedAt      string `json:"updatedAt,omitempty"`
 }
 
 type FriendVerifyItem struct {
-	VerifyId   string `json:"verify_id,omitempty"`
-	SendUserId string `json:"send_user_id,omitempty"`
-	RevUserId  string `json:"rev_user_id,omitempty"`
-	SendStatus int32  `json:"send_status,omitempty"`
-	RevStatus  int32  `json:"rev_status,omitempty"`
+	VerifyID   string `json:"verifyId,omitempty"`
+	SendUserID string `json:"sendUserId,omitempty"`
+	RevUserID  string `json:"revUserId,omitempty"`
+	SendStatus int32  `json:"sendStatus,omitempty"`
+	RevStatus  int32  `json:"revStatus,omitempty"`
 	Message    string `json:"message,omitempty"`
 	Source     string `json:"source,omitempty"`
-	CreatedAt  string `json:"created_at,omitempty"`
-	UpdatedAt  string `json:"updated_at,omitempty"`
+	CreatedAt  string `json:"createdAt,omitempty"`
+	UpdatedAt  string `json:"updatedAt,omitempty"`
 }
 
 type GetFriendIdsRequest struct {
@@ -72,7 +72,7 @@ type GetFriendIdsRequest struct {
 }
 
 type GetFriendIdsResponse struct {
-	FriendIds []string `json:"friend_ids,omitempty"`
+	FriendIDs []string `json:"friendIds,omitempty"`
 }
 
 type GetGroupsListByIdsReq struct {
@@ -93,17 +93,17 @@ type GetUserGroupIDsRes struct {
 }
 
 type GroupItem struct {
-	Id        uint64 `json:"id,omitempty"`
-	GroupId   string `json:"group_id,omitempty"`
+	ID        uint64 `json:"id,omitempty"`
+	GroupID   string `json:"groupId,omitempty"`
 	Type      int32  `json:"type,omitempty"`
 	Title     string `json:"title,omitempty"`
 	Avatar    string `json:"avatar,omitempty"`
-	CreatorId string `json:"creator_id,omitempty"`
+	CreatorID string `json:"creatorId,omitempty"`
 	Notice    string `json:"notice,omitempty"`
 	Status    int32  `json:"status,omitempty"`
-	MuteAll   bool   `json:"mute_all,omitempty"`
-	CreatedAt string `json:"created_at,omitempty"`
-	UpdatedAt string `json:"updated_at,omitempty"`
+	MuteAll   bool   `json:"muteAll,omitempty"`
+	CreatedAt string `json:"createdAt,omitempty"`
+	UpdatedAt string `json:"updatedAt,omitempty"`
 }
 
 type GroupListById struct {
@@ -117,22 +117,22 @@ type GroupListById struct {
 }
 
 type GroupMemberItem struct {
-	Id                 uint64 `json:"id,omitempty"`
-	GroupId            string `json:"group_id,omitempty"`
-	UserId             string `json:"user_id,omitempty"`
+	ID                 uint64 `json:"id,omitempty"`
+	GroupID            string `json:"groupId,omitempty"`
+	UserID             string `json:"userId,omitempty"`
 	Role               int32  `json:"role,omitempty"`
 	Status             int32  `json:"status,omitempty"`
-	ProhibitionMinutes int32  `json:"prohibition_minutes,omitempty"`
-	CreatedAt          string `json:"created_at,omitempty"`
-	UpdatedAt          string `json:"updated_at,omitempty"`
+	ProhibitionMinutes int32  `json:"prohibitionMinutes,omitempty"`
+	CreatedAt          string `json:"createdAt,omitempty"`
+	UpdatedAt          string `json:"updatedAt,omitempty"`
 }
 
 type ListFriendBlocksReq struct {
 	Page          int32  `json:"page,omitempty"`
-	PageSize      int32  `json:"page_size,omitempty"`
-	UserId        string `json:"user_id,omitempty"`
-	BlockedUserId string `json:"blocked_user_id,omitempty"`
-	BlockId       string `json:"block_id,omitempty"`
+	PageSize      int32  `json:"pageSize,omitempty"`
+	UserID        string `json:"userId,omitempty"`
+	BlockedUserID string `json:"blockedUserId,omitempty"`
+	BlockID       string `json:"blockId,omitempty"`
 }
 
 type ListFriendBlocksRes struct {
@@ -142,14 +142,14 @@ type ListFriendBlocksRes struct {
 
 type ListFriendVerifiesReq struct {
 	Page       int32  `json:"page,omitempty"`
-	PageSize   int32  `json:"page_size,omitempty"`
-	SendUserId string `json:"send_user_id,omitempty"`
-	RevUserId  string `json:"rev_user_id,omitempty"`
-	SendStatus int32  `json:"send_status,omitempty"`
-	RevStatus  int32  `json:"rev_status,omitempty"`
-	StartTime  string `json:"start_time,omitempty"`
-	EndTime    string `json:"end_time,omitempty"`
-	VerifyId   string `json:"verify_id,omitempty"`
+	PageSize   int32  `json:"pageSize,omitempty"`
+	SendUserID string `json:"sendUserId,omitempty"`
+	RevUserID  string `json:"revUserId,omitempty"`
+	SendStatus int32  `json:"sendStatus,omitempty"`
+	RevStatus  int32  `json:"revStatus,omitempty"`
+	StartTime  string `json:"startTime,omitempty"`
+	EndTime    string `json:"endTime,omitempty"`
+	VerifyID   string `json:"verifyId,omitempty"`
 }
 
 type ListFriendVerifiesRes struct {
@@ -159,13 +159,13 @@ type ListFriendVerifiesRes struct {
 
 type ListFriendsReq struct {
 	Page       int32  `json:"page,omitempty"`
-	PageSize   int32  `json:"page_size,omitempty"`
-	UserId     string `json:"user_id,omitempty"`
-	PeerUserId string `json:"peer_user_id,omitempty"`
-	IsDeleted  *bool  `json:"is_deleted,omitempty"`
-	StartTime  string `json:"start_time,omitempty"`
-	EndTime    string `json:"end_time,omitempty"`
-	RelationId string `json:"relation_id,omitempty"`
+	PageSize   int32  `json:"pageSize,omitempty"`
+	UserID     string `json:"userId,omitempty"`
+	PeerUserID string `json:"peerUserId,omitempty"`
+	IsDeleted  *bool  `json:"isDeleted,omitempty"`
+	StartTime  string `json:"startTime,omitempty"`
+	EndTime    string `json:"endTime,omitempty"`
+	RelationID string `json:"relationId,omitempty"`
 }
 
 type ListFriendsRes struct {
@@ -174,9 +174,9 @@ type ListFriendsRes struct {
 }
 
 type ListGroupMembersReq struct {
-	GroupId  string `json:"group_id,omitempty"`
+	GroupID  string `json:"groupId,omitempty"`
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 	Role     int32  `json:"role,omitempty"`
 	Status   int32  `json:"status,omitempty"`
 }
@@ -188,12 +188,12 @@ type ListGroupMembersRes struct {
 
 type ListGroupsReq struct {
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 	Status   int32  `json:"status,omitempty"`
 	Type     int32  `json:"type,omitempty"`
 	Keywords string `json:"keywords,omitempty"`
-	Id       uint64 `json:"id,omitempty"`
-	GroupId  string `json:"group_id,omitempty"`
+	ID       uint64 `json:"id,omitempty"`
+	GroupID  string `json:"groupId,omitempty"`
 }
 
 type ListGroupsRes struct {
@@ -202,58 +202,58 @@ type ListGroupsRes struct {
 }
 
 type RemoveGroupMemberReq struct {
-	GroupId    string `json:"group_id,omitempty"`
-	UserId     string `json:"user_id,omitempty"`
-	OperatedBy string `json:"operated_by,omitempty"`
+	GroupID    string `json:"groupId,omitempty"`
+	UserID     string `json:"userId,omitempty"`
+	OperatedBy string `json:"operatedBy,omitempty"`
 	Kick       bool   `json:"kick,omitempty"`
 }
 
 type RemoveGroupMemberRes struct {
-	MemberVersion int64 `json:"member_version,omitempty"`
+	MemberVersion int64 `json:"memberVersion,omitempty"`
 }
 
 type UpdateFriendBlocksReq struct {
-	BlockIds []string `json:"block_ids,omitempty"`
+	BlockIDs []string `json:"blockIds,omitempty"`
 	Action   int32    `json:"action,omitempty"`
 }
 
 type UpdateFriendBlocksRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type UpdateFriendVerifiesReq struct {
-	VerifyIds []string `json:"verify_ids,omitempty"`
+	VerifyIDs []string `json:"verifyIds,omitempty"`
 	Action    int32    `json:"action,omitempty"`
 }
 
 type UpdateFriendVerifiesRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type UpdateFriendsReq struct {
-	RelationIds []string `json:"relation_ids,omitempty"`
+	RelationIDs []string `json:"relationIds,omitempty"`
 	Action      int32    `json:"action,omitempty"`
 }
 
 type UpdateFriendsRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type UpdateGroupMemberReq struct {
-	Id          uint64 `json:"id,omitempty"`
+	ID          uint64 `json:"id,omitempty"`
 	Role        *int32 `json:"role,omitempty"`
-	MuteMinutes *int32 `json:"mute_minutes,omitempty"`
+	MuteMinutes *int32 `json:"muteMinutes,omitempty"`
 }
 
 type UpdateGroupMemberRes struct{}
 
 type UpdateGroupReq struct {
-	Id      uint64 `json:"id,omitempty"`
+	ID      uint64 `json:"id,omitempty"`
 	Title   string `json:"title,omitempty"`
 	Avatar  string `json:"avatar,omitempty"`
 	Notice  string `json:"notice,omitempty"`
 	Status  int32  `json:"status,omitempty"`
-	MuteAll *bool  `json:"mute_all,omitempty"`
+	MuteAll *bool  `json:"muteAll,omitempty"`
 }
 
 type UpdateGroupRes struct{}

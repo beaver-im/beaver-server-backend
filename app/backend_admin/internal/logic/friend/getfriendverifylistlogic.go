@@ -50,8 +50,8 @@ func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerif
 	rpcRes, err := server.ListFriendVerifies(l.ctx, nil, &servertype.ListFriendVerifiesReq{
 		Page:       int32(req.Page),
 		PageSize:   int32(req.PageSize),
-		SendUserId: req.SendUserId,
-		RevUserId:  req.RevUserId,
+		SendUserID: req.SendUserId,
+		RevUserID:  req.RevUserId,
 		SendStatus: int32(req.SendStatus),
 		RevStatus:  int32(req.RevStatus),
 		StartTime:  req.StartTime,
@@ -69,7 +69,7 @@ func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerif
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List)*2)
 	for _, v := range rpcRes.List {
-		for _, id := range []string{v.SendUserId, v.RevUserId} {
+		for _, id := range []string{v.SendUserID, v.RevUserID} {
 			if id == "" {
 				continue
 			}
@@ -81,7 +81,7 @@ func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerif
 		}
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -89,17 +89,17 @@ func (l *GetFriendVerifyListLogic) GetFriendVerifyList(req *types.GetFriendVerif
 	list := make([]types.GetFriendVerifyListItem, 0, len(rpcRes.List))
 	for _, v := range rpcRes.List {
 		sendName, revName := "", ""
-		if u, ok := users[v.SendUserId]; ok && u != nil {
+		if u, ok := users[v.SendUserID]; ok && u != nil {
 			sendName = u.NickName
 		}
-		if u, ok := users[v.RevUserId]; ok && u != nil {
+		if u, ok := users[v.RevUserID]; ok && u != nil {
 			revName = u.NickName
 		}
 		list = append(list, types.GetFriendVerifyListItem{
-			Id:           v.VerifyId,
-			SendUserId:   v.SendUserId,
+			Id:           v.VerifyID,
+			SendUserId:   v.SendUserID,
 			SendUserName: sendName,
-			RevUserId:    v.RevUserId,
+			RevUserId:    v.RevUserID,
 			RevUserName:  revName,
 			SendStatus:   int(v.SendStatus),
 			RevStatus:    int(v.RevStatus),

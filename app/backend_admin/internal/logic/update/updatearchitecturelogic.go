@@ -45,7 +45,7 @@ func NewUpdateArchitectureLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 
 func (l *UpdateArchitectureLogic) UpdateArchitecture(req *types.UpdateArchitectureReq) (resp *types.UpdateArchitectureRes, err error) {
 	_, err = server.UpdateArchitecture(l.ctx, nil, &servertype.UpdateArchitectureReq{
-		Id:          uint64(req.Id),
+		ID:          uint64(req.Id),
 		Description: req.Description,
 		IsActive:    req.IsActive,
 	})

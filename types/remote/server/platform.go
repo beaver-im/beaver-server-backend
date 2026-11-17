@@ -26,24 +26,24 @@
 package server
 
 type AdminLogItem struct {
-	Id         uint64 `json:"id,omitempty"`
+	ID         uint64 `json:"id,omitempty"`
 	Level      string `json:"level,omitempty"`
 	Data       string `json:"data,omitempty"`
-	BucketId   string `json:"bucket_id,omitempty"`
-	BucketName string `json:"bucket_name,omitempty"`
+	BucketID   string `json:"bucketId,omitempty"`
+	BucketName string `json:"bucketName,omitempty"`
 	Timestamp  int64  `json:"timestamp,omitempty"`
-	CreatedAt  string `json:"created_at,omitempty"`
+	CreatedAt  string `json:"createdAt,omitempty"`
 }
 
 type AdminQueryLogsReq struct {
-	BucketId   string `json:"bucket_id,omitempty"`
+	BucketID   string `json:"bucketId,omitempty"`
 	Level      string `json:"level,omitempty"`
-	StartTime  int64  `json:"start_time,omitempty"`
-	EndTime    int64  `json:"end_time,omitempty"`
+	StartTime  int64  `json:"startTime,omitempty"`
+	EndTime    int64  `json:"endTime,omitempty"`
 	Keyword    string `json:"keyword,omitempty"`
-	UserFilter string `json:"user_filter,omitempty"`
+	UserFilter string `json:"userFilter,omitempty"`
 	Page       int32  `json:"page,omitempty"`
-	PageSize   int32  `json:"page_size,omitempty"`
+	PageSize   int32  `json:"pageSize,omitempty"`
 }
 
 type AdminQueryLogsRes struct {
@@ -52,52 +52,52 @@ type AdminQueryLogsRes struct {
 }
 
 type AppItem struct {
-	Id          uint64 `json:"id,omitempty"`
-	AppId       string `json:"app_id,omitempty"`
+	ID          uint64 `json:"id,omitempty"`
+	AppID       string `json:"appId,omitempty"`
 	Name        string `json:"name,omitempty"`
 	Description string `json:"description,omitempty"`
-	IsActive    bool   `json:"is_active,omitempty"`
-	CreatedAt   string `json:"created_at,omitempty"`
-	UpdatedAt   string `json:"updated_at,omitempty"`
+	IsActive    bool   `json:"isActive,omitempty"`
+	CreatedAt   string `json:"createdAt,omitempty"`
+	UpdatedAt   string `json:"updatedAt,omitempty"`
 }
 
 type AppVersionBrief struct {
-	VersionId uint64 `json:"version_id,omitempty"`
+	VersionID uint64 `json:"versionId,omitempty"`
 	Version   string `json:"version,omitempty"`
 }
 
 type AppVersionsArchItem struct {
-	ArchitectureId uint64             `json:"architecture_id,omitempty"`
-	ArchId         uint32             `json:"arch_id,omitempty"`
+	ArchitectureID uint64             `json:"architectureId,omitempty"`
+	ArchID         uint32             `json:"archId,omitempty"`
 	Description    string             `json:"description,omitempty"`
 	Versions       []*AppVersionBrief `json:"versions,omitempty"`
 }
 
 type ArchitectureItem struct {
-	Id          uint64 `json:"id,omitempty"`
-	AppId       string `json:"app_id,omitempty"`
-	AppName     string `json:"app_name,omitempty"`
-	PlatformId  uint32 `json:"platform_id,omitempty"`
-	ArchId      uint32 `json:"arch_id,omitempty"`
+	ID          uint64 `json:"id,omitempty"`
+	AppID       string `json:"appId,omitempty"`
+	AppName     string `json:"appName,omitempty"`
+	PlatformID  uint32 `json:"platformId,omitempty"`
+	ArchID      uint32 `json:"archId,omitempty"`
 	Description string `json:"description,omitempty"`
-	IsActive    bool   `json:"is_active,omitempty"`
-	CreatedAt   string `json:"created_at,omitempty"`
-	UpdatedAt   string `json:"updated_at,omitempty"`
+	IsActive    bool   `json:"isActive,omitempty"`
+	CreatedAt   string `json:"createdAt,omitempty"`
+	UpdatedAt   string `json:"updatedAt,omitempty"`
 }
 
 type ContentReportItem struct {
-	Id             uint64   `json:"id,omitempty"`
-	ReporterUserId string   `json:"reporter_user_id,omitempty"`
-	TargetType     int32    `json:"target_type,omitempty"`
-	TargetId       string   `json:"target_id,omitempty"`
-	ReasonType     int32    `json:"reason_type,omitempty"`
+	ID             uint64   `json:"id,omitempty"`
+	ReporterUserID string   `json:"reporterUserId,omitempty"`
+	TargetType     int32    `json:"targetType,omitempty"`
+	TargetID       string   `json:"targetId,omitempty"`
+	ReasonType     int32    `json:"reasonType,omitempty"`
 	Content        string   `json:"content,omitempty"`
-	FileNames      []string `json:"file_names,omitempty"`
+	FileNames      []string `json:"fileNames,omitempty"`
 	Status         int32    `json:"status,omitempty"`
-	CaseId         uint64   `json:"case_id,omitempty"`
-	HandlerId      string   `json:"handler_id,omitempty"`
-	HandleRemark   string   `json:"handle_remark,omitempty"`
-	CreatedAt      string   `json:"created_at,omitempty"`
+	CaseID         uint64   `json:"caseId,omitempty"`
+	HandlerID      string   `json:"handlerId,omitempty"`
+	HandleRemark   string   `json:"handleRemark,omitempty"`
+	CreatedAt      string   `json:"createdAt,omitempty"`
 }
 
 type CreateAppReq struct {
@@ -106,86 +106,86 @@ type CreateAppReq struct {
 }
 
 type CreateAppRes struct {
-	Id    uint64 `json:"id,omitempty"`
-	AppId string `json:"app_id,omitempty"`
+	ID    uint64 `json:"id,omitempty"`
+	AppID string `json:"appId,omitempty"`
 }
 
 type CreateArchitectureReq struct {
-	AppId       string `json:"app_id,omitempty"`
-	PlatformId  uint32 `json:"platform_id,omitempty"`
-	ArchId      uint32 `json:"arch_id,omitempty"`
+	AppID       string `json:"appId,omitempty"`
+	PlatformID  uint32 `json:"platformId,omitempty"`
+	ArchID      uint32 `json:"archId,omitempty"`
 	Description string `json:"description,omitempty"`
 }
 
 type CreateArchitectureRes struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type CreateVersionReq struct {
-	ArchitectureId uint64 `json:"architecture_id,omitempty"`
+	ArchitectureID uint64 `json:"architectureId,omitempty"`
 	Version        string `json:"version,omitempty"`
-	FileUrl        string `json:"file_url,omitempty"`
+	FileUrl        string `json:"fileUrl,omitempty"`
 	Description    string `json:"description,omitempty"`
-	ReleaseNotes   string `json:"release_notes,omitempty"`
+	ReleaseNotes   string `json:"releaseNotes,omitempty"`
 }
 
 type CreateVersionRes struct {
-	VersionId uint64 `json:"version_id,omitempty"`
+	VersionID uint64 `json:"versionId,omitempty"`
 }
 
 type CreateWorkbenchAppReq struct {
 	Name        string                `json:"name,omitempty"`
 	Description string                `json:"description,omitempty"`
 	Icon        string                `json:"icon,omitempty"`
-	AppType     int32                 `json:"app_type,omitempty"`
-	ClientScope int32                 `json:"client_scope,omitempty"`
-	EntryConfig *WorkbenchEntryConfig `json:"entry_config,omitempty"`
+	AppType     int32                 `json:"appType,omitempty"`
+	ClientScope int32                 `json:"clientScope,omitempty"`
+	EntryConfig *WorkbenchEntryConfig `json:"entryConfig,omitempty"`
 	Category    int32                 `json:"category,omitempty"`
 	Sort        int32                 `json:"sort,omitempty"`
 	Status      int32                 `json:"status,omitempty"`
 	Remark      string                `json:"remark,omitempty"`
-	OperatorId  string                `json:"operator_id,omitempty"`
-	OpenMode    int32                 `json:"open_mode,omitempty"`
+	OperatorID  string                `json:"operatorId,omitempty"`
+	OpenMode    int32                 `json:"openMode,omitempty"`
 }
 
 type CreateWorkbenchAppRes struct {
-	WorkbenchAppId string `json:"workbench_app_id,omitempty"`
+	WorkbenchAppID string `json:"workbenchAppId,omitempty"`
 }
 
 type DeleteFeedbackReq struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type DeleteFeedbackRes struct{}
 
 type DeleteVersionReq struct {
-	VersionId uint64 `json:"version_id,omitempty"`
+	VersionID uint64 `json:"versionId,omitempty"`
 }
 
 type DeleteVersionRes struct{}
 
 type DeleteWorkbenchAppReq struct {
-	WorkbenchAppId string `json:"workbench_app_id,omitempty"`
+	WorkbenchAppID string `json:"workbenchAppId,omitempty"`
 }
 
 type DeleteWorkbenchAppRes struct{}
 
 type FeedbackItem struct {
-	Id           uint64   `json:"id,omitempty"`
-	UserId       string   `json:"user_id,omitempty"`
+	ID           uint64   `json:"id,omitempty"`
+	UserID       string   `json:"userId,omitempty"`
 	Content      string   `json:"content,omitempty"`
 	Type         int32    `json:"type,omitempty"`
 	Status       int32    `json:"status,omitempty"`
-	FileNames    []string `json:"file_names,omitempty"`
-	HandlerId    int64    `json:"handler_id,omitempty"`
-	HandleTime   string   `json:"handle_time,omitempty"`
-	HandleResult string   `json:"handle_result,omitempty"`
-	CreatedAt    string   `json:"created_at,omitempty"`
-	UpdatedAt    string   `json:"updated_at,omitempty"`
+	FileNames    []string `json:"fileNames,omitempty"`
+	HandlerID    int64    `json:"handlerId,omitempty"`
+	HandleTime   string   `json:"handleTime,omitempty"`
+	HandleResult string   `json:"handleResult,omitempty"`
+	CreatedAt    string   `json:"createdAt,omitempty"`
+	UpdatedAt    string   `json:"updatedAt,omitempty"`
 }
 
 type GetContentReportReq struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type GetContentReportRes struct {
@@ -193,7 +193,7 @@ type GetContentReportRes struct {
 }
 
 type GetFeedbackReq struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type GetFeedbackRes struct {
@@ -201,7 +201,7 @@ type GetFeedbackRes struct {
 }
 
 type GetWorkbenchAppReq struct {
-	WorkbenchAppId string `json:"workbench_app_id,omitempty"`
+	WorkbenchAppID string `json:"workbenchAppId,omitempty"`
 }
 
 type GetWorkbenchAppRes struct {
@@ -209,18 +209,18 @@ type GetWorkbenchAppRes struct {
 }
 
 type HandleFeedbackReq struct {
-	Id           uint64 `json:"id,omitempty"`
+	ID           uint64 `json:"id,omitempty"`
 	Status       int32  `json:"status,omitempty"`
-	HandleResult string `json:"handle_result,omitempty"`
-	HandlerId    string `json:"handler_id,omitempty"`
+	HandleResult string `json:"handleResult,omitempty"`
+	HandlerID    string `json:"handlerId,omitempty"`
 }
 
 type HandleFeedbackRes struct{}
 
 type ListAppVersionsReq struct {
-	AppId    string `json:"app_id,omitempty"`
+	AppID    string `json:"appId,omitempty"`
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 }
 
 type ListAppVersionsRes struct {
@@ -230,8 +230,8 @@ type ListAppVersionsRes struct {
 
 type ListAppsReq struct {
 	Page     int32 `json:"page,omitempty"`
-	PageSize int32 `json:"page_size,omitempty"`
-	IsActive *bool `json:"is_active,omitempty"`
+	PageSize int32 `json:"pageSize,omitempty"`
+	IsActive *bool `json:"isActive,omitempty"`
 }
 
 type ListAppsRes struct {
@@ -240,10 +240,10 @@ type ListAppsRes struct {
 }
 
 type ListArchitecturesReq struct {
-	AppId    string `json:"app_id,omitempty"`
+	AppID    string `json:"appId,omitempty"`
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
-	IsActive *bool  `json:"is_active,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
+	IsActive *bool  `json:"isActive,omitempty"`
 }
 
 type ListArchitecturesRes struct {
@@ -253,11 +253,11 @@ type ListArchitecturesRes struct {
 
 type ListContentReportsReq struct {
 	Page           int32  `json:"page,omitempty"`
-	PageSize       int32  `json:"page_size,omitempty"`
+	PageSize       int32  `json:"pageSize,omitempty"`
 	Status         int32  `json:"status,omitempty"`
-	TargetType     int32  `json:"target_type,omitempty"`
-	TargetId       string `json:"target_id,omitempty"`
-	ReporterUserId string `json:"reporter_user_id,omitempty"`
+	TargetType     int32  `json:"targetType,omitempty"`
+	TargetID       string `json:"targetId,omitempty"`
+	ReporterUserID string `json:"reporterUserId,omitempty"`
 }
 
 type ListContentReportsRes struct {
@@ -267,10 +267,10 @@ type ListContentReportsRes struct {
 
 type ListFeedbackReq struct {
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 	Status   int32  `json:"status,omitempty"`
 	Type     int32  `json:"type,omitempty"`
-	UserId   string `json:"user_id,omitempty"`
+	UserID   string `json:"userId,omitempty"`
 	Keywords string `json:"keywords,omitempty"`
 }
 
@@ -280,7 +280,7 @@ type ListFeedbackRes struct {
 }
 
 type ListReleasePoliciesReq struct {
-	AppId string `json:"app_id,omitempty"`
+	AppID string `json:"appId,omitempty"`
 }
 
 type ListReleasePoliciesRes struct {
@@ -288,9 +288,9 @@ type ListReleasePoliciesRes struct {
 }
 
 type ListVersionsReq struct {
-	ArchitectureId uint64 `json:"architecture_id,omitempty"`
+	ArchitectureID uint64 `json:"architectureId,omitempty"`
 	Page           int32  `json:"page,omitempty"`
-	PageSize       int32  `json:"page_size,omitempty"`
+	PageSize       int32  `json:"pageSize,omitempty"`
 }
 
 type ListVersionsRes struct {
@@ -300,7 +300,7 @@ type ListVersionsRes struct {
 
 type ListWorkbenchAppsReq struct {
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 	Status   int32  `json:"status,omitempty"`
 	Category *int32 `json:"category,omitempty"`
 	Keywords string `json:"keywords,omitempty"`
@@ -312,103 +312,103 @@ type ListWorkbenchAppsRes struct {
 }
 
 type ReleasePolicyItem struct {
-	Id              uint64 `json:"id,omitempty"`
-	AppId           string `json:"app_id,omitempty"`
-	ArchitectureId  uint64 `json:"architecture_id,omitempty"`
-	StableVersionId uint64 `json:"stable_version_id,omitempty"`
-	GrayVersionId   uint64 `json:"gray_version_id,omitempty"`
-	RolloutPercent  uint32 `json:"rollout_percent,omitempty"`
-	MinVersion      string `json:"min_version,omitempty"`
-	ForceUpdate     bool   `json:"force_update,omitempty"`
-	IsActive        bool   `json:"is_active,omitempty"`
-	StableVersion   string `json:"stable_version,omitempty"`
-	GrayVersion     string `json:"gray_version,omitempty"`
-	CreatedAt       string `json:"created_at,omitempty"`
-	UpdatedAt       string `json:"updated_at,omitempty"`
+	ID              uint64 `json:"id,omitempty"`
+	AppID           string `json:"appId,omitempty"`
+	ArchitectureID  uint64 `json:"architectureId,omitempty"`
+	StableVersionID uint64 `json:"stableVersionId,omitempty"`
+	GrayVersionID   uint64 `json:"grayVersionId,omitempty"`
+	RolloutPercent  uint32 `json:"rolloutPercent,omitempty"`
+	MinVersion      string `json:"minVersion,omitempty"`
+	ForceUpdate     bool   `json:"forceUpdate,omitempty"`
+	IsActive        bool   `json:"isActive,omitempty"`
+	StableVersion   string `json:"stableVersion,omitempty"`
+	GrayVersion     string `json:"grayVersion,omitempty"`
+	CreatedAt       string `json:"createdAt,omitempty"`
+	UpdatedAt       string `json:"updatedAt,omitempty"`
 }
 
 type UpdateArchitectureReq struct {
-	Id          uint64 `json:"id,omitempty"`
+	ID          uint64 `json:"id,omitempty"`
 	Description string `json:"description,omitempty"`
-	IsActive    bool   `json:"is_active,omitempty"`
+	IsActive    bool   `json:"isActive,omitempty"`
 }
 
 type UpdateArchitectureRes struct{}
 
 type UpdateContentReportsReq struct {
-	Ids          []uint64 `json:"ids,omitempty"`
+	IDs          []uint64 `json:"ids,omitempty"`
 	Action       int32    `json:"action,omitempty"`
-	HandlerId    string   `json:"handler_id,omitempty"`
-	HandleRemark string   `json:"handle_remark,omitempty"`
-	CaseId       uint64   `json:"case_id,omitempty"`
+	HandlerID    string   `json:"handlerId,omitempty"`
+	HandleRemark string   `json:"handleRemark,omitempty"`
+	CaseID       uint64   `json:"caseId,omitempty"`
 }
 
 type UpdateContentReportsRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type UpdateWorkbenchAppReq struct {
-	WorkbenchAppId string                `json:"workbench_app_id,omitempty"`
+	WorkbenchAppID string                `json:"workbenchAppId,omitempty"`
 	Name           string                `json:"name,omitempty"`
 	Description    string                `json:"description,omitempty"`
 	Icon           string                `json:"icon,omitempty"`
-	AppType        *int32                `json:"app_type,omitempty"`
-	ClientScope    *int32                `json:"client_scope,omitempty"`
-	EntryConfig    *WorkbenchEntryConfig `json:"entry_config,omitempty"`
+	AppType        *int32                `json:"appType,omitempty"`
+	ClientScope    *int32                `json:"clientScope,omitempty"`
+	EntryConfig    *WorkbenchEntryConfig `json:"entryConfig,omitempty"`
 	Category       *int32                `json:"category,omitempty"`
 	Sort           *int32                `json:"sort,omitempty"`
 	Status         *int32                `json:"status,omitempty"`
 	Remark         string                `json:"remark,omitempty"`
-	OperatorId     string                `json:"operator_id,omitempty"`
-	OpenMode       *int32                `json:"open_mode,omitempty"`
+	OperatorID     string                `json:"operatorId,omitempty"`
+	OpenMode       *int32                `json:"openMode,omitempty"`
 }
 
 type UpdateWorkbenchAppRes struct{}
 
 type UpsertReleasePolicyReq struct {
-	AppId           string `json:"app_id,omitempty"`
-	ArchitectureId  uint64 `json:"architecture_id,omitempty"`
-	StableVersionId uint64 `json:"stable_version_id,omitempty"`
-	GrayVersionId   uint64 `json:"gray_version_id,omitempty"`
-	RolloutPercent  uint32 `json:"rollout_percent,omitempty"`
-	MinVersion      string `json:"min_version,omitempty"`
-	ForceUpdate     bool   `json:"force_update,omitempty"`
-	IsActive        bool   `json:"is_active,omitempty"`
+	AppID           string `json:"appId,omitempty"`
+	ArchitectureID  uint64 `json:"architectureId,omitempty"`
+	StableVersionID uint64 `json:"stableVersionId,omitempty"`
+	GrayVersionID   uint64 `json:"grayVersionId,omitempty"`
+	RolloutPercent  uint32 `json:"rolloutPercent,omitempty"`
+	MinVersion      string `json:"minVersion,omitempty"`
+	ForceUpdate     bool   `json:"forceUpdate,omitempty"`
+	IsActive        bool   `json:"isActive,omitempty"`
 }
 
 type UpsertReleasePolicyRes struct {
-	Id uint64 `json:"id,omitempty"`
+	ID uint64 `json:"id,omitempty"`
 }
 
 type VersionItem struct {
-	VersionId      uint64 `json:"version_id,omitempty"`
-	ArchitectureId uint64 `json:"architecture_id,omitempty"`
+	VersionID      uint64 `json:"versionId,omitempty"`
+	ArchitectureID uint64 `json:"architectureId,omitempty"`
 	Version        string `json:"version,omitempty"`
-	FileUrl        string `json:"file_url,omitempty"`
+	FileUrl        string `json:"fileUrl,omitempty"`
 	Description    string `json:"description,omitempty"`
-	ReleaseNotes   string `json:"release_notes,omitempty"`
-	CreatedAt      string `json:"created_at,omitempty"`
-	UpdatedAt      string `json:"updated_at,omitempty"`
+	ReleaseNotes   string `json:"releaseNotes,omitempty"`
+	CreatedAt      string `json:"createdAt,omitempty"`
+	UpdatedAt      string `json:"updatedAt,omitempty"`
 }
 
 type WorkbenchAppItem struct {
-	Id             uint64                `json:"id,omitempty"`
-	WorkbenchAppId string                `json:"workbench_app_id,omitempty"`
+	ID             uint64                `json:"id,omitempty"`
+	WorkbenchAppID string                `json:"workbenchAppId,omitempty"`
 	Name           string                `json:"name,omitempty"`
 	Description    string                `json:"description,omitempty"`
 	Icon           string                `json:"icon,omitempty"`
-	AppType        int32                 `json:"app_type,omitempty"`
-	ClientScope    int32                 `json:"client_scope,omitempty"`
-	EntryConfig    *WorkbenchEntryConfig `json:"entry_config,omitempty"`
+	AppType        int32                 `json:"appType,omitempty"`
+	ClientScope    int32                 `json:"clientScope,omitempty"`
+	EntryConfig    *WorkbenchEntryConfig `json:"entryConfig,omitempty"`
 	Category       int32                 `json:"category,omitempty"`
 	Sort           int32                 `json:"sort,omitempty"`
 	Status         int32                 `json:"status,omitempty"`
-	CreatedBy      string                `json:"created_by,omitempty"`
-	LastModifiedBy string                `json:"last_modified_by,omitempty"`
+	CreatedBy      string                `json:"createdBy,omitempty"`
+	LastModifiedBy string                `json:"lastModifiedBy,omitempty"`
 	Remark         string                `json:"remark,omitempty"`
-	CreatedAt      string                `json:"created_at,omitempty"`
-	UpdatedAt      string                `json:"updated_at,omitempty"`
-	OpenMode       int32                 `json:"open_mode,omitempty"`
+	CreatedAt      string                `json:"createdAt,omitempty"`
+	UpdatedAt      string                `json:"updatedAt,omitempty"`
+	OpenMode       int32                 `json:"openMode,omitempty"`
 }
 
 type WorkbenchEntryConfig struct {

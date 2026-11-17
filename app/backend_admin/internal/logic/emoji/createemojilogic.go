@@ -70,5 +70,5 @@ func (l *CreateEmojiLogic) CreateEmoji(req *types.CreateEmojiReq) (resp *types.C
 		})
 		return nil, err
 	}
-	return &types.CreateEmojiRes{EmojiId: rpcRes.EmojiId}, nil
+	return &types.CreateEmojiRes{EmojiId: rpcRes.EmojiID}, nil
 }

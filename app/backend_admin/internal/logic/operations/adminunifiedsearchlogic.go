@@ -65,7 +65,7 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 		Conversations: []types.SearchConversationHit{},
 	}
 
-	userReq := &servertype.ListUsersReq{Keyword: keyword, UserId: keyword, Page: 1, PageSize: int32(limit)}
+	userReq := &servertype.ListUsersReq{Keyword: keyword, UserID: keyword, Page: 1, PageSize: int32(limit)}
 	if strings.Contains(keyword, "@") {
 		userReq.Email = keyword
 	}
@@ -78,13 +78,13 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 	} else {
 		for _, u := range userRes.List {
 			resp.Users = append(resp.Users, types.SearchUserHit{
-				UserID: u.UserId, NickName: u.NickName, Email: u.Email, Status: int(u.Status),
+				UserID: u.UserID, NickName: u.NickName, Email: u.Email, Status: int(u.Status),
 			})
 		}
 	}
 
 	groupRes, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
-		Keywords: keyword, GroupId: keyword, Page: 1, PageSize: int32(limit),
+		Keywords: keyword, GroupID: keyword, Page: 1, PageSize: int32(limit),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -94,14 +94,14 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 	} else {
 		for _, g := range groupRes.List {
 			resp.Groups = append(resp.Groups, types.SearchGroupHit{
-				GroupID: g.GroupId, Title: g.Title, Status: int(g.Status),
+				GroupID: g.GroupID, Title: g.Title, Status: int(g.Status),
 			})
 		}
 	}
 
 	var msgList []*servertype.ChatMessageItem
 	msgRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
-		MessageId: keyword, Page: 1, PageSize: int32(limit), WithContent: false,
+		MessageID: keyword, Page: 1, PageSize: int32(limit), WithContent: false,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -112,20 +112,20 @@ func (l *AdminUnifiedSearchLogic) AdminUnifiedSearch(req *types.AdminUnifiedSear
 		msgList = msgRes.List
 		for _, m := range msgList {
 			resp.Messages = append(resp.Messages, types.SearchMessageHit{
-				MessageID: m.MessageId, ConversationID: m.ConversationId,
-				SendUserID: m.SendUserId, MsgPreview: m.MsgPreview, CreateTime: m.CreatedAt,
+				MessageID: m.MessageID, ConversationID: m.ConversationID,
+				SendUserID: m.SendUserID, MsgPreview: m.MsgPreview, CreateTime: m.CreatedAt,
 			})
 		}
 	}
 
 	if len(msgList) == 0 {
 		convRes, convErr := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
-			ConversationId: keyword, Page: 1, PageSize: 1,
+			ConversationID: keyword, Page: 1, PageSize: 1,
 		})
 		if convErr == nil && len(convRes.List) > 0 {
 			m := convRes.List[0]
 			resp.Conversations = append(resp.Conversations, types.SearchConversationHit{
-				ConversationID: m.ConversationId, Title: m.ConversationId, LastMessage: m.MsgPreview,
+				ConversationID: m.ConversationID, Title: m.ConversationID, LastMessage: m.MsgPreview,
 			})
 		}
 	}

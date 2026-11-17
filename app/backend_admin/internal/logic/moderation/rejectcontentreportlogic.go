@@ -51,7 +51,7 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 		return nil, errors.New("举报ID不能为空")
 	}
 
-	reportRes, err := server.GetContentReport(l.ctx, nil, &servertype.GetContentReportReq{Id: req.ReportID})
+	reportRes, err := server.GetContentReport(l.ctx, nil, &servertype.GetContentReportReq{ID: req.ReportID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取举报详情失败",
@@ -73,9 +73,9 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 	}
 
 	_, err = server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
-		Ids:          []uint64{report.Id},
+		IDs:          []uint64{report.ID},
 		Action:       2,
-		HandlerId:    req.AdminID,
+		HandlerID:    req.AdminID,
 		HandleRemark: remark,
 	})
 	if err != nil {
@@ -86,8 +86,8 @@ func (l *RejectContentReportLogic) RejectContentReport(req *types.RejectContentR
 		return nil, err
 	}
 
-	l.svcCtx.RecordOperation(req.AdminID, "reject_report", "report", fmt.Sprintf("%d", report.Id), 0,
-		fmt.Sprintf("驳回举报 targetType=%d targetId=%s remark=%s", report.TargetType, report.TargetId, remark), "success", "")
+	l.svcCtx.RecordOperation(req.AdminID, "reject_report", "report", fmt.Sprintf("%d", report.ID), 0,
+		fmt.Sprintf("驳回举报 targetType=%d targetId=%s remark=%s", report.TargetType, report.TargetID, remark), "success", "")
 
 	return &types.RejectContentReportRes{}, nil
 }

@@ -50,7 +50,7 @@ func fromProtoEntryConfig(cfg *servertype.WorkbenchEntryConfig) types.WorkbenchE
 
 func toAdminAppItem(item *servertype.WorkbenchAppItem) types.GetWorkbenchAppListItem {
 	return types.GetWorkbenchAppListItem{
-		WorkbenchAppID: item.WorkbenchAppId,
+		WorkbenchAppID: item.WorkbenchAppID,
 		Name:           item.Name,
 		Description:    item.Description,
 		Icon:           item.Icon,

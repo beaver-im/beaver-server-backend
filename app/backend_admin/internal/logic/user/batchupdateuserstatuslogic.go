@@ -57,7 +57,7 @@ func (l *BatchUpdateUserStatusLogic) BatchUpdateUserStatus(req *types.BatchUpdat
 
 	status := int32(req.Status)
 	_, err = server.UpdateUsersStatus(l.ctx, nil, &servertype.UpdateUsersStatusReq{
-		UserIds: req.Ids,
+		UserIDs: req.Ids,
 		Status:  status,
 	})
 	if err != nil {

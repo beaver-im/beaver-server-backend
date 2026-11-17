@@ -49,7 +49,7 @@ func (l *GetFeedbackListLogic) GetFeedbackList(req *types.GetFeedbackListReq) (r
 		PageSize: int32(req.Limit),
 		Status:   int32(req.Status),
 		Type:     int32(req.Type),
-		UserId:   req.UserID,
+		UserID:   req.UserID,
 		Keywords: req.Keywords,
 	})
 	if err != nil {
@@ -63,13 +63,13 @@ func (l *GetFeedbackListLogic) GetFeedbackList(req *types.GetFeedbackListReq) (r
 	list := make([]types.GetFeedbackListItem, 0, len(rpcRes.List))
 	for _, item := range rpcRes.List {
 		list = append(list, types.GetFeedbackListItem{
-			Id:           uint(item.Id),
-			UserId:       item.UserId,
+			Id:           uint(item.ID),
+			UserId:       item.UserID,
 			Content:      item.Content,
 			Type:         int(item.Type),
 			Status:       int(item.Status),
 			FileNames:    item.FileNames,
-			HandlerId:    item.HandlerId,
+			HandlerId:    item.HandlerID,
 			HandleTime:   item.HandleTime,
 			HandleResult: item.HandleResult,
 			CreatedAt:    item.CreatedAt,

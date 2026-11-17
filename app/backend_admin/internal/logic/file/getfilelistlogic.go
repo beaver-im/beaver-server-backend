@@ -62,7 +62,7 @@ func (l *GetFileListLogic) GetFileList(req *types.GetFileListReq) (resp *types.G
 	list := make([]types.GetFileListItem, 0, len(rpcRes.List))
 	for _, f := range rpcRes.List {
 		list = append(list, types.GetFileListItem{
-			Id:           uint(f.Id),
+			Id:           uint(f.ID),
 			FileName:     f.FileKey,
 			OriginalName: f.OriginalName,
 			Size:         f.Size,

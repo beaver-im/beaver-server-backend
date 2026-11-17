@@ -68,7 +68,7 @@ func (l *CreateAuthorityLogic) CreateAuthority(req *types.CreateAuthorityReq) (r
 
 	l.logger.Info(model.LogMsg{
 		Text: "权限创建成功",
-		Data: map[string]interface{}{"authorityId": authority.Id, "authorityName": authority.Name},
+		Data: map[string]interface{}{"authorityId": authority.ID, "authorityName": authority.Name},
 	})
 	return &types.CreateAuthorityRes{}, nil
 }

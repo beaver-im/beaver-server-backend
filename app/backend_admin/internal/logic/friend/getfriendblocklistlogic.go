@@ -54,8 +54,8 @@ func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockLi
 	rpcRes, err := server.ListFriendBlocks(l.ctx, nil, &servertype.ListFriendBlocksReq{
 		Page:          int32(req.Page),
 		PageSize:      int32(req.PageSize),
-		UserId:        req.UserID,
-		BlockedUserId: req.BlockedUserID,
+		UserID:        req.UserID,
+		BlockedUserID: req.BlockedUserID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -69,7 +69,7 @@ func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockLi
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List)*2)
 	for _, item := range rpcRes.List {
-		for _, uid := range []string{item.UserId, item.BlockedUserId} {
+		for _, uid := range []string{item.UserID, item.BlockedUserID} {
 			if uid == "" {
 				continue
 			}
@@ -81,7 +81,7 @@ func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockLi
 		}
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -89,18 +89,18 @@ func (l *GetFriendBlockListLogic) GetFriendBlockList(req *types.GetFriendBlockLi
 	list := make([]types.GetFriendBlockListItem, 0, len(rpcRes.List))
 	for _, item := range rpcRes.List {
 		userName := ""
-		if u, ok := users[item.UserId]; ok && u != nil {
+		if u, ok := users[item.UserID]; ok && u != nil {
 			userName = u.NickName
 		}
 		blockedName := ""
-		if u, ok := users[item.BlockedUserId]; ok && u != nil {
+		if u, ok := users[item.BlockedUserID]; ok && u != nil {
 			blockedName = u.NickName
 		}
 		list = append(list, types.GetFriendBlockListItem{
-			Id:              item.BlockId,
-			UserID:          item.UserId,
+			Id:              item.BlockID,
+			UserID:          item.UserID,
 			UserName:        userName,
-			BlockedUserID:   item.BlockedUserId,
+			BlockedUserID:   item.BlockedUserID,
 			BlockedUserName: blockedName,
 			CreateTime:      item.CreatedAt,
 		})

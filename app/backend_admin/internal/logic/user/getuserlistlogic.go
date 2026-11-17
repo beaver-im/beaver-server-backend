@@ -67,7 +67,7 @@ func (l *GetUserListLogic) GetUserList(req *types.GetUserListReq) (resp *types.G
 	list := make([]types.UserInfo, 0, len(rpcRes.List))
 	for _, u := range rpcRes.List {
 		list = append(list, types.UserInfo{
-			Id: u.UserId, NickName: u.NickName, Email: u.Email, Abstract: u.Abstract,
+			Id: u.UserID, NickName: u.NickName, Email: u.Email, Abstract: u.Abstract,
 			Avatar: u.Avatar, Status: int(u.Status), Source: int(u.Source), UserType: int(u.UserType),
 			CreateTime: u.CreatedAt, UpdateTime: u.UpdatedAt,
 		})

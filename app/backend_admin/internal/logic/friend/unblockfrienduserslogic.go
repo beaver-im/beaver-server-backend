@@ -54,7 +54,7 @@ func (l *UnblockFriendUsersLogic) UnblockFriendUsers(req *types.UnblockFriendUse
 	}
 
 	_, err = server.UpdateFriendBlocks(l.ctx, nil, &servertype.UpdateFriendBlocksReq{
-		BlockIds: req.Ids,
+		BlockIDs: req.Ids,
 		Action:   1,
 	})
 	if err != nil {

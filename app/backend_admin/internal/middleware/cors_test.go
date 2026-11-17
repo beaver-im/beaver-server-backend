@@ -24,105 +24,44 @@ package middleware
 import (
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 
 	"github.com/zeromicro/go-zero/rest"
 )
 
-// TestCorsPreflight 验证管理端跨域预检：独立网关下线后 CORS 由本服务自身承担，
-// 预检请求必须拿到放行头（否则浏览器会拦截管理端前端的跨域调用）。
-func TestCorsPreflight(t *testing.T) {
-	server := rest.MustNewServer(rest.RestConf{Host: "127.0.0.1", Port: 0},
-		rest.WithCors(), rest.WithCorsHeaders("Uuid", "Deviceid"))
+// TestNoSelfCors 回归测试：管理端跨域头只能由网关一家设置。
+//
+// gateway_api 已经对所有路由写入 Access-Control-*，并在 OPTIONS 预检时直接返回。
+// 若本服务再启用 rest.WithCors()，网关透传上游响应头是 Add 语义，最终会下发两个
+// Access-Control-Allow-Origin（"*, *"），浏览器会以
+// "The 'Access-Control-Allow-Origin' header contains multiple values" 拦截请求。
+func TestNoSelfCors(t *testing.T) {
+	server := rest.MustNewServer(rest.RestConf{Host: "127.0.0.1", Port: 0})
 	defer server.Stop()
 
 	server.AddRoutes([]rest.Route{
 		{
-			Method:  http.MethodGet,
-			Path:    "/admin/backend/user/v1/list",
+			Method:  http.MethodPost,
+			Path:    "/admin/backend/auth_public/v1/login",
 			Handler: func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) },
 		},
 	})
 
-	req := httptest.NewRequest(http.MethodOptions, "/admin/backend/user/v1/list", nil)
-	req.Header.Set("Origin", "http://localhost:5173")
-	req.Header.Set("Access-Control-Request-Method", "GET")
-	req.Header.Set("Access-Control-Request-Headers", "Token,deviceId")
+	req := httptest.NewRequest(http.MethodPost, "/admin/backend/auth_public/v1/login", nil)
+	req.Header.Set("Origin", "http://localhost:3333")
+	req.Header.Set("Content-Type", "application/json")
 
 	rec := httptest.NewRecorder()
 	server.ServeHTTP(rec, req)
 
-	// 允许任意来源，但回显具体 Origin（比裸 * 更安全，且不与凭据模式冲突）。
-	if got := rec.Header().Get("Access-Control-Allow-Origin"); got != "*" && got != "http://localhost:5173" {
-		t.Fatalf("Access-Control-Allow-Origin = %q, 期望 * 或请求来源", got)
-	}
-	if got := rec.Header().Get("Access-Control-Allow-Methods"); got == "" {
-		t.Fatal("预检响应缺少 Access-Control-Allow-Methods")
-	}
-	// 允许的头可能分散在多个同名响应头里（默认头 + WithCorsHeaders 追加），需要合并后判断。
-	allowHeaders := strings.Join(rec.Header().Values("Access-Control-Allow-Headers"), ",")
-	if allowHeaders == "" {
-		t.Fatal("预检响应缺少 Access-Control-Allow-Headers")
-	}
-	// Token / deviceId 是管理端前端实际携带的自定义头，必须被放行。
-	if !containsIgnoreCase(allowHeaders, "Token") || !containsIgnoreCase(allowHeaders, "deviceid") {
-		t.Fatalf("Access-Control-Allow-Headers = %q, 未放行 Token / deviceId", allowHeaders)
-	}
-}
-
-// containsIgnoreCase 判断逗号分隔的头列表中是否包含指定头（大小写不敏感）。
-func containsIgnoreCase(list string, want string) bool {
-	for _, item := range splitAndTrim(list) {
-		if equalFold(item, want) {
-			return true
+	for _, h := range []string{
+		"Access-Control-Allow-Origin",
+		"Access-Control-Allow-Methods",
+		"Access-Control-Allow-Headers",
+		"Access-Control-Allow-Credentials",
+	} {
+		if values := rec.Header().Values(h); len(values) > 0 {
+			t.Fatalf("本服务不应自行设置 %s（CORS 由 gateway_api 统一负责），实际 %v", h, values)
 		}
 	}
-	return false
-}
-
-func splitAndTrim(s string) []string {
-	var out []string
-	cur := ""
-	for _, ch := range s {
-		if ch == ',' {
-			out = append(out, trimSpace(cur))
-			cur = ""
-			continue
-		}
-		cur += string(ch)
-	}
-	out = append(out, trimSpace(cur))
-	return out
-}
-
-func trimSpace(s string) string {
-	start := 0
-	end := len(s)
-	for start < end && (s[start] == ' ' || s[start] == '\t') {
-		start++
-	}
-	for end > start && (s[end-1] == ' ' || s[end-1] == '\t') {
-		end--
-	}
-	return s[start:end]
-}
-
-func equalFold(a, b string) bool {
-	if len(a) != len(b) {
-		return false
-	}
-	for i := 0; i < len(a); i++ {
-		ca, cb := a[i], b[i]
-		if 'A' <= ca && ca <= 'Z' {
-			ca += 'a' - 'A'
-		}
-		if 'A' <= cb && cb <= 'Z' {
-			cb += 'a' - 'A'
-		}
-		if ca != cb {
-			return false
-		}
-	}
-	return true
 }

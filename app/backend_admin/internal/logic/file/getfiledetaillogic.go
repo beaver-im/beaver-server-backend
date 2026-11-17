@@ -44,7 +44,7 @@ func NewGetFileDetailLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 }
 
 func (l *GetFileDetailLogic) GetFileDetail(req *types.GetFileDetailReq) (resp *types.GetFileDetailRes, err error) {
-	rpcRes, err := server.GetFileById(l.ctx, nil, &servertype.GetFileByIdReq{Id: uint64(req.Id)})
+	rpcRes, err := server.GetFileById(l.ctx, nil, &servertype.GetFileByIdReq{ID: uint64(req.Id)})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取文件详情失败",
@@ -55,7 +55,7 @@ func (l *GetFileDetailLogic) GetFileDetail(req *types.GetFileDetailReq) (resp *t
 
 	f := rpcRes.File
 	return &types.GetFileDetailRes{
-		Id:           uint(f.Id),
+		Id:           uint(f.ID),
 		FileName:     f.FileKey,
 		OriginalName: f.OriginalName,
 		Size:         f.Size,

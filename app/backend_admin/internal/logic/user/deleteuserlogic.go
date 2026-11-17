@@ -51,7 +51,7 @@ func (l *DeleteUserLogic) DeleteUser(req *types.DeleteUserReq) (resp *types.Dele
 	}
 
 	_, err = server.DeleteUsers(l.ctx, nil, &servertype.DeleteUsersReq{
-		UserIds: []string{req.UserID},
+		UserIDs: []string{req.UserID},
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

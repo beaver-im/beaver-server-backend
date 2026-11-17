@@ -50,7 +50,7 @@ func (l *GetGroupMemberListLogic) GetGroupMemberList(req *types.GetGroupMemberLi
 	}
 
 	rpcRes, err := server.ListGroupMembers(l.ctx, nil, &servertype.ListGroupMembersReq{
-		GroupId:  req.GroupId,
+		GroupID:  req.GroupId,
 		Page:     int32(req.Page),
 		PageSize: int32(req.Limit),
 		Role:     int32(req.Role),
@@ -68,17 +68,17 @@ func (l *GetGroupMemberListLogic) GetGroupMemberList(req *types.GetGroupMemberLi
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List))
 	for _, m := range rpcRes.List {
-		if m.UserId == "" {
+		if m.UserID == "" {
 			continue
 		}
-		if _, ok := seen[m.UserId]; ok {
+		if _, ok := seen[m.UserID]; ok {
 			continue
 		}
-		seen[m.UserId] = struct{}{}
-		userIDs = append(userIDs, m.UserId)
+		seen[m.UserID] = struct{}{}
+		userIDs = append(userIDs, m.UserID)
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -86,13 +86,13 @@ func (l *GetGroupMemberListLogic) GetGroupMemberList(req *types.GetGroupMemberLi
 	list := make([]types.GetGroupMemberListItem, 0, len(rpcRes.List))
 	for _, m := range rpcRes.List {
 		nick := ""
-		if u, ok := users[m.UserId]; ok && u != nil {
+		if u, ok := users[m.UserID]; ok && u != nil {
 			nick = u.NickName
 		}
 		list = append(list, types.GetGroupMemberListItem{
-			Id:              uint(m.Id),
-			GroupId:         m.GroupId,
-			UserId:          m.UserId,
+			Id:              uint(m.ID),
+			GroupId:         m.GroupID,
+			UserId:          m.UserID,
 			MemberNickname:  nick,
 			Role:            int(m.Role),
 			ProhibitionTime: int(m.ProhibitionMinutes),

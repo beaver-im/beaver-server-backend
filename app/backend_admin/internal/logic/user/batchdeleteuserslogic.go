@@ -53,7 +53,7 @@ func (l *BatchDeleteUsersLogic) BatchDeleteUsers(req *types.BatchDeleteUsersReq)
 	}
 
 	_, err = server.DeleteUsers(l.ctx, nil, &servertype.DeleteUsersReq{
-		UserIds: req.Ids,
+		UserIDs: req.Ids,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

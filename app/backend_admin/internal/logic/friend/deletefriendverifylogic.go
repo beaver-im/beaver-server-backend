@@ -55,7 +55,7 @@ func (l *DeleteFriendVerifyLogic) DeleteFriendVerify(req *types.DeleteFriendVeri
 	}
 
 	_, err = server.UpdateFriendVerifies(l.ctx, nil, &servertype.UpdateFriendVerifiesReq{
-		VerifyIds: []string{req.VerifyID},
+		VerifyIDs: []string{req.VerifyID},
 		Action:    friendVerifyActionDelete,
 	})
 	if err != nil {

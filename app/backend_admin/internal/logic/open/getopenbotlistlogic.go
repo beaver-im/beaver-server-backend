@@ -109,7 +109,7 @@ func (l *GetOpenBotListLogic) loadUsers(bots []*opentype.BotItem) map[string]*se
 	if len(userIDs) == 0 {
 		return map[string]*servertype.UserInfo{}
 	}
-	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs})
 	if err != nil || res == nil {
 		return map[string]*servertype.UserInfo{}
 	}

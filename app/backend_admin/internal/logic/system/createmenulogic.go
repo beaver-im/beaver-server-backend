@@ -76,7 +76,7 @@ func (l *CreateMenuLogic) CreateMenu(req *types.CreateMenuReq) (resp *types.Crea
 
 	l.logger.Info(model.LogMsg{
 		Text: "菜单创建成功",
-		Data: map[string]interface{}{"menuId": menu.Id, "menuName": menu.Name},
+		Data: map[string]interface{}{"menuId": menu.ID, "menuName": menu.Name},
 	})
 	return &types.CreateMenuRes{}, nil
 }

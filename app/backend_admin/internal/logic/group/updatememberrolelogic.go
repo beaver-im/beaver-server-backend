@@ -54,7 +54,7 @@ func (l *UpdateMemberRoleLogic) UpdateMemberRole(req *types.UpdateMemberRoleReq)
 
 	role := int32(req.Role)
 	_, err = server.UpdateGroupMember(l.ctx, nil, &servertype.UpdateGroupMemberReq{
-		Id:   uint64(req.Id),
+		ID:   uint64(req.Id),
 		Role: &role,
 	})
 	if err != nil {

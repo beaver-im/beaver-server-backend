@@ -50,7 +50,7 @@ func (l *DeleteGroupLogic) DeleteGroup(req *types.DeleteGroupReq) (resp *types.D
 	}
 
 	_, err = server.UpdateGroup(l.ctx, nil, &servertype.UpdateGroupReq{
-		Id:     uint64(req.Id),
+		ID:     uint64(req.Id),
 		Status: 3,
 	})
 	if err != nil {

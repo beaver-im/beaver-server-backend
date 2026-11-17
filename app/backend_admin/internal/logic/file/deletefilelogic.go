@@ -44,7 +44,7 @@ func NewDeleteFileLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delete
 }
 
 func (l *DeleteFileLogic) DeleteFile(req *types.DeleteFileReq) (resp *types.DeleteFileRes, err error) {
-	_, err = server.DeleteFile(l.ctx, nil, &servertype.DeleteFileReq{Id: uint64(req.Id)})
+	_, err = server.DeleteFile(l.ctx, nil, &servertype.DeleteFileReq{ID: uint64(req.Id)})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "删除文件失败",

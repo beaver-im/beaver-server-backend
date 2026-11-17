@@ -50,7 +50,7 @@ func (l *UpdateGroupLogic) UpdateGroup(req *types.UpdateGroupReq) (resp *types.U
 	}
 
 	rpcReq := &servertype.UpdateGroupReq{
-		Id:     uint64(req.Id),
+		ID:     uint64(req.Id),
 		Title:  req.Title,
 		Avatar: req.FileName,
 		Notice: req.Notice,

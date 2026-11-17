@@ -52,7 +52,7 @@ func (l *GetUserDetailLogic) GetUserDetail(req *types.GetUserDetailReq) (resp *t
 		return nil, errors.New("用户ID不能为空")
 	}
 
-	rpcRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{UserId: req.UserID})
+	rpcRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{UserID: req.UserID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取用户详情失败",
@@ -66,7 +66,7 @@ func (l *GetUserDetailLogic) GetUserDetail(req *types.GetUserDetailReq) (resp *t
 
 	u := rpcRes.List[0]
 	return &types.GetUserDetailRes{
-		Id: u.UserId, NickName: u.NickName, Avatar: u.Avatar, Email: u.Email,
+		Id: u.UserID, NickName: u.NickName, Avatar: u.Avatar, Email: u.Email,
 		Abstract: u.Abstract, Status: int(u.Status), Source: int(u.Source), UserType: int(u.UserType),
 		CreateTime: u.CreatedAt, UpdateTime: u.UpdatedAt,
 	}, nil

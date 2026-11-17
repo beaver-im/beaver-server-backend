@@ -54,7 +54,7 @@ func (l *DeleteEmojiPackageLogic) DeleteEmojiPackage(req *types.DeleteEmojiPacka
 
 	del := true
 	_, err = server.SaveEmojiPackage(l.ctx, nil, &servertype.SaveEmojiPackageReq{
-		PackageId: req.PackageId,
+		PackageID: req.PackageId,
 		Delete:    &del,
 	})
 	if err != nil {

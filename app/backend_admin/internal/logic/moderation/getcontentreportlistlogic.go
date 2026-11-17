@@ -49,7 +49,7 @@ func (l *GetContentReportListLogic) GetContentReportList(req *types.GetContentRe
 		PageSize:   int32(req.PageSize),
 		Status:     int32(req.Status),
 		TargetType: int32(req.TargetType),
-		TargetId:   req.TargetID,
+		TargetID:   req.TargetID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -63,17 +63,17 @@ func (l *GetContentReportListLogic) GetContentReportList(req *types.GetContentRe
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List))
 	for _, r := range rpcRes.List {
-		if r.ReporterUserId == "" {
+		if r.ReporterUserID == "" {
 			continue
 		}
-		if _, ok := seen[r.ReporterUserId]; ok {
+		if _, ok := seen[r.ReporterUserID]; ok {
 			continue
 		}
-		seen[r.ReporterUserId] = struct{}{}
-		userIDs = append(userIDs, r.ReporterUserId)
+		seen[r.ReporterUserID] = struct{}{}
+		userIDs = append(userIDs, r.ReporterUserID)
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -81,19 +81,19 @@ func (l *GetContentReportListLogic) GetContentReportList(req *types.GetContentRe
 	list := make([]types.ContentReportInfo, 0, len(rpcRes.List))
 	for _, r := range rpcRes.List {
 		reporterName := ""
-		if u, ok := users[r.ReporterUserId]; ok && u != nil {
+		if u, ok := users[r.ReporterUserID]; ok && u != nil {
 			reporterName = u.NickName
 		}
 		list = append(list, types.ContentReportInfo{
-			ID:             r.Id,
-			ReporterUserID: r.ReporterUserId,
+			ID:             r.ID,
+			ReporterUserID: r.ReporterUserID,
 			ReporterName:   reporterName,
 			TargetType:     int(r.TargetType),
-			TargetID:       r.TargetId,
+			TargetID:       r.TargetID,
 			ReasonType:     int(r.ReasonType),
 			Content:        r.Content,
 			Status:         int(r.Status),
-			CaseID:         r.CaseId,
+			CaseID:         r.CaseID,
 			CreatedAt:      r.CreatedAt,
 		})
 	}

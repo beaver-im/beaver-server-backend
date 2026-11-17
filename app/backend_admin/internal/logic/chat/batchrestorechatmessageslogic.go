@@ -50,7 +50,7 @@ func (l *BatchRestoreChatMessagesLogic) BatchRestoreChatMessages(req *types.Batc
 	}
 
 	_, err = server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
-		MessageIds: req.Ids,
+		MessageIDs: req.Ids,
 		Status:     1,
 	})
 	if err != nil {

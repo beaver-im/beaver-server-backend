@@ -53,7 +53,7 @@ func (l *GetFriendDetailLogic) GetFriendDetail(req *types.GetFriendDetailReq) (r
 	}
 
 	rpcRes, err := server.ListFriends(l.ctx, nil, &servertype.ListFriendsReq{
-		RelationId: req.FriendID,
+		RelationID: req.FriendID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -68,24 +68,24 @@ func (l *GetFriendDetailLogic) GetFriendDetail(req *types.GetFriendDetailReq) (r
 
 	f := rpcRes.List[0]
 	users := map[string]*servertype.UserInfo{}
-	if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{f.SendUserId, f.RevUserId}}); err == nil && res != nil {
+	if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: []string{f.SendUserID, f.RevUserID}}); err == nil && res != nil {
 		users = res.UserInfo
 	}
 
 	sendName, sendAvatar, revName, revAvatar := "", "", "", ""
-	if u, ok := users[f.SendUserId]; ok && u != nil {
+	if u, ok := users[f.SendUserID]; ok && u != nil {
 		sendName, sendAvatar = u.NickName, u.Avatar
 	}
-	if u, ok := users[f.RevUserId]; ok && u != nil {
+	if u, ok := users[f.RevUserID]; ok && u != nil {
 		revName, revAvatar = u.NickName, u.Avatar
 	}
 
 	return &types.GetFriendDetailRes{
-		Id:               f.FriendId,
-		SendUserId:       f.SendUserId,
+		Id:               f.FriendID,
+		SendUserId:       f.SendUserID,
 		SendUserName:     sendName,
 		SendUserFileName: sendAvatar,
-		RevUserId:        f.RevUserId,
+		RevUserId:        f.RevUserID,
 		RevUserName:      revName,
 		RevUserFileName:  revAvatar,
 		SendUserNotice:   f.SendUserNotice,

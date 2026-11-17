@@ -45,7 +45,7 @@ func NewDeleteWorkbenchAppLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 
 func (l *DeleteWorkbenchAppLogic) DeleteWorkbenchApp(req *types.DeleteWorkbenchAppReq) (*types.DeleteWorkbenchAppRes, error) {
 	_, err := server.DeleteWorkbenchApp(l.ctx, nil, &servertype.DeleteWorkbenchAppReq{
-		WorkbenchAppId: req.WorkbenchAppID,
+		WorkbenchAppID: req.WorkbenchAppID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

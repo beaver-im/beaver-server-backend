@@ -55,7 +55,7 @@ func (l *DeleteFriendLogic) DeleteFriend(req *types.DeleteFriendReq) (resp *type
 	}
 
 	_, err = server.UpdateFriends(l.ctx, nil, &servertype.UpdateFriendsReq{
-		RelationIds: []string{req.FriendID},
+		RelationIDs: []string{req.FriendID},
 		Action:      friendActionHardDelete,
 	})
 	if err != nil {

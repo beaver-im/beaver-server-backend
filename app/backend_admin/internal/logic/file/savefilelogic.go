@@ -51,7 +51,7 @@ func (l *SaveFileLogic) SaveFile(req *types.SaveFileReq) (resp *types.SaveFileRe
 		Md5:          req.Md5,
 		Type:         req.Type,
 		Source:       req.Source,
-		FileInfoJson: req.FileInfo,
+		FileInfoJSON: req.FileInfo,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

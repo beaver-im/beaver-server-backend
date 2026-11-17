@@ -52,7 +52,7 @@ func (l *UpdateEmojiPackageLogic) UpdateEmojiPackage(req *types.UpdateEmojiPacka
 		return nil, errors.New("表情包ID不能为空")
 	}
 
-	rpcReq := &servertype.SaveEmojiPackageReq{PackageId: req.PackageId}
+	rpcReq := &servertype.SaveEmojiPackageReq{PackageID: req.PackageId}
 	if req.Title != nil {
 		rpcReq.PatchTitle = req.Title
 	}

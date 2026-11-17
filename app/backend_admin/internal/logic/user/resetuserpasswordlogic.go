@@ -56,7 +56,7 @@ func (l *ResetUserPasswordLogic) ResetUserPassword(req *types.ResetUserPasswordR
 	}
 
 	_, err = server.ResetPassword(l.ctx, nil, &servertype.ResetPasswordReq{
-		UserId:      req.UserID,
+		UserID:      req.UserID,
 		NewPassword: req.NewPassword,
 	})
 	if err != nil {

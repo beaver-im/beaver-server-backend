@@ -45,7 +45,7 @@ func NewGetVersionListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 
 func (l *GetVersionListLogic) GetVersionList(req *types.GetVersionListReq) (resp *types.GetVersionListRes, err error) {
 	rpcRes, err := server.ListVersions(l.ctx, nil, &servertype.ListVersionsReq{
-		ArchitectureId: uint64(req.ArchitectureID),
+		ArchitectureID: uint64(req.ArchitectureID),
 		Page:           int32(req.Page),
 		PageSize:       int32(req.PageSize),
 	})
@@ -60,8 +60,8 @@ func (l *GetVersionListLogic) GetVersionList(req *types.GetVersionListReq) (resp
 	list := make([]types.GetVersionListItem, 0, len(rpcRes.Versions))
 	for _, ver := range rpcRes.Versions {
 		list = append(list, types.GetVersionListItem{
-			VersionID:      uint(ver.VersionId),
-			ArchitectureID: uint(ver.ArchitectureId),
+			VersionID:      uint(ver.VersionID),
+			ArchitectureID: uint(ver.ArchitectureID),
 			Version:        ver.Version,
 			FileUrl:        ver.FileUrl,
 			Description:    ver.Description,

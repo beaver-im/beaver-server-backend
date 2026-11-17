@@ -50,8 +50,8 @@ func (l *GetFriendListLogic) GetFriendList(req *types.GetFriendListReq) (resp *t
 	rpcReq := &servertype.ListFriendsReq{
 		Page:       int32(req.Page),
 		PageSize:   int32(req.PageSize),
-		UserId:     req.UserID,
-		PeerUserId: req.FriendID,
+		UserID:     req.UserID,
+		PeerUserID: req.FriendID,
 		StartTime:  req.StartTime,
 		EndTime:    req.EndTime,
 	}
@@ -73,7 +73,7 @@ func (l *GetFriendListLogic) GetFriendList(req *types.GetFriendListReq) (resp *t
 	seen := map[string]struct{}{}
 	userIDs := make([]string, 0, len(rpcRes.List)*2)
 	for _, f := range rpcRes.List {
-		for _, id := range []string{f.SendUserId, f.RevUserId} {
+		for _, id := range []string{f.SendUserID, f.RevUserID} {
 			if id == "" {
 				continue
 			}
@@ -85,7 +85,7 @@ func (l *GetFriendListLogic) GetFriendList(req *types.GetFriendListReq) (resp *t
 		}
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
@@ -93,17 +93,17 @@ func (l *GetFriendListLogic) GetFriendList(req *types.GetFriendListReq) (resp *t
 	list := make([]types.GetFriendListItem, 0, len(rpcRes.List))
 	for _, f := range rpcRes.List {
 		sendName, revName := "", ""
-		if u, ok := users[f.SendUserId]; ok && u != nil {
+		if u, ok := users[f.SendUserID]; ok && u != nil {
 			sendName = u.NickName
 		}
-		if u, ok := users[f.RevUserId]; ok && u != nil {
+		if u, ok := users[f.RevUserID]; ok && u != nil {
 			revName = u.NickName
 		}
 		list = append(list, types.GetFriendListItem{
-			Id:             f.FriendId,
-			SendUserId:     f.SendUserId,
+			Id:             f.FriendID,
+			SendUserId:     f.SendUserID,
 			SendUserName:   sendName,
-			RevUserId:      f.RevUserId,
+			RevUserId:      f.RevUserID,
 			RevUserName:    revName,
 			SendUserNotice: f.SendUserNotice,
 			RevUserNotice:  f.RevUserNotice,

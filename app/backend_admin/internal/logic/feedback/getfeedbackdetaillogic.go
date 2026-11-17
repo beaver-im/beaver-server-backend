@@ -44,7 +44,7 @@ func NewGetFeedbackDetailLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 }
 
 func (l *GetFeedbackDetailLogic) GetFeedbackDetail(req *types.GetFeedbackDetailReq) (resp *types.GetFeedbackDetailRes, err error) {
-	rpcRes, err := server.GetFeedback(l.ctx, nil, &servertype.GetFeedbackReq{Id: uint64(req.Id)})
+	rpcRes, err := server.GetFeedback(l.ctx, nil, &servertype.GetFeedbackReq{ID: uint64(req.Id)})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "获取反馈详情失败",
@@ -55,13 +55,13 @@ func (l *GetFeedbackDetailLogic) GetFeedbackDetail(req *types.GetFeedbackDetailR
 
 	f := rpcRes.Feedback
 	return &types.GetFeedbackDetailRes{
-		Id:           uint(f.Id),
-		UserId:       f.UserId,
+		Id:           uint(f.ID),
+		UserId:       f.UserID,
 		Content:      f.Content,
 		Type:         int(f.Type),
 		Status:       int(f.Status),
 		FileNames:    f.FileNames,
-		HandlerId:    f.HandlerId,
+		HandlerId:    f.HandlerID,
 		HandleTime:   f.HandleTime,
 		HandleResult: f.HandleResult,
 		CreatedAt:    f.CreatedAt,

@@ -66,12 +66,12 @@ func (l *GetGroupListLogic) GetGroupList(req *types.GetGroupListReq) (resp *type
 	list := make([]types.GetGroupListItem, 0, len(rpcRes.List))
 	for _, g := range rpcRes.List {
 		list = append(list, types.GetGroupListItem{
-			Id:        uint(g.Id),
-			GroupId:   g.GroupId,
+			Id:        uint(g.ID),
+			GroupId:   g.GroupID,
 			Type:      int(g.Type),
 			Title:     g.Title,
 			FileName:  g.Avatar,
-			CreatorId: g.CreatorId,
+			CreatorId: g.CreatorID,
 			Notice:    g.Notice,
 			Status:    int(g.Status),
 			CreatedAt: g.CreatedAt,

@@ -55,7 +55,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		return nil, errors.New("用户ID不能为空")
 	}
 
-	userRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{UserId: req.UserID})
+	userRes, err := server.ListUsers(l.ctx, nil, &servertype.ListUsersReq{UserID: req.UserID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "查询用户失败",
@@ -70,7 +70,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 
 	resp = &types.GetUserOperationsProfileRes{
 		Profile: types.UserOpsProfileInfo{
-			UserID: u.UserId, NickName: u.NickName, Email: u.Email, Avatar: u.Avatar,
+			UserID: u.UserID, NickName: u.NickName, Email: u.Email, Avatar: u.Avatar,
 			Abstract: u.Abstract, Status: int(u.Status), Source: int(u.Source),
 			CreateTime: u.CreatedAt,
 		},
@@ -84,7 +84,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 	}
 
 	friendRes, err := server.ListFriends(l.ctx, nil, &servertype.ListFriendsReq{
-		UserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
+		UserID: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -119,7 +119,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 	}
 
 	sessionRes, err := server.ListConversations(l.ctx, nil, &servertype.ListConversationsReq{
-		UserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
+		UserID: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -149,7 +149,7 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 	}
 
 	reportRes, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
-		ReporterUserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
+		ReporterUserID: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -160,14 +160,14 @@ func (l *GetUserOperationsProfileLogic) GetUserOperationsProfile(req *types.GetU
 		resp.ReportTotal = reportRes.Total
 		for _, r := range reportRes.List {
 			resp.Reports = append(resp.Reports, types.UserOpsReportItem{
-				ID: r.Id, TargetType: int(r.TargetType), TargetID: r.TargetId,
+				ID: r.ID, TargetType: int(r.TargetType), TargetID: r.TargetID,
 				ReasonType: int(r.ReasonType), Status: int(r.Status), CreatedAt: r.CreatedAt,
 			})
 		}
 	}
 
 	blockRes, err := server.ListFriendBlocks(l.ctx, nil, &servertype.ListFriendBlocksReq{
-		UserId: req.UserID, Page: 1, PageSize: opsPreviewLimit,
+		UserID: req.UserID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -186,9 +186,9 @@ func (l *GetUserOperationsProfileLogic) mapFriends(list []*servertype.FriendItem
 	users := l.loadUsers(list, selfID)
 	out := make([]types.UserOpsFriendItem, 0, len(list))
 	for _, f := range list {
-		peerID := f.RevUserId
+		peerID := f.RevUserID
 		if peerID == selfID {
-			peerID = f.SendUserId
+			peerID = f.SendUserID
 		}
 		name := peerID
 		if u, ok := users[peerID]; ok && u != nil && u.NickName != "" {
@@ -205,7 +205,7 @@ func (l *GetUserOperationsProfileLogic) loadUsers(list []*servertype.FriendItem,
 	seen := map[string]struct{}{}
 	ids := make([]string, 0, len(list))
 	for _, f := range list {
-		for _, uid := range []string{f.SendUserId, f.RevUserId} {
+		for _, uid := range []string{f.SendUserID, f.RevUserID} {
 			if uid == "" || uid == selfID {
 				continue
 			}
@@ -219,7 +219,7 @@ func (l *GetUserOperationsProfileLogic) loadUsers(list []*servertype.FriendItem,
 	if len(ids) == 0 {
 		return nil
 	}
-	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: ids})
+	res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: ids})
 	if err != nil || res == nil {
 		return nil
 	}
@@ -300,7 +300,7 @@ func (l *GetUserOperationsProfileLogic) mapSessions(list []*servertype.Conversat
 	users := map[string]*servertype.UserInfo{}
 	seen := map[string]struct{}{}
 	for _, item := range list {
-		for _, uid := range item.ParticipantIds {
+		for _, uid := range item.ParticipantIDs {
 			if uid == "" || uid == selfID {
 				continue
 			}
@@ -315,16 +315,16 @@ func (l *GetUserOperationsProfileLogic) mapSessions(list []*servertype.Conversat
 		userIDs = append(userIDs, uid)
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
 
 	out := make([]types.UserOpsSessionItem, 0, len(list))
 	for _, item := range list {
-		title := item.ConversationId
+		title := item.ConversationID
 		if item.Type == 1 {
-			for _, uid := range item.ParticipantIds {
+			for _, uid := range item.ParticipantIDs {
 				if uid != selfID {
 					if u, ok := users[uid]; ok && u != nil && u.NickName != "" {
 						title = u.NickName
@@ -335,10 +335,10 @@ func (l *GetUserOperationsProfileLogic) mapSessions(list []*servertype.Conversat
 				}
 			}
 		} else {
-			title = item.ConversationId
+			title = item.ConversationID
 		}
 		out = append(out, types.UserOpsSessionItem{
-			ConversationID: item.ConversationId, ConversationType: int(item.Type),
+			ConversationID: item.ConversationID, ConversationType: int(item.Type),
 			Title: title, LastMessage: item.LastMessage, LastMessageTime: item.LastMessageTime,
 			MessageCount: item.MessageCount,
 		})
@@ -350,29 +350,29 @@ func (l *GetUserOperationsProfileLogic) mapBlocks(list []*servertype.FriendBlock
 	seen := map[string]struct{}{}
 	ids := make([]string, 0, len(list))
 	for _, b := range list {
-		if b.BlockedUserId == "" {
+		if b.BlockedUserID == "" {
 			continue
 		}
-		if _, ok := seen[b.BlockedUserId]; ok {
+		if _, ok := seen[b.BlockedUserID]; ok {
 			continue
 		}
-		seen[b.BlockedUserId] = struct{}{}
-		ids = append(ids, b.BlockedUserId)
+		seen[b.BlockedUserID] = struct{}{}
+		ids = append(ids, b.BlockedUserID)
 	}
 	users := map[string]*servertype.UserInfo{}
 	if len(ids) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: ids}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: ids}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
 	out := make([]types.UserOpsBlockItem, 0, len(list))
 	for _, b := range list {
-		name := b.BlockedUserId
-		if u, ok := users[b.BlockedUserId]; ok && u != nil {
+		name := b.BlockedUserID
+		if u, ok := users[b.BlockedUserID]; ok && u != nil {
 			name = u.NickName
 		}
 		out = append(out, types.UserOpsBlockItem{
-			ID: b.BlockId, BlockedUserID: b.BlockedUserId, BlockedUserName: name, CreateTime: b.CreatedAt,
+			ID: b.BlockID, BlockedUserID: b.BlockedUserID, BlockedUserName: name, CreateTime: b.CreatedAt,
 		})
 	}
 	return out

@@ -70,7 +70,7 @@ func (l *CreateUserLogic) CreateUser(req *types.CreateUserReq) (resp *types.Crea
 	}
 
 	credRes, err := server.CreateCredential(l.ctx, nil, &servertype.CreateCredentialReq{
-		UserId:   createRes.UserID,
+		UserID:   createRes.UserID,
 		Password: req.Password,
 	})
 	if err != nil || !credRes.Success {

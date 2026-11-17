@@ -56,9 +56,9 @@ func (l *GetAuthorityListLogic) GetAuthorityList(req *types.GetAuthorityListReq)
 	for _, row := range rows {
 		var menuCount int64
 		_ = l.svcCtx.DB.Model(&backend_models.AdminSystemAuthorityMenu{}).
-			Where("authority_id = ?", row.Id).Count(&menuCount).Error
+			Where("authority_id = ?", row.ID).Count(&menuCount).Error
 		list = append(list, types.AuthorityInfo{
-			Id:          uint(row.Id),
+			Id:          uint(row.ID),
 			Name:        row.Name,
 			Description: row.Description,
 			Status:      row.Status,

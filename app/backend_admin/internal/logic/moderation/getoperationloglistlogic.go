@@ -93,7 +93,7 @@ func (l *GetOperationLogListLogic) GetOperationLogList(req *types.GetOperationLo
 	list := make([]types.OperationLogInfo, 0, len(rows))
 	for _, row := range rows {
 		list = append(list, types.OperationLogInfo{
-			ID:           uint64(row.Id),
+			ID:           uint64(row.ID),
 			OperatorID:   row.OperatorID,
 			Action:       row.Action,
 			TargetType:   row.TargetType,

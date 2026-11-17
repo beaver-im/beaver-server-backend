@@ -49,7 +49,7 @@ func (l *BatchDeleteFileLogic) BatchDeleteFile(req *types.BatchDeleteFileReq) (r
 		ids = append(ids, uint64(id))
 	}
 
-	_, err = server.BatchDeleteFiles(l.ctx, nil, &servertype.BatchDeleteFilesReq{Ids: ids})
+	_, err = server.BatchDeleteFiles(l.ctx, nil, &servertype.BatchDeleteFilesReq{IDs: ids})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "批量删除文件失败",

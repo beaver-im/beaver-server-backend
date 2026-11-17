@@ -51,7 +51,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 	}
 
 	groupRes, err := server.ListGroups(l.ctx, nil, &servertype.ListGroupsReq{
-		GroupId: req.GroupID, Page: 1, PageSize: 1,
+		GroupID: req.GroupID, Page: 1, PageSize: 1,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -67,7 +67,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 
 	resp = &types.GetGroupOperationsProfileRes{
 		Profile: types.GroupOpsProfileInfo{
-			GroupID: g.GroupId, Title: g.Title, Avatar: g.Avatar, CreatorID: g.CreatorId,
+			GroupID: g.GroupID, Title: g.Title, Avatar: g.Avatar, CreatorID: g.CreatorID,
 			Notice: g.Notice, Status: int(g.Status), MuteAll: g.MuteAll, CreatedAt: g.CreatedAt,
 		},
 		Members:  []types.GroupOpsMemberItem{},
@@ -76,7 +76,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 	}
 
 	memberRes, err := server.ListGroupMembers(l.ctx, nil, &servertype.ListGroupMembersReq{
-		GroupId: req.GroupID, Page: 1, PageSize: opsPreviewLimit,
+		GroupID: req.GroupID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -91,7 +91,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 	convIDs := []string{fmt.Sprintf("group_%s", req.GroupID), req.GroupID}
 	for _, convID := range convIDs {
 		msgRes, msgErr := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
-			ConversationId: convID, Page: 1, PageSize: opsPreviewLimit, Order: 2,
+			ConversationID: convID, Page: 1, PageSize: opsPreviewLimit, Order: 2,
 		})
 		if msgErr != nil || len(msgRes.List) == 0 {
 			continue
@@ -102,7 +102,7 @@ func (l *GetGroupOperationsProfileLogic) GetGroupOperationsProfile(req *types.Ge
 	}
 
 	reportRes, err := server.ListContentReports(l.ctx, nil, &servertype.ListContentReportsReq{
-		TargetType: 4, TargetId: req.GroupID, Page: 1, PageSize: opsPreviewLimit,
+		TargetType: 4, TargetID: req.GroupID, Page: 1, PageSize: opsPreviewLimit,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -121,29 +121,29 @@ func (l *GetGroupOperationsProfileLogic) mapMembers(list []*servertype.GroupMemb
 	userIDs := make([]string, 0, len(list))
 	seen := map[string]struct{}{}
 	for _, m := range list {
-		if m.UserId == "" {
+		if m.UserID == "" {
 			continue
 		}
-		if _, ok := seen[m.UserId]; ok {
+		if _, ok := seen[m.UserID]; ok {
 			continue
 		}
-		seen[m.UserId] = struct{}{}
-		userIDs = append(userIDs, m.UserId)
+		seen[m.UserID] = struct{}{}
+		userIDs = append(userIDs, m.UserID)
 	}
 	users := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
 	out := make([]types.GroupOpsMemberItem, 0, len(list))
 	for _, m := range list {
-		name := m.UserId
-		if u, ok := users[m.UserId]; ok && u != nil && u.NickName != "" {
+		name := m.UserID
+		if u, ok := users[m.UserID]; ok && u != nil && u.NickName != "" {
 			name = u.NickName
 		}
 		out = append(out, types.GroupOpsMemberItem{
-			UserID: m.UserId, NickName: name, Role: int(m.Role),
+			UserID: m.UserID, NickName: name, Role: int(m.Role),
 			Status: int(m.Status), JoinTime: m.CreatedAt,
 		})
 	}
@@ -154,30 +154,30 @@ func (l *GetGroupOperationsProfileLogic) mapMessages(list []*servertype.ChatMess
 	userIDs := make([]string, 0, len(list))
 	seen := map[string]struct{}{}
 	for _, m := range list {
-		if m.SendUserId == "" {
+		if m.SendUserID == "" {
 			continue
 		}
-		if _, ok := seen[m.SendUserId]; ok {
+		if _, ok := seen[m.SendUserID]; ok {
 			continue
 		}
-		seen[m.SendUserId] = struct{}{}
-		userIDs = append(userIDs, m.SendUserId)
+		seen[m.SendUserID] = struct{}{}
+		userIDs = append(userIDs, m.SendUserID)
 	}
 	users := map[string]*servertype.UserInfo{}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
 	const deletedStatus int32 = 4
 	out := make([]types.GroupOpsMessageItem, 0, len(list))
 	for _, m := range list {
-		name := m.SendUserId
-		if u, ok := users[m.SendUserId]; ok && u != nil {
+		name := m.SendUserID
+		if u, ok := users[m.SendUserID]; ok && u != nil {
 			name = u.NickName
 		}
 		out = append(out, types.GroupOpsMessageItem{
-			MessageID: m.MessageId, SendUserID: m.SendUserId, SendName: name,
+			MessageID: m.MessageID, SendUserID: m.SendUserID, SendName: name,
 			MsgPreview: m.MsgPreview, IsDeleted: m.Status == deletedStatus, CreateTime: m.CreatedAt,
 		})
 	}
@@ -188,29 +188,29 @@ func (l *GetGroupOperationsProfileLogic) mapGroupReports(list []*servertype.Cont
 	reporterIDs := make([]string, 0, len(list))
 	seen := map[string]struct{}{}
 	for _, r := range list {
-		if r.ReporterUserId == "" {
+		if r.ReporterUserID == "" {
 			continue
 		}
-		if _, ok := seen[r.ReporterUserId]; ok {
+		if _, ok := seen[r.ReporterUserID]; ok {
 			continue
 		}
-		seen[r.ReporterUserId] = struct{}{}
-		reporterIDs = append(reporterIDs, r.ReporterUserId)
+		seen[r.ReporterUserID] = struct{}{}
+		reporterIDs = append(reporterIDs, r.ReporterUserID)
 	}
 	users := map[string]*servertype.UserInfo{}
 	if len(reporterIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: reporterIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: reporterIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}
 	out := make([]types.GroupOpsReportItem, 0, len(list))
 	for _, r := range list {
 		name := ""
-		if u, ok := users[r.ReporterUserId]; ok && u != nil {
+		if u, ok := users[r.ReporterUserID]; ok && u != nil {
 			name = u.NickName
 		}
 		out = append(out, types.GroupOpsReportItem{
-			ID: r.Id, ReporterUserID: r.ReporterUserId, ReporterName: name,
+			ID: r.ID, ReporterUserID: r.ReporterUserID, ReporterName: name,
 			ReasonType: int(r.ReasonType), Status: int(r.Status), CreatedAt: r.CreatedAt,
 		})
 	}

@@ -45,7 +45,7 @@ func NewGetWorkbenchAppLogic(ctx context.Context, svcCtx *svc.ServiceContext) *G
 
 func (l *GetWorkbenchAppLogic) GetWorkbenchApp(req *types.GetWorkbenchAppReq) (*types.GetWorkbenchAppRes, error) {
 	rpcRes, err := server.GetWorkbenchApp(l.ctx, nil, &servertype.GetWorkbenchAppReq{
-		WorkbenchAppId: req.WorkbenchAppID,
+		WorkbenchAppID: req.WorkbenchAppID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

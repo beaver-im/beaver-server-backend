@@ -35,7 +35,7 @@ func formatCaseInfo(c backend_models.AdminModerationCase) types.ModerationCaseIn
 		handleTime = c.HandleTime.Format("2006-01-02 15:04:05")
 	}
 	return types.ModerationCaseInfo{
-		ID:           uint64(c.Id),
+		ID:           uint64(c.ID),
 		CaseNo:       c.CaseNo,
 		Source:       c.Source,
 		SourceID:     c.SourceID,

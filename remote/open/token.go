@@ -25,7 +25,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/url"
 
 	"github.com/wsrh8888/beaver-server-backend/commonconfig"
 	remotetype "github.com/wsrh8888/beaver-server-backend/types/remote"
@@ -36,17 +35,15 @@ import (
 //
 // 换票是 beaver-open 的一个独立接口，地址和表单都在这里，调用方只管拿票。
 func GetToken(ctx context.Context, clientID, clientSecret string) (string, int, error) {
-	form := url.Values{}
-	form.Set("grant_type", "client_credentials")
-	form.Set("client_id", clientID)
-	form.Set("client_secret", clientSecret)
-
-	out, err := ajax.PostForm[remotetype.TokenResponse](ctx, commonconfig.OpenUrl+"/beaver-open/api/open/machine/v1/token", nil, form)
+	// beaver-open 的 machine 端点是 go-zero rest：JSON body 用 lowerCamel，响应套 {code,msg,result} 信封，
+	// 由 ajax.Post 拆信封并判 code。旧的 snake_case 表单 + PostForm 只对旧 /internal/token 成立，已随六段路由废弃。
+	out, err := ajax.Post[remotetype.MachineTokenRes](ctx, commonconfig.OpenUrl, "/beaver-open/api/open/machine/v1/token", nil,
+		remotetype.MachineTokenReq{ClientID: clientID, ClientSecret: clientSecret})
 	if err != nil {
 		return "", 0, fmt.Errorf("换票失败: %w", err)
 	}
 	if out.AccessToken == "" {
-		return "", 0, errors.New("换票响应缺少 access_token")
+		return "", 0, errors.New("换票响应缺少 accessToken")
 	}
 	return out.AccessToken, out.ExpiresIn, nil
 }

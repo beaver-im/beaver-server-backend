@@ -55,5 +55,5 @@ func (l *AddAppLogic) AddApp(req *types.AddAppReq) (resp *types.AddAppRes, err e
 		})
 		return nil, err
 	}
-	return &types.AddAppRes{Id: uint(rpcRes.Id), AppID: rpcRes.AppId}, nil
+	return &types.AddAppRes{Id: uint(rpcRes.ID), AppID: rpcRes.AppID}, nil
 }

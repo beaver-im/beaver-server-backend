@@ -45,7 +45,7 @@ func NewGetAppVersionsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 
 func (l *GetAppVersionsLogic) GetAppVersions(req *types.GetAppVersionsReq) (resp *types.GetAppVersionsRes, err error) {
 	rpcRes, err := server.ListAppVersions(l.ctx, nil, &servertype.ListAppVersionsReq{
-		AppId:    req.AppID,
+		AppID:    req.AppID,
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 	})
@@ -62,13 +62,13 @@ func (l *GetAppVersionsLogic) GetAppVersions(req *types.GetAppVersionsReq) (resp
 		versions := make([]types.GetAppVersionsVersionItem, 0, len(arch.Versions))
 		for _, ver := range arch.Versions {
 			versions = append(versions, types.GetAppVersionsVersionItem{
-				VersionID: uint(ver.VersionId),
+				VersionID: uint(ver.VersionID),
 				Version:   ver.Version,
 			})
 		}
 		list = append(list, types.GetAppVersionsItem{
-			ArchitectureID: uint(arch.ArchitectureId),
-			ArchID:         uint(arch.ArchId),
+			ArchitectureID: uint(arch.ArchitectureID),
+			ArchID:         uint(arch.ArchID),
 			Description:    arch.Description,
 			Versions:       versions,
 		})

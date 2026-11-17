@@ -62,7 +62,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("封禁用户需要指定 userId")
 		}
 		_, err = server.UpdateUsersStatus(ctx, nil, &servertype.UpdateUsersStatusReq{
-			UserIds: []string{target},
+			UserIDs: []string{target},
 			Status:  2,
 		})
 	case "unban_user":
@@ -70,7 +70,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("解封用户需要指定 userId")
 		}
 		_, err = server.UpdateUsersStatus(ctx, nil, &servertype.UpdateUsersStatusReq{
-			UserIds: []string{target},
+			UserIDs: []string{target},
 			Status:  1,
 		})
 	case "delete_message":
@@ -78,7 +78,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("删除消息需要指定 messageId")
 		}
 		_, err = server.UpdateChatMessages(ctx, nil, &servertype.UpdateChatMessagesReq{
-			MessageIds: []string{target},
+			MessageIDs: []string{target},
 			Status:     chatMessageStatusDeleted,
 		})
 	case "clear_conversation":
@@ -86,7 +86,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("清空会话需要指定 conversationId")
 		}
 		_, err = server.UpdateChatMessages(ctx, nil, &servertype.UpdateChatMessagesReq{
-			ConversationId: target,
+			ConversationID: target,
 			Status:         chatMessageStatusDeleted,
 		})
 	case "delete_moment":
@@ -103,7 +103,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("解散群组需要指定 groupId")
 		}
 		res, listErr := server.ListGroups(ctx, nil, &servertype.ListGroupsReq{
-			GroupId:  target,
+			GroupID:  target,
 			Page:     1,
 			PageSize: 1,
 		})
@@ -114,7 +114,7 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("群组不存在")
 		}
 		_, err = server.UpdateGroup(ctx, nil, &servertype.UpdateGroupReq{
-			Id:     res.List[0].Id,
+			ID:     res.List[0].ID,
 			Status: 3,
 		})
 	case "kick_member":
@@ -124,8 +124,8 @@ func executeControlAction(ctx context.Context, svcCtx *svc.ServiceContext, opera
 			return errors.New("踢出成员需要 extra=groupId 且 target=userId")
 		}
 		_, err = server.RemoveGroupMember(ctx, nil, &servertype.RemoveGroupMemberReq{
-			GroupId: groupID,
-			UserId:  userID,
+			GroupID: groupID,
+			UserID:  userID,
 			Kick:    true,
 		})
 	default:

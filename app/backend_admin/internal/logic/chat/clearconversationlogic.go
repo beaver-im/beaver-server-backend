@@ -50,7 +50,7 @@ func (l *ClearConversationLogic) ClearConversation(req *types.ClearConversationR
 	}
 
 	_, err = server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
-		ConversationId: req.ConversationID,
+		ConversationID: req.ConversationID,
 		Status:         chatMessageStatusDeleted,
 	})
 	if err != nil {

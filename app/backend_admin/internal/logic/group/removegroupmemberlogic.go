@@ -54,8 +54,8 @@ func (l *RemoveGroupMemberLogic) RemoveGroupMember(req *types.RemoveGroupMemberR
 
 	for _, userID := range req.MemberIds {
 		if _, err = server.RemoveGroupMember(l.ctx, nil, &servertype.RemoveGroupMemberReq{
-			GroupId: req.GroupId,
-			UserId:  userID,
+			GroupID: req.GroupId,
+			UserID:  userID,
 			Kick:    true,
 		}); err != nil {
 			l.logger.Error(model.LogMsg{

@@ -45,9 +45,9 @@ func NewAddArchitectureLogic(ctx context.Context, svcCtx *svc.ServiceContext) *A
 
 func (l *AddArchitectureLogic) AddArchitecture(req *types.AddArchitectureReq) (resp *types.AddArchitectureRes, err error) {
 	rpcRes, err := server.CreateArchitecture(l.ctx, nil, &servertype.CreateArchitectureReq{
-		AppId:       req.AppID,
-		PlatformId:  uint32(req.PlatformID),
-		ArchId:      uint32(req.ArchID),
+		AppID:       req.AppID,
+		PlatformID:  uint32(req.PlatformID),
+		ArchID:      uint32(req.ArchID),
 		Description: req.Description,
 	})
 	if err != nil {
@@ -57,5 +57,5 @@ func (l *AddArchitectureLogic) AddArchitecture(req *types.AddArchitectureReq) (r
 		})
 		return nil, err
 	}
-	return &types.AddArchitectureRes{Id: uint(rpcRes.Id)}, nil
+	return &types.AddArchitectureRes{Id: uint(rpcRes.ID)}, nil
 }

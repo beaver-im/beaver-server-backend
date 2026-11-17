@@ -91,7 +91,7 @@ func (l *GetCircleMemberListLogic) GetCircleMemberList(req *types.GetCircleMembe
 		userIDs = append(userIDs, m.UserId)
 	}
 	if len(userIDs) > 0 {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: userIDs}); err == nil && res != nil {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: userIDs}); err == nil && res != nil {
 			users = res.UserInfo
 		}
 	}

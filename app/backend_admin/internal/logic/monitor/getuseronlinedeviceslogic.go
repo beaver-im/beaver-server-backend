@@ -49,7 +49,7 @@ func NewGetUserOnlineDevicesLogic(ctx context.Context, svcCtx *svc.ServiceContex
 
 func (l *GetUserOnlineDevicesLogic) GetUserOnlineDevices(req *types.GetUserOnlineDevicesReq) (*types.GetUserOnlineDevicesRes, error) {
 	res, err := server.ListUserDevices(l.ctx, nil, &servertype.ListUserDevicesReq{
-		UserId: req.UserID,
+		UserID: req.UserID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -62,14 +62,14 @@ func (l *GetUserOnlineDevicesLogic) GetUserOnlineDevices(req *types.GetUserOnlin
 	list := make([]types.UserOnlineDeviceItem, 0, len(res.List))
 	for _, d := range res.List {
 		list = append(list, types.UserOnlineDeviceItem{
-			DeviceID:        d.DeviceId,
+			DeviceID:        d.DeviceID,
 			DeviceType:      d.DeviceType,
 			DeviceName:      d.DeviceName,
-			DeviceOs:        d.DeviceOs,
+			DeviceOs:        d.DeviceOS,
 			DeviceModel:     d.DeviceModel,
-			DeviceOsVersion: d.DeviceOsVersion,
+			DeviceOsVersion: d.DeviceOSVersion,
 			LastLoginTime:   d.LastLoginTime,
-			LastLoginIp:     d.LastLoginIp,
+			LastLoginIp:     d.LastLoginIP,
 			IsOnline:        d.IsOnline,
 		})
 	}

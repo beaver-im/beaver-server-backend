@@ -26,7 +26,7 @@
 package server
 
 type CreateCredentialReq struct {
-	UserId   string `json:"user_id,omitempty"`
+	UserID   string `json:"userId,omitempty"`
 	Password string `json:"password,omitempty"`
 }
 
@@ -35,15 +35,15 @@ type CreateCredentialRes struct {
 }
 
 type DeleteUsersReq struct {
-	UserIds []string `json:"user_ids,omitempty"`
+	UserIDs []string `json:"userIds,omitempty"`
 }
 
 type DeleteUsersRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type ListUserDevicesReq struct {
-	UserId string `json:"user_id,omitempty"`
+	UserID string `json:"userId,omitempty"`
 }
 
 type ListUserDevicesRes struct {
@@ -52,13 +52,13 @@ type ListUserDevicesRes struct {
 
 type ListUsersReq struct {
 	Page     int32  `json:"page,omitempty"`
-	PageSize int32  `json:"page_size,omitempty"`
+	PageSize int32  `json:"pageSize,omitempty"`
 	Email    string `json:"email,omitempty"`
 	Status   int32  `json:"status,omitempty"`
 	Source   int32  `json:"source,omitempty"`
-	UserId   string `json:"user_id,omitempty"`
+	UserID   string `json:"userId,omitempty"`
 	Keyword  string `json:"keyword,omitempty"`
-	UserType int32  `json:"user_type,omitempty"`
+	UserType int32  `json:"userType,omitempty"`
 }
 
 type ListUsersRes struct {
@@ -67,8 +67,8 @@ type ListUsersRes struct {
 }
 
 type ResetPasswordReq struct {
-	UserId      string `json:"user_id,omitempty"`
-	NewPassword string `json:"new_password,omitempty"`
+	UserID      string `json:"userId,omitempty"`
+	NewPassword string `json:"newPassword,omitempty"`
 }
 
 type ResetPasswordRes struct {
@@ -81,58 +81,58 @@ type SearchUserReq struct {
 }
 
 type SearchUserRes struct {
-	UserInfo *UserInfo `json:"user_info,omitempty"`
+	UserInfo *UserInfo `json:"userInfo,omitempty"`
 }
 
 type UpdateUsersReq struct {
-	UserIds       []string `json:"user_ids,omitempty"`
-	PatchNickName *string  `json:"patch_nick_name,omitempty"`
-	PatchEmail    *string  `json:"patch_email,omitempty"`
-	PatchAvatar   *string  `json:"patch_avatar,omitempty"`
-	PatchAbstract *string  `json:"patch_abstract,omitempty"`
+	UserIDs       []string `json:"userIds,omitempty"`
+	PatchNickName *string  `json:"patchNickName,omitempty"`
+	PatchEmail    *string  `json:"patchEmail,omitempty"`
+	PatchAvatar   *string  `json:"patchAvatar,omitempty"`
+	PatchAbstract *string  `json:"patchAbstract,omitempty"`
 }
 
 type UpdateUsersRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type UpdateUsersStatusReq struct {
-	UserIds []string `json:"user_ids,omitempty"`
+	UserIDs []string `json:"userIds,omitempty"`
 	Status  int32    `json:"status,omitempty"`
 }
 
 type UpdateUsersStatusRes struct {
-	AffectedCount int64 `json:"affected_count,omitempty"`
+	AffectedCount int64 `json:"affectedCount,omitempty"`
 }
 
 type UserCreateReq struct {
 	Phone    string `json:"phone,omitempty"`
 	Source   int32  `json:"source,omitempty"`
 	Email    string `json:"email,omitempty"`
-	NickName string `json:"nick_name,omitempty"`
-	UserType int32  `json:"user_type,omitempty"`
+	NickName string `json:"nickName,omitempty"`
+	UserType int32  `json:"userType,omitempty"`
 	Abstract string `json:"abstract,omitempty"`
 }
 
 type UserCreateRes struct {
-	UserID string `json:"userID,omitempty"`
+	UserID string `json:"userId,omitempty"`
 }
 
 type UserDeviceItem struct {
-	DeviceId        string `json:"device_id,omitempty"`
-	DeviceType      string `json:"device_type,omitempty"`
-	DeviceOs        string `json:"device_os,omitempty"`
-	DeviceModel     string `json:"device_model,omitempty"`
-	DeviceOsVersion string `json:"device_os_version,omitempty"`
-	DeviceName      string `json:"device_name,omitempty"`
-	LastLoginTime   string `json:"last_login_time,omitempty"`
-	LastLoginIp     string `json:"last_login_ip,omitempty"`
-	IsOnline        bool   `json:"is_online,omitempty"`
+	DeviceID        string `json:"deviceId,omitempty"`
+	DeviceType      string `json:"deviceType,omitempty"`
+	DeviceOS        string `json:"deviceOs,omitempty"`
+	DeviceModel     string `json:"deviceModel,omitempty"`
+	DeviceOSVersion string `json:"deviceOsVersion,omitempty"`
+	DeviceName      string `json:"deviceName,omitempty"`
+	LastLoginTime   string `json:"lastLoginTime,omitempty"`
+	LastLoginIP     string `json:"lastLoginIp,omitempty"`
+	IsOnline        bool   `json:"isOnline,omitempty"`
 }
 
 type UserInfo struct {
-	UserId    string `json:"user_id,omitempty"`
-	NickName  string `json:"nick_name,omitempty"`
+	UserID    string `json:"userId,omitempty"`
+	NickName  string `json:"nickName,omitempty"`
 	Avatar    string `json:"avatar,omitempty"`
 	Version   int64  `json:"version,omitempty"`
 	Email     string `json:"email,omitempty"`
@@ -140,31 +140,31 @@ type UserInfo struct {
 	Phone     string `json:"phone,omitempty"`
 	Status    int32  `json:"status,omitempty"`
 	Source    int32  `json:"source,omitempty"`
-	UserType  int32  `json:"user_type,omitempty"`
-	CreatedAt string `json:"created_at,omitempty"`
-	UpdatedAt string `json:"updated_at,omitempty"`
+	UserType  int32  `json:"userType,omitempty"`
+	CreatedAt string `json:"createdAt,omitempty"`
+	UpdatedAt string `json:"updatedAt,omitempty"`
 }
 
 type UserInfoReq struct {
-	UserID string `json:"userID,omitempty"`
+	UserID string `json:"userId,omitempty"`
 }
 
 type UserInfoRes struct {
-	UserInfo *UserInfo `json:"user_info,omitempty"`
+	UserInfo *UserInfo `json:"userInfo,omitempty"`
 }
 
 type UserListInfoReq struct {
-	UserIdList     []string `json:"user_id_list,omitempty"`
-	SinceTimestamp int64    `json:"since_timestamp,omitempty"`
+	UserIDList     []string `json:"userIdList,omitempty"`
+	SinceTimestamp int64    `json:"sinceTimestamp,omitempty"`
 }
 
 type UserListInfoRes struct {
-	UserInfo map[string]*UserInfo `json:"user_info,omitempty"`
+	UserInfo map[string]*UserInfo `json:"userInfo,omitempty"`
 }
 
 type UserUpdateDisplayReq struct {
-	UserId   string `json:"user_id,omitempty"`
-	NickName string `json:"nick_name,omitempty"`
+	UserID   string `json:"userId,omitempty"`
+	NickName string `json:"nickName,omitempty"`
 	Avatar   string `json:"avatar,omitempty"`
 }
 
@@ -173,7 +173,7 @@ type UserUpdateDisplayRes struct {
 }
 
 type VerifyPasswordReq struct {
-	UserId   string `json:"user_id,omitempty"`
+	UserID   string `json:"userId,omitempty"`
 	Password string `json:"password,omitempty"`
 }
 

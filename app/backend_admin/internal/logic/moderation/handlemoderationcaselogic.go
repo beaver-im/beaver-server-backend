@@ -70,7 +70,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 	}
 
 	for _, act := range req.Actions {
-		if actErr := executeControlAction(l.ctx, l.svcCtx, req.AdminID, uint64(c.Id), act); actErr != nil {
+		if actErr := executeControlAction(l.ctx, l.svcCtx, req.AdminID, uint64(c.ID), act); actErr != nil {
 			l.logger.Error(model.LogMsg{
 				Text: "执行管控动作失败",
 				Data: map[string]interface{}{"action": act.Action, "err": actErr.Error()},
@@ -107,13 +107,13 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 			Page:       1,
 			PageSize:   100,
 			TargetType: int32(c.TargetType),
-			TargetId:   c.TargetID,
+			TargetID:   c.TargetID,
 		})
 		if listErr == nil && reportRes != nil {
 			ids := make([]uint64, 0)
 			for _, r := range reportRes.List {
-				if r.CaseId == uint64(c.Id) || r.CaseId == 0 {
-					ids = append(ids, r.Id)
+				if r.CaseID == uint64(c.ID) || r.CaseID == 0 {
+					ids = append(ids, r.ID)
 				}
 			}
 			if len(ids) > 0 {
@@ -122,9 +122,9 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 					action = 2
 				}
 				_, err := server.UpdateContentReports(l.ctx, nil, &servertype.UpdateContentReportsReq{
-					Ids:          ids,
+					IDs:          ids,
 					Action:       action,
-					HandlerId:    req.AdminID,
+					HandlerID:    req.AdminID,
 					HandleRemark: req.HandleRemark,
 				})
 				if err != nil {
@@ -134,7 +134,7 @@ func (l *HandleModerationCaseLogic) HandleModerationCase(req *types.HandleModera
 		}
 	}
 
-	l.svcCtx.RecordOperation(req.AdminID, "handle_case", "case", fmt.Sprintf("%d", c.Id), uint64(c.Id),
+	l.svcCtx.RecordOperation(req.AdminID, "handle_case", "case", fmt.Sprintf("%d", c.ID), uint64(c.ID),
 		fmt.Sprintf("处置工单 status=%d remark=%s", req.Status, req.HandleRemark), "success", "")
 
 	l.logger.Info(model.LogMsg{

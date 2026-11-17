@@ -50,7 +50,7 @@ func (l *DeleteChatMessageLogic) DeleteChatMessage(req *types.DeleteChatMessageR
 	}
 
 	_, err = server.UpdateChatMessages(l.ctx, nil, &servertype.UpdateChatMessagesReq{
-		MessageIds: []string{req.MessageID},
+		MessageIDs: []string{req.MessageID},
 		Status:     chatMessageStatusDeleted,
 	})
 	if err != nil {

@@ -50,7 +50,7 @@ func (l *GetChatMessageDetailLogic) GetChatMessageDetail(req *types.GetChatMessa
 	}
 
 	rpcRes, err := server.ListChatMessages(l.ctx, nil, &servertype.ListChatMessagesReq{
-		MessageId:   req.MessageID,
+		MessageID:   req.MessageID,
 		WithContent: true,
 		Page:        1,
 		PageSize:    1,
@@ -68,19 +68,19 @@ func (l *GetChatMessageDetailLogic) GetChatMessageDetail(req *types.GetChatMessa
 
 	m := rpcRes.List[0]
 	sendName, sendAvatar := "", ""
-	if m.SendUserId != "" {
-		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIdList: []string{m.SendUserId}}); err == nil && res != nil {
-			if u, ok := res.UserInfo[m.SendUserId]; ok && u != nil {
+	if m.SendUserID != "" {
+		if res, err := server.UserListInfo(l.ctx, nil, &servertype.UserListInfoReq{UserIDList: []string{m.SendUserID}}); err == nil && res != nil {
+			if u, ok := res.UserInfo[m.SendUserID]; ok && u != nil {
 				sendName, sendAvatar = u.NickName, u.Avatar
 			}
 		}
 	}
 
 	return &types.GetChatMessageDetailRes{
-		Id:               m.MessageId,
-		MessageID:        m.MessageId,
-		ConversationID:   m.ConversationId,
-		SendUserID:       m.SendUserId,
+		Id:               m.MessageID,
+		MessageID:        m.MessageID,
+		ConversationID:   m.ConversationID,
+		SendUserID:       m.SendUserID,
 		SendUserName:     sendName,
 		SendUserFileName: sendAvatar,
 		MsgType:          int(m.MsgType),

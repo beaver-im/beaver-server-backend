@@ -65,8 +65,8 @@ func (l *GetAppsLogic) GetApps(req *types.GetAppsReq) (resp *types.GetAppsRes, e
 	apps := make([]types.GetAppsItem, 0, len(rpcRes.Apps))
 	for _, app := range rpcRes.Apps {
 		apps = append(apps, types.GetAppsItem{
-			Id:          uint(app.Id),
-			AppID:       app.AppId,
+			Id:          uint(app.ID),
+			AppID:       app.AppID,
 			Name:        app.Name,
 			Description: app.Description,
 			IsActive:    app.IsActive,

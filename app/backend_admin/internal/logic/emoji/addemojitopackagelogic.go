@@ -61,7 +61,7 @@ func (l *AddEmojiToPackageLogic) AddEmojiToPackage(req *types.AddEmojiToPackageR
 	}
 
 	rpcRes, err := server.UpdateEmojiPackageContent(l.ctx, nil, &servertype.UpdateEmojiPackageContentReq{
-		PackageId: req.PackageId,
+		PackageID: req.PackageId,
 		Action:    emojiPackageContentActionAdd,
 		FileKey:   req.FileUrl,
 		Title:     req.Title,
@@ -77,5 +77,5 @@ func (l *AddEmojiToPackageLogic) AddEmojiToPackage(req *types.AddEmojiToPackageR
 		})
 		return nil, err
 	}
-	return &types.AddEmojiToPackageRes{RelationId: rpcRes.RelationId}, nil
+	return &types.AddEmojiToPackageRes{RelationId: rpcRes.RelationID}, nil
 }

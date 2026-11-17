@@ -45,7 +45,7 @@ func NewAddVersionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *AddVer
 
 func (l *AddVersionLogic) AddVersion(req *types.AddVersionReq) (resp *types.AddVersionRes, err error) {
 	rpcRes, err := server.CreateVersion(l.ctx, nil, &servertype.CreateVersionReq{
-		ArchitectureId: uint64(req.ArchitectureID),
+		ArchitectureID: uint64(req.ArchitectureID),
 		Version:        req.Version,
 		FileUrl:        req.FileUrl,
 		Description:    req.Description,
@@ -58,5 +58,5 @@ func (l *AddVersionLogic) AddVersion(req *types.AddVersionReq) (resp *types.AddV
 		})
 		return nil, err
 	}
-	return &types.AddVersionRes{VersionID: uint(rpcRes.VersionId)}, nil
+	return &types.AddVersionRes{VersionID: uint(rpcRes.VersionID)}, nil
 }

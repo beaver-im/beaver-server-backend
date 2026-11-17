@@ -52,7 +52,7 @@ func NewGetReleasePoliciesLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 
 func (l *GetReleasePoliciesLogic) GetReleasePolicies(req *types.GetReleasePoliciesReq) (resp *types.GetReleasePoliciesRes, err error) {
 	rpcRes, err := server.ListReleasePolicies(l.ctx, nil, &servertype.ListReleasePoliciesReq{
-		AppId: req.AppID,
+		AppID: req.AppID,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
@@ -65,11 +65,11 @@ func (l *GetReleasePoliciesLogic) GetReleasePolicies(req *types.GetReleasePolici
 	policies := make([]types.ReleasePolicyItem, 0, len(rpcRes.Policies))
 	for _, p := range rpcRes.Policies {
 		policies = append(policies, types.ReleasePolicyItem{
-			ID:              uint(p.Id),
-			AppID:           p.AppId,
-			ArchitectureID:  uint(p.ArchitectureId),
-			StableVersionID: uint(p.StableVersionId),
-			GrayVersionID:   uint(p.GrayVersionId),
+			ID:              uint(p.ID),
+			AppID:           p.AppID,
+			ArchitectureID:  uint(p.ArchitectureID),
+			StableVersionID: uint(p.StableVersionID),
+			GrayVersionID:   uint(p.GrayVersionID),
 			RolloutPercent:  uint(p.RolloutPercent),
 			MinVersion:      p.MinVersion,
 			ForceUpdate:     p.ForceUpdate,

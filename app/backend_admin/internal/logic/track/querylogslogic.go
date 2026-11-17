@@ -49,7 +49,7 @@ func NewQueryLogsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *QueryLo
 
 func (l *QueryLogsLogic) QueryLogs(req *types.QueryLogsReq) (resp *types.QueryLogsRes, err error) {
 	rpcRes, err := server.AdminQueryLogs(l.ctx, nil, &servertype.AdminQueryLogsReq{
-		BucketId:   req.BucketID,
+		BucketID:   req.BucketID,
 		Level:      req.Level,
 		StartTime:  req.StartTime,
 		EndTime:    req.EndTime,
@@ -69,7 +69,7 @@ func (l *QueryLogsLogic) QueryLogs(req *types.QueryLogsReq) (resp *types.QueryLo
 	logs := make([]types.QueryLogsItem, 0, len(rpcRes.Logs))
 	for _, item := range rpcRes.Logs {
 		logs = append(logs, types.QueryLogsItem{
-			Id:        uint(item.Id),
+			Id:        uint(item.ID),
 			Timestamp: item.Timestamp,
 			Data:      item.Data,
 		})

@@ -126,7 +126,7 @@ func (l *GetMenusLogic) GetMenus(req *types.GetMenuListReq) (resp *types.GetMenu
 		}
 
 		list = append(list, types.GetMenuListItem{
-			Id:       menu.Id,
+			Id:       menu.ID,
 			ParentId: parentId,
 			Path:     menu.Path,
 			Name:     menu.Name,

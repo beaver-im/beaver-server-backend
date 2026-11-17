@@ -58,9 +58,9 @@ func (l *RemoveEmojiFromPackageLogic) RemoveEmojiFromPackage(req *types.RemoveEm
 	}
 
 	_, err = server.UpdateEmojiPackageContent(l.ctx, nil, &servertype.UpdateEmojiPackageContentReq{
-		PackageId: req.PackageId,
+		PackageID: req.PackageId,
 		Action:    emojiPackageContentActionRemove,
-		EmojiId:   req.EmojiId,
+		EmojiID:   req.EmojiId,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

@@ -45,13 +45,13 @@ func NewUpdateWorkbenchAppLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 
 func (l *UpdateWorkbenchAppLogic) UpdateWorkbenchApp(req *types.UpdateWorkbenchAppReq) (*types.UpdateWorkbenchAppRes, error) {
 	in := &servertype.UpdateWorkbenchAppReq{
-		WorkbenchAppId: req.WorkbenchAppID,
+		WorkbenchAppID: req.WorkbenchAppID,
 		Name:           req.Name,
 		Description:    req.Description,
 		Icon:           req.Icon,
 		EntryConfig:    toProtoEntryConfig(req.EntryConfig),
 		Remark:         req.Remark,
-		OperatorId:     req.AdminID,
+		OperatorID:     req.AdminID,
 	}
 	if req.AppType != nil {
 		v := int32(*req.AppType)

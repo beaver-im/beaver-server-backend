@@ -97,7 +97,7 @@ func (l *GetAdminUserListLogic) GetAdminUserList(req *types.GetAdminUserListReq)
 			var authorities []backend_models.AdminSystemAuthority
 			_ = l.svcCtx.DB.Where("id IN ?", authIDs).Find(&authorities).Error
 			for _, a := range authorities {
-				nameMap[uint(a.Id)] = a.Name
+				nameMap[uint(a.ID)] = a.Name
 			}
 		}
 	}
@@ -112,7 +112,7 @@ func (l *GetAdminUserListLogic) GetAdminUserList(req *types.GetAdminUserListReq)
 			}
 		}
 		list = append(list, types.AdminUserInfo{
-			Id:             uint(row.Id),
+			Id:             uint(row.ID),
 			UserID:         row.UserID,
 			NickName:       row.NickName,
 			Phone:          row.Phone,

@@ -77,9 +77,9 @@ func (l *GetDashboardInboxLogic) GetDashboardInbox(req *types.GetDashboardInboxR
 				sortKey: r.CreatedAt,
 				item: types.DashboardInboxItem{
 					Category: "report", Title: "待处理举报",
-					Summary:  fmt.Sprintf("%s 举报 %s", r.ReporterUserId, r.TargetId),
-					EntityID: fmt.Sprintf("%d", r.Id), CreatedAt: r.CreatedAt,
-					Action: fmt.Sprintf("/safety/cases?tab=reports&reportId=%d", r.Id),
+					Summary:  fmt.Sprintf("%s 举报 %s", r.ReporterUserID, r.TargetID),
+					EntityID: fmt.Sprintf("%d", r.ID), CreatedAt: r.CreatedAt,
+					Action: fmt.Sprintf("/safety/cases?tab=reports&reportId=%d", r.ID),
 				},
 			})
 		}
@@ -99,8 +99,8 @@ func (l *GetDashboardInboxLogic) GetDashboardInbox(req *types.GetDashboardInboxR
 				item: types.DashboardInboxItem{
 					Category: "case", Title: "待处理工单",
 					Summary:  fmt.Sprintf("%s · %s", c.CaseNo, c.Title),
-					EntityID: fmt.Sprintf("%d", c.Id), CreatedAt: c.CreatedAt.String(),
-					Action: fmt.Sprintf("/safety/cases?tab=cases&caseId=%d", c.Id),
+					EntityID: fmt.Sprintf("%d", c.ID), CreatedAt: c.CreatedAt.String(),
+					Action: fmt.Sprintf("/safety/cases?tab=cases&caseId=%d", c.ID),
 				},
 			})
 		}
@@ -120,7 +120,7 @@ func (l *GetDashboardInboxLogic) GetDashboardInbox(req *types.GetDashboardInboxR
 				sortKey: f.CreatedAt,
 				item: types.DashboardInboxItem{
 					Category: "feedback", Title: "待处理反馈",
-					Summary: f.Content, EntityID: fmt.Sprintf("%d", f.Id),
+					Summary: f.Content, EntityID: fmt.Sprintf("%d", f.ID),
 					CreatedAt: f.CreatedAt, Action: "/service/feedback",
 				},
 			})

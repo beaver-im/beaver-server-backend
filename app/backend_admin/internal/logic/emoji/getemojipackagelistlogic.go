@@ -50,7 +50,7 @@ func (l *GetEmojiPackageListLogic) GetEmojiPackageList(req *types.GetEmojiPackag
 	rpcRes, err := server.ListEmojiPackages(l.ctx, nil, &servertype.ListEmojiPackagesReq{
 		Page:      int32(req.Page),
 		PageSize:  int32(req.PageSize),
-		UserId:    req.UserID,
+		UserID:    req.UserID,
 		Type:      req.Type,
 		Status:    int32(req.Status),
 		Title:     req.Title,
@@ -68,10 +68,10 @@ func (l *GetEmojiPackageListLogic) GetEmojiPackageList(req *types.GetEmojiPackag
 	list := make([]types.GetEmojiPackageListItem, 0, len(rpcRes.List))
 	for _, p := range rpcRes.List {
 		list = append(list, types.GetEmojiPackageListItem{
-			PackageId:   p.PackageId,
+			PackageId:   p.PackageID,
 			Title:       p.Title,
 			CoverFile:   p.CoverFile,
-			UserID:      p.UserId,
+			UserID:      p.UserID,
 			Description: p.Description,
 			Type:        p.Type,
 			Status:      int(p.Status),
