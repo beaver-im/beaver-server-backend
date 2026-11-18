@@ -12,7 +12,7 @@ Auth:
   AccessExpire: 3600
 # 入站 S2S 机器票：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
 S2S:
-  Secret: s2s-dev-secret
+  Secret: beaver-s2s-07-admin
 Etcd: 127.0.0.1:2379
 Mysql:
   DataSource: root:123456@tcp(127.0.0.1:3306)/beaver_backend?charset=utf8mb4&parseTime=True&loc=Local
@@ -67,26 +67,21 @@ Qiniu:
 RemoteProxy:
   Beaver:
     BaseURL: http://127.0.0.1:20800
-    Auth: client_credentials
     ClientID: beaver-backend
-    ClientSecret: s2s-dev-secret
+    ClientSecret: beaver-s2s-01-core-backend
   Social:
     BaseURL: http://127.0.0.1:22100
-    Auth: client_credentials
     ClientID: beaver-backend
-    ClientSecret: s2s-dev-secret
+    ClientSecret: beaver-s2s-03-social-backend
   Doc:
     BaseURL: http://127.0.0.1:22400
-    Auth: client_credentials
     ClientID: beaver-backend
-    ClientSecret: s2s-dev-secret
+    ClientSecret: beaver-s2s-04-doc-backend
   Open:
     BaseURL: http://127.0.0.1:21900
-    Auth: client_credentials
     ClientID: beaver-backend
-    ClientSecret: s2s-dev-secret
+    ClientSecret: beaver-s2s-02-open-backend
   Ai:
     BaseURL: http://127.0.0.1:22300
-    Auth: client_credentials
     ClientID: beaver-backend
-    ClientSecret: s2s-dev-secret
+    ClientSecret: beaver-s2s-06-ai-backend
