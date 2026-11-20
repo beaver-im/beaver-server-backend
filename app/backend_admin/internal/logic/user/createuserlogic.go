@@ -60,6 +60,7 @@ func (l *CreateUserLogic) CreateUser(req *types.CreateUserReq) (resp *types.Crea
 		NickName: req.NickName,
 		Abstract: req.Abstract,
 		Source:   2,
+		UserType: servertype.UserTypeNormal,
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{

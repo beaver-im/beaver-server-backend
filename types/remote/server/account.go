@@ -25,6 +25,13 @@
 // 不依赖 protobuf 运行时（无 protoimpl / protoreflect / state）。
 package server
 
+// 用户类型（UserCreateReq.UserType）：与核心 user 域约定值一致。
+const (
+	UserTypeNormal  int32 = 1 // 普通用户
+	UserTypeBot     int32 = 2 // Bot 机器人（外接/推送机器人），工号前缀 B
+	UserTypeDigital int32 = 3 // Agent 数字伙伴（智能体），工号前缀 A
+)
+
 type CreateCredentialReq struct {
 	UserID   string `json:"userId,omitempty"`
 	Password string `json:"password,omitempty"`
