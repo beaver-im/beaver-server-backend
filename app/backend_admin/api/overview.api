@@ -59,13 +59,13 @@ type (
 service backend {
 	@doc "运营工作台概览"
 	@handler getDashboardOverview
-	get /beaver/admin/backend/overview/v1/dashboard (GetDashboardOverviewReq) returns (GetDashboardOverviewRes)
+	get /beaver-admin/api/backend/overview/v1/dashboard (GetDashboardOverviewReq) returns (GetDashboardOverviewRes)
 
 	@doc "运营工作台待办收件箱"
 	@handler getDashboardInbox
-	get /beaver/admin/backend/overview/v1/inbox (GetDashboardInboxReq) returns (GetDashboardInboxRes)
+	get /beaver-admin/api/backend/overview/v1/inbox (GetDashboardInboxReq) returns (GetDashboardInboxRes)
 
 	@doc "运营数据趋势"
 	@handler getDashboardTrends
-	get /beaver/admin/backend/overview/v1/trends (GetDashboardTrendsReq) returns (GetDashboardTrendsRes)
+	get /beaver-admin/api/backend/overview/v1/trends (GetDashboardTrendsReq) returns (GetDashboardTrendsRes)
 }

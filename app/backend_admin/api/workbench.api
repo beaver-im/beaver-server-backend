@@ -119,21 +119,21 @@ type (
 service backend {
 	@doc "获取工作台应用列表"
 	@handler GetWorkbenchAppList
-	get /beaver/admin/backend/workbench/v1/list (GetWorkbenchAppListReq) returns (GetWorkbenchAppListRes)
+	get /beaver-admin/api/backend/workbench/v1/list (GetWorkbenchAppListReq) returns (GetWorkbenchAppListRes)
 
 	@doc "创建工作台应用"
 	@handler CreateWorkbenchApp
-	post /beaver/admin/backend/workbench/v1/create (CreateWorkbenchAppReq) returns (CreateWorkbenchAppRes)
+	post /beaver-admin/api/backend/workbench/v1/create (CreateWorkbenchAppReq) returns (CreateWorkbenchAppRes)
 
 	@doc "获取工作台应用详情"
 	@handler GetWorkbenchApp
-	get /beaver/admin/backend/workbench/v1/detail (GetWorkbenchAppReq) returns (GetWorkbenchAppRes)
+	get /beaver-admin/api/backend/workbench/v1/detail (GetWorkbenchAppReq) returns (GetWorkbenchAppRes)
 
 	@doc "更新工作台应用"
 	@handler UpdateWorkbenchApp
-	post /beaver/admin/backend/workbench/v1/update (UpdateWorkbenchAppReq) returns (UpdateWorkbenchAppRes)
+	post /beaver-admin/api/backend/workbench/v1/update (UpdateWorkbenchAppReq) returns (UpdateWorkbenchAppRes)
 
 	@doc "删除工作台应用"
 	@handler DeleteWorkbenchApp
-	post /beaver/admin/backend/workbench/v1/delete (DeleteWorkbenchAppReq) returns (DeleteWorkbenchAppRes)
+	post /beaver-admin/api/backend/workbench/v1/delete (DeleteWorkbenchAppReq) returns (DeleteWorkbenchAppRes)
 }

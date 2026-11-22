@@ -153,32 +153,32 @@ type (
 )
 service backend {
 	@handler ListKnowledgeSource
-	get /beaver/admin/backend/knowledge/v1/source_list (ListKnowledgeSourceReq) returns (ListKnowledgeSourceRes)
+	get /beaver-admin/api/backend/knowledge/v1/source_list (ListKnowledgeSourceReq) returns (ListKnowledgeSourceRes)
 
 	@handler DetailKnowledgeSource
-	get /beaver/admin/backend/knowledge/v1/source_detail (DetailKnowledgeSourceReq) returns (DetailKnowledgeSourceRes)
+	get /beaver-admin/api/backend/knowledge/v1/source_detail (DetailKnowledgeSourceReq) returns (DetailKnowledgeSourceRes)
 
 	@handler SaveKnowledgeSource
-	post /beaver/admin/backend/knowledge/v1/source_save (SaveKnowledgeSourceReq) returns (SaveKnowledgeSourceRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_save (SaveKnowledgeSourceReq) returns (SaveKnowledgeSourceRes)
 
 	@handler DeleteKnowledgeSource
-	post /beaver/admin/backend/knowledge/v1/source_delete (DeleteKnowledgeSourceReq) returns (DeleteKnowledgeSourceRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_delete (DeleteKnowledgeSourceReq) returns (DeleteKnowledgeSourceRes)
 
 	@handler ListKnowledgeSourceDoc
-	get /beaver/admin/backend/knowledge/v1/source_doc_list (ListKnowledgeSourceDocReq) returns (ListKnowledgeSourceDocRes)
+	get /beaver-admin/api/backend/knowledge/v1/source_doc_list (ListKnowledgeSourceDocReq) returns (ListKnowledgeSourceDocRes)
 
 	@handler CheckKnowledgeSourceDoc
-	post /beaver/admin/backend/knowledge/v1/source_doc_check (CheckKnowledgeSourceDocReq) returns (CheckKnowledgeSourceDocRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_doc_check (CheckKnowledgeSourceDocReq) returns (CheckKnowledgeSourceDocRes)
 
 	@handler ImportKnowledgeSourceDoc
-	post /beaver/admin/backend/knowledge/v1/source_doc_import (ImportKnowledgeSourceDocReq) returns (ImportKnowledgeSourceDocRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_doc_import (ImportKnowledgeSourceDocReq) returns (ImportKnowledgeSourceDocRes)
 
 	@handler UploadKnowledgeSourceDoc
-	post /beaver/admin/backend/knowledge/v1/source_doc_upload (UploadKnowledgeSourceDocReq) returns (UploadKnowledgeSourceDocRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_doc_upload (UploadKnowledgeSourceDocReq) returns (UploadKnowledgeSourceDocRes)
 
 	@handler DeleteKnowledgeSourceDoc
-	post /beaver/admin/backend/knowledge/v1/source_doc_delete (DeleteKnowledgeSourceDocReq) returns (DeleteKnowledgeSourceDocRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_doc_delete (DeleteKnowledgeSourceDocReq) returns (DeleteKnowledgeSourceDocRes)
 
 	@handler RetrieveKnowledgeSource
-	post /beaver/admin/backend/knowledge/v1/source_retrieve (RetrieveKnowledgeSourceReq) returns (RetrieveKnowledgeSourceRes)
+	post /beaver-admin/api/backend/knowledge/v1/source_retrieve (RetrieveKnowledgeSourceReq) returns (RetrieveKnowledgeSourceRes)
 }

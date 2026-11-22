@@ -135,9 +135,9 @@ func GetFileType(suffix string) string {
 // BuildLocalFileURL 生成本地文件的完整访问 URL（与 asset 服务六段预览路由保持一致）
 func BuildLocalFileURL(domain, fileKey string) string {
 	if domain == "" {
-		return fmt.Sprintf("/beaver/api/asset/preview/v1/get?fileKey=%s", fileKey)
+		return fmt.Sprintf("/beaver/api/asset/preview_public/v1/get?fileKey=%s", fileKey)
 	}
-	return fmt.Sprintf("%s/beaver/api/asset/preview/v1/get?fileKey=%s", strings.TrimRight(domain, "/"), fileKey)
+	return fmt.Sprintf("%s/beaver/api/asset/preview_public/v1/get?fileKey=%s", strings.TrimRight(domain, "/"), fileKey)
 }
 
 // BuildQiniuFileURL 生成七牛云文件的完整访问 URL

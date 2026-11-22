@@ -30,5 +30,5 @@ type (
 service backend {
 	@doc "查询日志"
 	@handler queryLogs
-	get /beaver/admin/backend/track/v1/query_logs (QueryLogsReq) returns (QueryLogsRes)
+	get /beaver-admin/api/backend/track/v1/query_logs (QueryLogsReq) returns (QueryLogsRes)
 }
