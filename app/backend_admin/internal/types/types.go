@@ -91,7 +91,15 @@ type AgentInfo struct {
 	KnowledgeIDs     string `json:"knowledgeIds"` // 来自 agent_knowledge_bindings
 	OpeningMessage   string `json:"openingMessage"`
 	OpeningQuestions string `json:"openingQuestions"` // JSON
-	Variables        string `json:"variables"`        // JSON
+	// 专家中心卡面字段（对齐 WorkBuddy plugin.json v2.0）
+	CategoryId      string `json:"categoryId"`
+	Profession      string `json:"profession"`      // JSON {zh,en}
+	Avatar          string `json:"avatar"`
+	Tags            string `json:"tags"`            // JSON [{zh,en}]
+	NameI18n        string `json:"nameI18n"`        // JSON {zh,en}
+	DescriptionI18n string `json:"descriptionI18n"` // JSON {zh,en}
+	ExpertType      string `json:"expertType"`
+	Variables       string `json:"variables"`       // JSON
 	WorkflowConfig   string `json:"workflowConfig"`   // JSON，仅 runtime=workflow
 	Status           int    `json:"status"`           // 1启用 2停用
 	Sort             int    `json:"sort"`
@@ -316,8 +324,15 @@ type CreateAgentReq struct {
 	KnowledgeIDs     string `json:"knowledgeIds,optional"` // JSON [knowledgeId]
 	OpeningMessage   string `json:"openingMessage,optional"`
 	OpeningQuestions string `json:"openingQuestions,optional"` // JSON
-	Variables        string `json:"variables,optional"`        // JSON
-	WorkflowConfig   string `json:"workflowConfig,optional"`   // JSON
+	CategoryId       string `json:"categoryId,optional"`
+	Profession       string `json:"profession,optional"`      // JSON {zh,en}
+	Avatar           string `json:"avatar,optional"`
+	Tags             string `json:"tags,optional"`            // JSON [{zh,en}]
+	NameI18n         string `json:"nameI18n,optional"`        // JSON {zh,en}
+	DescriptionI18n  string `json:"descriptionI18n,optional"` // JSON {zh,en}
+	ExpertType       string `json:"expertType,optional"`
+	Variables        string `json:"variables,optional"`       // JSON
+	WorkflowConfig   string `json:"workflowConfig,optional"`  // JSON
 	Status           int    `json:"status,optional,default=1"`
 	Sort             int    `json:"sort,optional"`
 }
@@ -2530,6 +2545,13 @@ type UpdateAgentReq struct {
 	KnowledgeIDs     string `json:"knowledgeIds,optional"`
 	OpeningMessage   string `json:"openingMessage,optional"`
 	OpeningQuestions string `json:"openingQuestions,optional"`
+	CategoryId       string `json:"categoryId,optional"`
+	Profession       string `json:"profession,optional"`
+	Avatar           string `json:"avatar,optional"`
+	Tags             string `json:"tags,optional"`
+	NameI18n         string `json:"nameI18n,optional"`
+	DescriptionI18n  string `json:"descriptionI18n,optional"`
+	ExpertType       string `json:"expertType,optional"`
 	Variables        string `json:"variables,optional"`
 	WorkflowConfig   string `json:"workflowConfig,optional"`
 	Status           int    `json:"status,optional"`

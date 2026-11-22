@@ -43,14 +43,22 @@ type AgentItem struct {
 	KnowledgeIds     string `json:"knowledge_ids,omitempty"`
 	OpeningMessage   string `json:"opening_message,omitempty"`
 	OpeningQuestions string `json:"opening_questions,omitempty"`
-	Variables        string `json:"variables,omitempty"`
-	WorkflowConfig   string `json:"workflow_config,omitempty"`
-	Status           int32  `json:"status,omitempty"`
-	Sort             int32  `json:"sort,omitempty"`
-	Version          int64  `json:"version,omitempty"`
-	CreatedBy        string `json:"created_by,omitempty"`
-	CreatedAt        string `json:"created_at,omitempty"`
-	UpdatedAt        string `json:"updated_at,omitempty"`
+	// 专家中心卡面字段（对齐 WorkBuddy plugin.json v2.0）
+	CategoryId      string `json:"category_id,omitempty"`
+	Profession      string `json:"profession,omitempty"`       // JSON {zh,en}
+	Avatar          string `json:"avatar,omitempty"`
+	Tags            string `json:"tags,omitempty"`             // JSON [{zh,en}]
+	NameI18n        string `json:"name_i18n,omitempty"`        // JSON {zh,en}
+	DescriptionI18n string `json:"description_i18n,omitempty"` // JSON {zh,en}
+	ExpertType      string `json:"expert_type,omitempty"`
+	Variables       string `json:"variables,omitempty"`
+	WorkflowConfig  string `json:"workflow_config,omitempty"`
+	Status          int32  `json:"status,omitempty"`
+	Sort            int32  `json:"sort,omitempty"`
+	Version         int64  `json:"version,omitempty"`
+	CreatedBy       string `json:"created_by,omitempty"`
+	CreatedAt       string `json:"created_at,omitempty"`
+	UpdatedAt       string `json:"updated_at,omitempty"`
 }
 
 type AgentCredentialItem struct {
@@ -152,6 +160,13 @@ type CreateAgentReq struct {
 	KnowledgeIds     string `json:"knowledge_ids,omitempty"`
 	OpeningMessage   string `json:"opening_message,omitempty"`
 	OpeningQuestions string `json:"opening_questions,omitempty"`
+	CategoryId       string `json:"category_id,omitempty"`
+	Profession       string `json:"profession,omitempty"`
+	Avatar           string `json:"avatar,omitempty"`
+	Tags             string `json:"tags,omitempty"`
+	NameI18n         string `json:"name_i18n,omitempty"`
+	DescriptionI18n  string `json:"description_i18n,omitempty"`
+	ExpertType       string `json:"expert_type,omitempty"`
 	Variables        string `json:"variables,omitempty"`
 	WorkflowConfig   string `json:"workflow_config,omitempty"`
 	Status           int32  `json:"status,omitempty"`
@@ -595,6 +610,13 @@ type UpdateAgentReq struct {
 	KnowledgeIds     string `json:"knowledge_ids,omitempty"`
 	OpeningMessage   string `json:"opening_message,omitempty"`
 	OpeningQuestions string `json:"opening_questions,omitempty"`
+	CategoryId       string `json:"category_id,omitempty"`
+	Profession       string `json:"profession,omitempty"`
+	Avatar           string `json:"avatar,omitempty"`
+	Tags             string `json:"tags,omitempty"`
+	NameI18n         string `json:"name_i18n,omitempty"`
+	DescriptionI18n  string `json:"description_i18n,omitempty"`
+	ExpertType       string `json:"expert_type,omitempty"`
 	Variables        string `json:"variables,omitempty"`
 	WorkflowConfig   string `json:"workflow_config,omitempty"`
 	Status           int32  `json:"status,omitempty"`
