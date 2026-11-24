@@ -36,10 +36,6 @@ func (l *UpdateAgentMcpServerLogic) UpdateAgentMcpServer(req *types.UpdateAgentM
 	_, err = ai.UpdateAgentMcpServer(l.ctx, nil, &aitype.UpdateAgentMcpServerReq{
 		McpServerId: req.McpServerID,
 		Name:        req.Name,
-		ServerName:  req.ServerName,
-		Transport:   req.Transport,
-		Config:      req.Config,
-		Tools:       req.Tools,
 		Status:      int32(req.Status),
 	})
 	if err != nil {

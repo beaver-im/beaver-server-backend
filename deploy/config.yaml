@@ -16,7 +16,7 @@
 #   - S2S.Clients.beaver-server.ClientSecret == beaver-server 侧 open 签发给 server 的值
 #   - S2S.Clients.beaver-backend.ClientSecret == beaver-backend 侧 open 签发给 backend 的值
 #   - RemoteProxy.Beaver.ClientSecret == beaver-server 侧 core 签发给 open 的值
-#   - RemoteProxy.Ai.ClientSecret   == beaver-ai 侧 ai 签发给 open 的值
+#   - RemoteProxy.Ai.ClientSecret   == beaver-ai 侧 ai 签发给 backend 的值
 #   - RemoteProxy.Doc.ClientSecret  == beaver-online 侧 doc 签发给 open 的值
 #   - 出站统一走 RemoteProxy.* 的 client_credentials 换票，本服务不自签机器票、不持有对端团队的共用密钥
 
@@ -93,7 +93,7 @@ rules:
 
     # ai 团队签发
     ai:
-      - name: ai 签发给 open（RemoteProxy.Ai.ClientSecret）
+      - name: ai 签发给 backend（RemoteProxy.Ai.ClientSecret）
         key: AI_OPEN
         old: "REPLACE_ME_OLD_15"
         new: "REPLACE_ME_NEW_15"

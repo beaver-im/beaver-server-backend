@@ -48,9 +48,6 @@ func (l *UpdateKnowledgeCollectionLogic) UpdateKnowledgeCollection(req *types.Up
 	_, err = ai.UpdateCollection(l.ctx, nil, &aitype.UpdateCollectionReq{
 		CollectionId: req.CollectionID,
 		Name:         req.Name,
-		Kind:         req.Kind,
-		AclMode:      req.AclMode,
-		IndexConfig:  req.IndexConfig,
 		Description:  req.Description,
 		Status:       int32(req.Status),
 		Sort:         int32(req.Sort),

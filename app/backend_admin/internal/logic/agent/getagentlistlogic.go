@@ -60,7 +60,7 @@ func (l *GetAgentListLogic) GetAgentList(req *types.GetAgentListReq) (resp *type
 
 	rpcRes, err := ai.ListAgents(l.ctx, nil, &aitype.ListAgentsReq{
 		Source:   req.Source,
-		Runtime:  req.Runtime,
+		Config:   req.Config,
 		Status:   int32(req.Status),
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),

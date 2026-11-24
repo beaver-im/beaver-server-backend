@@ -34,11 +34,7 @@ func toCollectionInfo(c *aitype.KnowledgeCollectionItem) types.KnowledgeCollecti
 	return types.KnowledgeCollectionInfo{
 		Id:           int64(c.Id),
 		CollectionID: c.CollectionId,
-		ParentID:     c.ParentId,
 		Name:         c.Name,
-		Kind:         c.Kind,
-		AclMode:      c.AclMode,
-		IndexConfig:  c.IndexConfig,
 		Description:  c.Description,
 		OwnerUserID:  c.OwnerUserId,
 		Status:       int(c.Status),

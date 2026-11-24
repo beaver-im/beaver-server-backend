@@ -75,7 +75,7 @@ func sourceCollectionID(ids backend_models.KnowledgeIDList) string {
 
 // loadSceneKnowledgeIDs 把该场景所有知识源引入的索引集合合并去重。
 //
-// 这是运行时检索列表的唯一来源：agent 侧只认 agent_knowledge_bindings，
+// 这是运行时检索列表的唯一来源：agent 侧只认 KnowledgeSource.agent_id 归属，
 // 知识源任何增删改后都调用它重算，同一个集合被多个知识源引入也只检索一次。
 func loadSceneKnowledgeIDs(db *gorm.DB, scene string) []string {
 	var rows []backend_models.AgentKnowledgeSource
@@ -98,7 +98,7 @@ func loadSceneKnowledgeIDs(db *gorm.DB, scene string) []string {
 
 // syncSceneKnowledgeIDs 知识源增删改后回写 agent 的知识绑定。
 // scene → agent_id 走 ai_assistant；绑定缺失时补建一个最小 Agent 并绑定，
-// knowledge_ids 由 AI 侧落成 agent_knowledge_bindings，Agent 表不再存该 JSON。
+// knowledge_ids 由 AI 侧 KnowledgeSource.agent_id 归属组装，Agent 表不再存该 JSON。
 func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logger *beaverlog.Logger, scene string) error {
 	payload, marshalErr := json.Marshal(loadSceneKnowledgeIDs(svcCtx.DB, scene))
 	if marshalErr != nil {
@@ -117,7 +117,6 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 		createRes, createErr := ai.CreateAgent(ctx, nil, &aitype.CreateAgentReq{
 			Name:         scene,
 			Source:       "custom",
-			Runtime:      "builtin",
 			KnowledgeIds: string(payload),
 			Status:       1,
 		})

@@ -46,11 +46,7 @@ func NewCreateKnowledgeCollectionLogic(ctx context.Context, svcCtx *svc.ServiceC
 
 func (l *CreateKnowledgeCollectionLogic) CreateKnowledgeCollection(req *types.CreateKnowledgeCollectionReq) (resp *types.CreateKnowledgeCollectionRes, err error) {
 	rpcRes, err := ai.CreateCollection(l.ctx, nil, &aitype.CreateCollectionReq{
-		ParentId:    req.ParentID,
 		Name:        req.Name,
-		Kind:        req.Kind,
-		AclMode:     req.AclMode,
-		IndexConfig: req.IndexConfig,
 		Description: req.Description,
 		Status:      int32(req.Status),
 		Sort:        int32(req.Sort),

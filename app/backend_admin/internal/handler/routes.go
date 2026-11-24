@@ -75,6 +75,31 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: agent.SaveAiAssistantHandler(serverCtx),
 				},
 				{
+					Method:  http.MethodGet,
+					Path:    "/beaver-admin/api/backend/agent/v1/expert_list",
+					Handler: agent.GetExpertListHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodGet,
+					Path:    "/beaver-admin/api/backend/agent/v1/expert_detail",
+					Handler: agent.GetExpertHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPost,
+					Path:    "/beaver-admin/api/backend/agent/v1/expert_create",
+					Handler: agent.CreateExpertHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodPut,
+					Path:    "/beaver-admin/api/backend/agent/v1/expert_update",
+					Handler: agent.UpdateExpertHandler(serverCtx),
+				},
+				{
+					Method:  http.MethodDelete,
+					Path:    "/beaver-admin/api/backend/agent/v1/expert_delete",
+					Handler: agent.DeleteExpertHandler(serverCtx),
+				},
+				{
 					Method:  http.MethodPost,
 					Path:    "/beaver-admin/api/backend/agent/v1/credential_create",
 					Handler: agent.CreateAgentCredentialHandler(serverCtx),

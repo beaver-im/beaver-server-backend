@@ -60,9 +60,6 @@ func (l *SaveKnowledgeSourceLogic) SaveKnowledgeSource(req *types.SaveKnowledgeS
 		// 新建知识源时同步建一个 platform 索引集合，文档引用（在线文档 / 本地文件）都挂在这个集合上。
 		collRes, collErr := ai.CreateCollection(l.ctx, nil, &aitype.CreateCollectionReq{
 			Name:        name,
-			Kind:        "agent_knowledge_source",
-			AclMode:     "internal",
-			IndexConfig: strings.TrimSpace(req.IndexConfig),
 		})
 		if collErr != nil {
 			l.logger.Error(model.LogMsg{Text: "创建知识源索引集合失败", Data: map[string]interface{}{"err": collErr.Error(), "scene": scene}})
@@ -73,7 +70,6 @@ func (l *SaveKnowledgeSourceLogic) SaveKnowledgeSource(req *types.SaveKnowledgeS
 			Scene:         scene,
 			Name:          name,
 			RetrievalTopK: topK,
-			IndexConfig:   strings.TrimSpace(req.IndexConfig),
 			KnowledgeIDs:  backend_models.KnowledgeIDList{collRes.CollectionId},
 		}
 	} else {

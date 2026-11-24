@@ -34,12 +34,8 @@ func NewCreateAgentMcpServerLogic(ctx context.Context, svcCtx *svc.ServiceContex
 
 func (l *CreateAgentMcpServerLogic) CreateAgentMcpServer(req *types.CreateAgentMcpServerReq) (resp *types.CreateAgentMcpServerRes, err error) {
 	rpcRes, err := ai.CreateAgentMcpServer(l.ctx, nil, &aitype.CreateAgentMcpServerReq{
-		Name:       req.Name,
-		ServerName: req.ServerName,
-		Transport:  req.Transport,
-		Config:     req.Config,
-		Tools:      req.Tools,
-		Status:     int32(req.Status),
+		Name:   req.Name,
+		Status: int32(req.Status),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "创建MCP服务失败", Data: map[string]any{"err": err.Error()}})

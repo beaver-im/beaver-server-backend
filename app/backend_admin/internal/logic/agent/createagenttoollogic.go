@@ -37,10 +37,6 @@ func (l *CreateAgentToolLogic) CreateAgentTool(req *types.CreateAgentToolReq) (r
 		Name:        req.Name,
 		Description: req.Description,
 		Version:     req.Version,
-		SkillMd:     req.SkillMD,
-		FileName:    req.FileName,
-		ToolType:    req.ToolType,
-		Config:      req.Config,
 		Status:      int32(req.Status),
 		Sort:        int32(req.Sort),
 	})

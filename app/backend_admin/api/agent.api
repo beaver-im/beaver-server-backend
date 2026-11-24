@@ -1,33 +1,31 @@
 type (
 	// AgentInfo 渠道无关的 AI 编排定义（agents 表）。scene 归属在 ai_assistant，不在 Agent 上。
+	// AgentConfigDetail 编排详情，与 AI 侧 config_detail 同构，内部键 snake_case 原样透传。
+	AgentConfigDetail {
+		Type     int    `json:"type"`
+		Prompt   string `json:"prompt,optional"`   // JSON，type=1 时为 {system,opening_message,opening_questions,variables}
+		Workflow string `json:"workflow,optional"` // JSON，type=2 时为工作流定义
+	}
+
 	AgentInfo {
-		AgentID           string `json:"agentId"`
-		Name              string `json:"name"`
-		Description       string `json:"description"`
-		OwnerUserID       string `json:"ownerUserId"`
-		Source            string `json:"source"`   // official | custom
-		Runtime           string `json:"runtime"`  // builtin | workflow
-		SystemPrompt      string `json:"systemPrompt"`
-		LLMModelID        string `json:"llmModelId"`
-		ModelParams       string `json:"modelParams"`      // JSON
-		Tools             string `json:"tools"`            // JSON [toolId]
-		McpServerIDs      string `json:"mcpServerIds"`     // JSON [mcpServerId]
-		KnowledgeIDs      string `json:"knowledgeIds"`     // 来自 agent_knowledge_bindings
-		OpeningMessage    string `json:"openingMessage"`
-		OpeningQuestions  string `json:"openingQuestions"` // JSON
-		Variables         string `json:"variables"`        // JSON
-		WorkflowConfig    string `json:"workflowConfig"`   // JSON，仅 runtime=workflow
-		Status            int    `json:"status"`           // 1启用 2停用
-		Sort              int    `json:"sort"`
-		Version           int64  `json:"version"`          // 乐观锁
-		CreatedBy         string `json:"createdBy"`
+		AgentID      string             `json:"agentId"`
+		Name         string             `json:"name"`
+		Description  string             `json:"description"`
+		OwnerUserID  string             `json:"ownerUserId"`
+		Source       string             `json:"source"` // official | custom
+		Avatar       string             `json:"avatar"`
+		Config       int                `json:"config"`       // 1提示词 2工作流
+		ConfigDetail *AgentConfigDetail `json:"configDetail"` // 编排详情
+		KnowledgeIDs string             `json:"knowledgeIds"` // AI 侧 KnowledgeSource.agent_id 归属
+		Status       int                `json:"status"`       // 1启用 2停用
+		Sort         int                `json:"sort"`
 	}
 
 	GetAgentListReq {
-		Scene     string `form:"scene,optional"`     // 传入时经 ai_assistant 解析出 agent_id 单查
-		Source    string `form:"source,optional"`    // official | custom
-		Runtime   string `form:"runtime,optional"`   // builtin | workflow
-		Status    int    `form:"status,optional"`    // 0全部 1启用 2停用
+		Scene     string `form:"scene,optional"`  // 传入时经 ai_assistant 解析出 agent_id 单查
+		Source    string `form:"source,optional"` // official | custom
+		Config    int    `form:"config,optional"` // 1提示词 2工作流；0=全部
+		Status    int    `form:"status,optional"` // 0全部 1启用 2停用
 		Page      int    `form:"page,default=1"`
 		PageSize  int    `form:"pageSize,default=10"`
 	}
@@ -45,49 +43,34 @@ type (
 	}
 
 	CreateAgentReq {
-		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
-		AgentID           string `json:"agentId,optional"`
-		Name              string `json:"name"`
-		Scene             string `json:"scene,optional"` // 传入时创建后绑定 scene↔agent_id
-		Description       string `json:"description,optional"`
-		Source            string `json:"source,optional"`     // official | custom
-		Runtime           string `json:"runtime,optional"`    // builtin | workflow
-		SystemPrompt      string `json:"systemPrompt,optional"`
-		LLMModelID        string `json:"llmModelId,optional"`
-		ModelParams       string `json:"modelParams,optional"`      // JSON
-		Tools             string `json:"tools,optional"`            // JSON [toolId]
-		McpServerIDs      string `json:"mcpServerIds,optional"`     // JSON [mcpServerId]
-		KnowledgeIDs      string `json:"knowledgeIds,optional"`     // JSON [knowledgeId]
-		OpeningMessage    string `json:"openingMessage,optional"`
-		OpeningQuestions  string `json:"openingQuestions,optional"` // JSON
-		Variables         string `json:"variables,optional"`        // JSON
-		WorkflowConfig    string `json:"workflowConfig,optional"`   // JSON
-		Status            int    `json:"status,optional,default=1"`
-		Sort              int    `json:"sort,optional"`
+		AdminID      string             `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+		AgentID      string             `json:"agentId,optional"`
+		Name         string             `json:"name"`
+		Scene        string             `json:"scene,optional"` // 传入时创建后绑定 scene↔agent_id
+		Description  string             `json:"description,optional"`
+		Source       string             `json:"source,optional"` // official | custom
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"` // 1提示词 2工作流
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional,default=1"`
+		Sort         int                `json:"sort,optional"`
 	}
 	CreateAgentRes {
 		AgentID string `json:"agentId"`
 	}
 
 	UpdateAgentReq {
-		AgentID           string `json:"agentId"`
-		Name              string `json:"name,optional"`
-		Description       string `json:"description,optional"`
-		Source            string `json:"source,optional"`
-		Runtime           string `json:"runtime,optional"`
-		SystemPrompt      string `json:"systemPrompt,optional"`
-		LLMModelID        string `json:"llmModelId,optional"`
-		ModelParams       string `json:"modelParams,optional"`
-		Tools             string `json:"tools,optional"`
-		McpServerIDs      string `json:"mcpServerIds,optional"`
-		KnowledgeIDs      string `json:"knowledgeIds,optional"`
-		OpeningMessage    string `json:"openingMessage,optional"`
-		OpeningQuestions  string `json:"openingQuestions,optional"`
-		Variables         string `json:"variables,optional"`
-		WorkflowConfig    string `json:"workflowConfig,optional"`
-		Status            int    `json:"status,optional"`
-		Sort              int    `json:"sort,optional"`
-		Version           int64  `json:"version,optional"`
+		AgentID      string             `json:"agentId"`
+		Name         string             `json:"name,optional"`
+		Description  string             `json:"description,optional"`
+		Source       string             `json:"source,optional"`
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"`
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional"`
+		Sort         int                `json:"sort,optional"`
 	}
 	UpdateAgentRes {}
 
@@ -364,6 +347,60 @@ type (
 	SaveAiAssistantRes {}
 )
 
+
+type (
+	// —— 专家货架（走 AI console *_expert，底层 Agent 表）——
+	GetExpertListReq {
+		AdminID  string `header:"Beaver-Admin-Id"`
+		Source   string `form:"source,optional"`
+		Status   int    `form:"status,optional"`
+		Page     int    `form:"page,default=1"`
+		PageSize int    `form:"pageSize,default=10"`
+	}
+	GetExpertListRes {
+		Total int64       `json:"total"`
+		List  []AgentInfo `json:"list"`
+	}
+	GetExpertReq {
+		AdminID string `header:"Beaver-Admin-Id"`
+		AgentID string `form:"agentId"`
+	}
+	GetExpertRes {
+		Expert AgentInfo `json:"expert"`
+	}
+	CreateExpertReq {
+		AdminID      string             `header:"Beaver-Admin-Id"`
+		Name         string             `json:"name"`
+		Description  string             `json:"description,optional"`
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"`
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional,default=1"`
+		Sort         int                `json:"sort,optional"`
+	}
+	CreateExpertRes {
+		AgentID string `json:"agentId"`
+	}
+	UpdateExpertReq {
+		AgentID      string             `json:"agentId"`
+		Name         string             `json:"name,optional"`
+		Description  string             `json:"description,optional"`
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"`
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional"`
+		Sort         int                `json:"sort,optional"`
+	}
+	UpdateExpertRes {}
+	DeleteExpertReq {
+		AdminID string `header:"Beaver-Admin-Id"`
+		AgentID string `json:"agentId"`
+	}
+	DeleteExpertRes {}
+)
+
 @server (
 	group: agent
 	middleware: JwtS2s
@@ -449,4 +486,19 @@ service backend {
 
 	@handler SaveAiAssistant
 	put /beaver-admin/api/backend/agent/v1/assistant_save (SaveAiAssistantReq) returns (SaveAiAssistantRes)
+
+	@handler GetExpertList
+	get /beaver-admin/api/backend/agent/v1/expert_list (GetExpertListReq) returns (GetExpertListRes)
+
+	@handler GetExpert
+	get /beaver-admin/api/backend/agent/v1/expert_detail (GetExpertReq) returns (GetExpertRes)
+
+	@handler CreateExpert
+	post /beaver-admin/api/backend/agent/v1/expert_create (CreateExpertReq) returns (CreateExpertRes)
+
+	@handler UpdateExpert
+	put /beaver-admin/api/backend/agent/v1/expert_update (UpdateExpertReq) returns (UpdateExpertRes)
+
+	@handler DeleteExpert
+	delete /beaver-admin/api/backend/agent/v1/expert_delete (DeleteExpertReq) returns (DeleteExpertRes)
 }
