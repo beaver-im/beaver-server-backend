@@ -62,15 +62,15 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	}
 
 	commonconfig.Load(c.RemoteProxy)
-	server.Init(c.RemoteProxy.Beaver.ClientID, c.RemoteProxy.Beaver.ClientSecret)
-	aicli.Init(c.RemoteProxy.Ai.ClientID, c.RemoteProxy.Ai.ClientSecret)
+	server.Init(c.Name, c.RemoteProxy.Beaver.ClientSecret)
+	aicli.Init(c.Name, c.RemoteProxy.Ai.ClientSecret)
 
 	// 装配跨仓对端的 S2S 出站客户端（域名与凭据来自本服务 yaml 的 RemoteProxy 段）：
 	// open=开放平台，moment=圈子动态，circle=圈子，doc=在线文档。
-	opencli.Init(c.RemoteProxy.Open.ClientID, c.RemoteProxy.Open.ClientSecret)
-	momentcli.Init(c.RemoteProxy.Social.ClientID, c.RemoteProxy.Social.ClientSecret)
-	circlecli.Init(c.RemoteProxy.Social.ClientID, c.RemoteProxy.Social.ClientSecret)
-	doccli.Init(c.RemoteProxy.Doc.ClientID, c.RemoteProxy.Doc.ClientSecret)
+	opencli.Init(c.Name, c.RemoteProxy.Open.ClientSecret)
+	momentcli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
+	circlecli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
+	doccli.Init(c.Name, c.RemoteProxy.Doc.ClientSecret)
 
 	return &ServiceContext{
 		Config:     c,
