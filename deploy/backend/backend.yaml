@@ -72,21 +72,16 @@ Qiniu:
 RemoteProxy:
   Beaver:
     BaseURL: http://127.0.0.1:20800
-    ClientID: beaver-backend
     ClientSecret: beaver-s2s-core-backend-4014803bd8424192ba406a7b2e2fa84b
   Social:
     BaseURL: http://127.0.0.1:22100
-    ClientID: beaver-backend
     ClientSecret: beaver-s2s-social-backend-2f6a9c3d8e1b4705a9c2e7d3f6b85140
   Doc:
     BaseURL: http://127.0.0.1:22400
-    ClientID: beaver-backend
     ClientSecret: beaver-s2s-doc-backend-6b3e8d1a4f7c2059b6e3a1d8c4f92057
   Open:
     BaseURL: http://127.0.0.1:21900
-    ClientID: beaver-backend
     ClientSecret: beaver-s2s-open-backend-5e8b2a1f7c9d4e63a0b5f2d8c7e91364
   Ai:
     BaseURL: http://127.0.0.1:22300
-    ClientID: beaver-backend
     ClientSecret: beaver-s2s-ai-backend-3d9f6a2c8b1e5074d3a9f6c2b8e17405
