@@ -18,7 +18,7 @@ type JwtS2sMiddleware struct {
 }
 
 func NewJwtS2sMiddleware(c config.Config) *JwtS2sMiddleware {
-	return &JwtS2sMiddleware{mw: backendjwt.NewJwtS2s(c.S2S.Secret, "admin:internal")}
+	return &JwtS2sMiddleware{mw: backendjwt.NewJwtS2s(c.S2S.Secret, "admin:internal", backendjwt.MustVerifier(c.Assertion))}
 }
 
 func (m *JwtS2sMiddleware) Handle(next http.HandlerFunc) http.HandlerFunc {

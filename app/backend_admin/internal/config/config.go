@@ -53,7 +53,9 @@ type Config struct {
 		AccessSecret string
 		AccessExpire int
 	}
-	// S2S 入站机器票：后台管理面统一在网关注验 Admin 票，网关注入机器票（受众 admin:internal）。
+	// Assertion 北向：用 JWKS 验网关 ES256 断言（iss + kid）。
+	Assertion commonconfig.AssertionVerify `json:",optional"`
+	// S2S 入站机器票：东西向本团队凭据（受众 admin:internal）。
 	S2S struct {
 		Secret  string                     `json:",optional"`
 		Clients map[string]s2s.ClientEntry `json:",optional"`
