@@ -22,18 +22,18 @@
 package svc
 
 import (
-	"github.com/wsrh8888/beaver-server-backend/core/coregorm"
-	"github.com/wsrh8888/beaver-server-backend/core/coreredis"
-	versionPkg "github.com/wsrh8888/beaver-server-backend/core/version"
-	circlecli "github.com/wsrh8888/beaver-server-backend/remote/circle"
-	doccli "github.com/wsrh8888/beaver-server-backend/remote/doc"
-	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"
-	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/config"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/middleware"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
 	"github.com/wsrh8888/beaver-server-backend/commonconfig"
+	"github.com/wsrh8888/beaver-server-backend/core/coregorm"
+	"github.com/wsrh8888/beaver-server-backend/core/coreredis"
+	versionPkg "github.com/wsrh8888/beaver-server-backend/core/version"
 	aicli "github.com/wsrh8888/beaver-server-backend/remote/ai"
+	circlecli "github.com/wsrh8888/beaver-server-backend/remote/circle"
+	doccli "github.com/wsrh8888/beaver-server-backend/remote/doc"
+	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"
+	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	"github.com/wsrh8888/beaver-server-backend/remote/server"
 
 	"github.com/go-redis/redis"
@@ -54,23 +54,35 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	mysqlDb := coregorm.InitGorm(c.Mysql.DataSource)
 	client := coreredis.InitRedis(c.Redis.Addr, c.Redis.Password, c.Redis.Db)
 
-	// 出站 S2S：Load 灌域名，各 remote 包 Init 只灌凭据。
+	// 出站 S2S：Load 解析层级注册表并灌各域地址，remote 包 Init 只灌密钥。
 	// logic 直接用包级函数（server.UserListInfo / ai.CreateAgent），svc 不持有任何客户端。
-	// fail-closed：A 主体唯一入口没配就别启动，避免运行时把请求打到空地址。
-	if c.RemoteProxy.Beaver.BaseURL == "" {
-		panic("backend_admin RemoteProxy.Beaver.BaseURL 未配置（A 主体 gateway_api 唯一入口）")
+	commonconfig.Load(c.RemoteProxy)
+
+	// fail-closed：backend 用到 A 主体全部六域，解析后地址缺一就别启动。
+	// 在 Load 之后校验：出站地址由 Load 从 RemoteProxy 显式配置灌入。
+	beaverAddrs := []struct{ name, addr string }{
+		{"Account", commonconfig.BeaverAccountUrl},
+		{"Relation", commonconfig.BeaverRelationUrl},
+		{"Message", commonconfig.BeaverMessageUrl},
+		{"Asset", commonconfig.BeaverAssetUrl},
+		{"Notification", commonconfig.BeaverNotificationUrl},
+		{"Platform", commonconfig.BeaverPlatformUrl},
+	}
+	for _, it := range beaverAddrs {
+		if it.addr == "" {
+			panic("backend_admin RemoteProxy.Beaver.Services." + it.name + " 未配置或未发现（A 主体该域 api 地址）")
+		}
 	}
 
-	commonconfig.Load(c.RemoteProxy)
-	server.Init(c.Name, c.RemoteProxy.Beaver.ClientSecret)
-	aicli.Init(c.Name, c.RemoteProxy.Ai.ClientSecret)
+	server.Init(c.Name, commonconfig.TeamSecret("beaver"))
+	aicli.Init(c.Name, commonconfig.TeamSecret("ai"))
 
-	// 装配跨仓对端的 S2S 出站客户端（域名与凭据来自本服务 yaml 的 RemoteProxy 段）：
+	// 装配跨仓对端的 S2S 出站客户端（密钥来自本服务 yaml 的 RemoteProxy 团队子键）：
 	// open=开放平台，moment=圈子动态，circle=圈子，doc=在线文档。
-	opencli.Init(c.Name, c.RemoteProxy.Open.ClientSecret)
-	momentcli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
-	circlecli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
-	doccli.Init(c.Name, c.RemoteProxy.Doc.ClientSecret)
+	opencli.Init(c.Name, commonconfig.TeamSecret("open"))
+	momentcli.Init(c.Name, commonconfig.TeamSecret("social"))
+	circlecli.Init(c.Name, commonconfig.TeamSecret("social"))
+	doccli.Init(c.Name, commonconfig.TeamSecret("doc"))
 
 	return &ServiceContext{
 		Config:     c,

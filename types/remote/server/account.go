@@ -65,7 +65,7 @@ type ListUsersReq struct {
 	Source   int32  `json:"source,omitempty"`
 	UserID   string `json:"userId,omitempty"`
 	Keyword  string `json:"keyword,omitempty"`
-	UserType int32  `json:"userType,omitempty"`
+	UserType int32  `json:"userType"`
 }
 
 type ListUsersRes struct {

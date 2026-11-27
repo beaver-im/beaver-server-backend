@@ -67,21 +67,32 @@ Qiniu:
   Bucket: your_qiniu_bucket_name
   Domain: 'your_qiniu_domain'
   ExpireTime: 3600 # 签名URL有效期, 单位：秒
-# RemoteProxy 是唯一的出站注册表：Beaver = A 主体 beaver-server 整体（唯一入口 gateway_api），
-# 其它团队各是独立的产品整体、并列登记；禁止把 A 主体按域拆成多个 BaseURL。
+# RemoteProxy 出站注册表：团队名直接作为子键，团队下是密钥 + 服务地址表。
+# 服务地址一律写成 http(s):// 内网直连地址（如 http://127.0.0.1:20100），不走服务发现。
+# 加服务只改这里，不改代码。密钥挂在团队级，绝不写进 etcd。
 RemoteProxy:
-  Beaver:
-    BaseURL: http://127.0.0.1:20800
+  beaver:
     ClientSecret: beaver-s2s-core-backend-4014803bd8424192ba406a7b2e2fa84b
-  Social:
-    BaseURL: http://127.0.0.1:22100
+    Services:
+      account: http://127.0.0.1:20100
+      relation: http://127.0.0.1:20200
+      message: http://127.0.0.1:20300
+      asset: http://127.0.0.1:20600
+      notification: http://127.0.0.1:21000
+      platform: http://127.0.0.1:21600
+  social:
     ClientSecret: beaver-s2s-social-backend-2f6a9c3d8e1b4705a9c2e7d3f6b85140
-  Doc:
-    BaseURL: http://127.0.0.1:22400
+    Services:
+      social: http://127.0.0.1:22100
+  doc:
     ClientSecret: beaver-s2s-doc-backend-6b3e8d1a4f7c2059b6e3a1d8c4f92057
-  Open:
-    BaseURL: http://127.0.0.1:21900
+    Services:
+      office: http://127.0.0.1:22400
+  open:
     ClientSecret: beaver-s2s-open-backend-5e8b2a1f7c9d4e63a0b5f2d8c7e91364
-  Ai:
-    BaseURL: http://127.0.0.1:22300
+    Services:
+      open: http://127.0.0.1:21900
+  ai:
     ClientSecret: beaver-s2s-ai-backend-3d9f6a2c8b1e5074d3a9f6c2b8e17405
+    Services:
+      agent: http://127.0.0.1:22300

@@ -31,7 +31,7 @@ type Config struct {
 	rest.RestConf
 	Domain string // 对外访问域名（用于生成本地文件完整 URL）
 	Etcd   string
-	Mysql struct {
+	Mysql  struct {
 		DataSource string
 	}
 	Redis struct {
@@ -46,10 +46,10 @@ type Config struct {
 		BlackList []string
 		MaxSize   map[string]float64 // 文件大小限制
 	}
-	// RemoteProxy 唯一出站注册表：Beaver 是 A 主体 gateway_api 唯一入口，其余为其它团队。
-	// 队内多进程、etcd、各业务端口都不在此登记；remote/server 只基于 BeaverUrl 拼 /api/... 路径。
+	// RemoteProxy 唯一出站注册表：Beaver 是 A 主体各域内网直连，其余为其它团队。
+	// 队内多进程、etcd 不在此登记；remote/server 按域直连地址拼 /beaver/api/... 路径。
 	RemoteProxy commonconfig.RemoteProxy `json:",optional"`
-	Auth    struct {
+	Auth        struct {
 		AccessSecret string
 		AccessExpire int
 	}

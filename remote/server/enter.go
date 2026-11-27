@@ -19,16 +19,16 @@
  * beaver-server-header-v1
  */
 
-// Package server 本仓 → Beaver（RemoteProxy.Beaver：A 主体 beaver-server 整体，唯一入口 gateway_api）的 S2S 出站客户端。
+// Package server 本仓 → Beaver（RemoteProxy.Beaver：A 主体 beaver-server 各域内网直连）的 S2S 出站客户端。
 //
-// 团队之间不互通：本仓不直连 Beaver 内部的 etcd、不 import 它的 pb，统一走
-// RemoteProxy.Beaver 登记的 gateway_api 六段 /beaver/api/{service}/machine/v1/{action} 契约（client_credentials 换票 + Bearer），不经过任何编排门面。
+// 团队之间不互通：本仓不直连 Beaver 内部的 etcd、不 import 它的 pb，按其六段 /beaver/api/{service}/{group}/v1/{action} 正常契约
+// （client_credentials 换票 + Bearer 机器票），分域直连业务面 api（不经网关），业务面 JwtS2s 直接验票。
 //
 // 结构对齐 beaver-server/remote/<模块>：
 //   - enter.go         装配凭据（Init），持有本包唯一的 Client（token 缓存挂在这里）
 //   - remote.go        秘钥签发与发包的 plumbing（Post / Get / Delete）
-//   - token.go         auth 秘钥签发（POST /beaver/api/account/auth_public/v1/issue，经网关转 account）
-//   - capabilities.go  按 Beaver 业务模块分组的业务函数
+//   - token.go         auth 秘钥签发（POST /beaver/api/account/auth_public/v1/issue，直连 account_api）
+//   - capabilities.go  按 Beaver 业务模块分组的业务函数，各函数按域选直连地址
 //
 // 业务侧直接调包级函数（server.UserListInfo(ctx, nil, req)），不持有 Client、不经 svc 转发。
 // 契约在 types/remote/server：本仓按实际消费的字段自持，不引用 Beaver 内部类型。
@@ -43,7 +43,7 @@ import (
 var client *Client
 
 // Init 装配出站凭据（RemoteProxy.Beaver 里本团队的一套 client_credentials）。
-// 只在该服务装配依赖时调用一次；对端域名由 commonconfig.Load 从 RemoteProxy.Beaver 灌进 BeaverUrl。
+// 只在该服务装配依赖时调用一次；各域地址由 commonconfig.Load 从 RemoteProxy.Beaver 灌进 Beaver*Url。
 func Init(clientID, clientSecret string) {
 	client = &Client{clientID: clientID, clientSecret: clientSecret}
 }
