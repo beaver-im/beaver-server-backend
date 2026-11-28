@@ -1,6 +1,6 @@
-# 🦫 Beaver Server Backend — 海狸 IM 后台管理服务
+# Beaver Server Backend — 海狸 IM 后台管理服务
 
-> 开发与 AI 协作请先读 **[中文工程手册](docs/README.md)** 与 **[AGENTS.md](AGENTS.md)**：`.api` 是 HTTP 契约事实源，先改 `app/backend_admin/api/*.api`，再用本仓 `template/` 生成 handler/routes/types。
+> 开发与 AI 协作请先读 [中文工程手册](docs/README.md) 与 [AGENTS.md](AGENTS.md)：`.api` 是 HTTP 契约事实源，先改 `app/backend_admin/api/*.api`，再用本仓 `template/` 生成 handler/routes/types。
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
@@ -8,9 +8,9 @@
 [![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
 [![QQ群](https://img.shields.io/badge/QQ群-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
 
-> **海狸 IM 后台管理独立仓** — 基于 Go-Zero 的管理面服务（`backend_admin`），为管理端（`beaver-manager`）提供平台治理、用户/群组/内容审计、版本发布、工作台与可观测性聚合查询能力。
->
-> **独立可选增值服务**：本仓属于 `beaver-server-package` 下的可选扩展服务；核心仓 [beaver-server](https://github.com/beaver-im/beaver-server) 自身即可形成完整 IM 闭环，**未部署本服务时核心 IM 客户端聊天与基础能力仍可正常使用**。
+基于 Go-Zero 的管理面服务（`backend_admin`），为管理端（`beaver-manager`）提供平台治理、用户/群组/内容审计、版本发布、工作台与可观测性聚合查询能力。
+
+独立可选增值服务：本仓属于 `beaver-server-package` 下的可选扩展服务；核心仓 [beaver-server](https://github.com/beaver-im/beaver-server) 自身即可形成完整 IM 闭环，未部署本服务时核心 IM 客户端聊天与基础能力仍可正常使用。
 
 **当前版本：[3.0.4](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 为准）
 
@@ -18,15 +18,15 @@
 
 ---
 
-## ✨ 核心能力
+## 核心能力
 
-- 🔐 **管理端认证** — 管理员登录与令牌认证（`auth_public`），受保护接口经网关与 `JwtS2s` 机器票校验身份
-- 👥 **用户与社交治理** — 用户、好友、群组、聊天记录、圈子与动态的管理与审核
-- 🛡️ **内容审核与反馈** — 内容风控（`moderation`）、用户反馈处理、系统监控与运营管理（`overview` / `monitor` / `operations`）
-- 🤖 **AI 与开放平台管理** — 跨仓编排 `agent`、`digital`、`knowledge`、`knowledge_source`、`open` 等管理端能力
-- 📁 **资源、版本与日志** — 通用文件上传凭证、表情包管理、客户端版本更新发布、系统配置、工作台及独立日志仓查询
+- **管理端认证**：管理员登录与令牌认证（`auth_public`），受保护接口经网关与 `JwtS2s` 机器票校验身份
+- **用户与社交治理**：用户、好友、群组、聊天记录、圈子与动态的管理与审核
+- **内容审核与反馈**：内容风控（`moderation`）、用户反馈处理、系统监控与运营管理（`overview` / `monitor` / `operations`）
+- **AI 与开放平台管理**：跨仓编排 `agent`、`digital`、`knowledge`、`knowledge_source`、`open` 等管理端能力
+- **资源、版本与日志**：通用文件上传凭证、表情包管理、客户端版本更新发布、系统配置、工作台及独立日志仓查询
 
-## 🛠️ 技术栈
+## 技术栈
 
 | 类别 | 技术 | 说明 |
 |------|------|------|
@@ -36,7 +36,7 @@
 | 跨仓通信 | HTTP S2S（`remote/`） | 调用主仓及 AI / Open / Social / Doc / Observability |
 | 部署 | Docker + Compose | 配置与脚本位于 `deploy/`、`build/` |
 
-## 🏗️ 服务架构与边界
+## 服务架构与边界
 
 | 服务 | 端口 | 数据库 | 路由前缀 | 说明 |
 |------|-----:|--------|----------|------|
@@ -53,7 +53,7 @@ beaver-manager（管理端 Web）
 - **跨仓隔离**：本仓独占 `beaver_backend`，不跨库 SQL/JOIN/事务，跨团队能力统一通过 `remote/` 与 `types/remote/` 走 S2S HTTP。
 - **CORS 统一收口**：CORS 由 `gateway_api` 统一处理，服务侧不重复设置响应头。
 
-## 📁 项目结构
+## 项目结构
 
 ```text
 beaver-server-backend/
@@ -76,7 +76,7 @@ beaver-server-backend/
 └── main.go                    # 独立建库初始化工具：go run main.go -db
 ```
 
-## 🚀 快速开始
+## 快速开始
 
 本仓自包含，无需在同级放置 `beaver-server`：
 
@@ -112,23 +112,23 @@ cd app/backend_admin
 goctl api go -api backend_admin.api -dir . --home ../../template
 ```
 
-## 📚 文档与资源
+## 文档与资源
 
-- 📖 **工程手册**: [docs/README.md](docs/README.md)（架构 / 目录 / 契约 / 数据 / 构建 / 决策记录）
-- 📖 **文档站**: [https://wsrh8888.github.io/beaver-docs/](https://wsrh8888.github.io/beaver-docs/)
-- 📝 [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md)
-- 💬 **QQ 群**: [1013328597](https://qm.qq.com/q/82rbf7QBzO)
+- 工程手册：[docs/README.md](docs/README.md)（架构 / 目录 / 契约 / 数据 / 构建 / 决策记录）
+- 文档站：[https://wsrh8888.github.io/beaver-docs/](https://wsrh8888.github.io/beaver-docs/)
+- [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md)
+- QQ 群：[1013328597](https://qm.qq.com/q/82rbf7QBzO)
 
-## 🔗 相关项目
+## 相关项目
 
 | 类别 | 项目 | 仓库地址 | 说明 |
 |------|------|----------|------|
-| **主仓** | beaver-server | [GitHub](https://github.com/beaver-im/beaver-server) | 后端微服务主仓 |
-| **客户端** | beaver-flutter | [GitHub](https://github.com/beaver-im/beaver-flutter) | 移动端（Flutter） |
+| 主仓 | beaver-server | [GitHub](https://github.com/beaver-im/beaver-server) | 后端微服务主仓 |
+| 客户端 | beaver-flutter | [GitHub](https://github.com/beaver-im/beaver-flutter) | 移动端（Flutter） |
 | | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | 桌面端（Electron） |
 | | beaver-web-manager | [GitHub](https://github.com/beaver-im/beaver-web-manager) | 后台管理系统前端 |
 | | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth 授权登录页 |
-| **服务端子包** | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `backend_admin`（本仓库） |
+| 服务端子包 | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `backend_admin`（本仓库） |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent 服务（Python） |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | 音视频通话服务（LiveKit） |
 | | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | 日志与可观测性服务 |
@@ -136,11 +136,11 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 | | beaver-server-open | [GitHub](https://github.com/beaver-im/beaver-server-open) | 开放平台 / 机器人服务 |
 | | beaver-server-social | [GitHub](https://github.com/beaver-im/beaver-server-social) | 圈子与动态服务 |
 
-## 🤝 贡献指南
+## 贡献指南
 
-欢迎通过 Issue / Pull Request 参与贡献，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎通过 Issue 或 Pull Request 参与贡献，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 📄 开源协议与免责声明
+## 开源协议与免责声明
 
 本项目基于 [MIT](LICENSE) 协议开源，详见 [LICENSE](LICENSE)。
 
@@ -151,6 +151,6 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 商业授权说明：[版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)
 联系：[751135385@qq.com](mailto:751135385@qq.com)
 
-## ⭐ Star 历史
+## Star 历史
 
 [![Star History Chart](https://api.star-history.com/svg?repos=beaver-im/beaver-server-backend&type=Date)](https://star-history.com/#beaver-im/beaver-server-backend&Date)
