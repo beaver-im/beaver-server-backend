@@ -19,28 +19,19 @@
  * beaver-server-header-v1
  */
 
-package handler
+package observability
 
 import (
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/track"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-server-backend/common/response"
+	"context"
 	"net/http"
 
-	"github.com/zeromicro/go-zero/rest/httpx"
+	"github.com/wsrh8888/beaver-server-backend/commonconfig"
+	obstype "github.com/wsrh8888/beaver-server-backend/types/remote/observability"
 )
 
-func QueryLogsHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.QueryLogsReq
-		if err := httpx.Parse(r, &req); err != nil {
-			response.Response(r, w, nil, err)
-			return
-		}
-
-		l := logic.NewQueryLogsLogic(r.Context(), svcCtx)
-		resp, err := l.QueryLogs(&req)
-		response.Response(r, w, resp, err)
-	}
+// QueryLogs 后台查询日志（beaver-logs 单索引，source 可选过滤 server/client）：
+// 直连独立仓机器面，不打 A 主体 platform_rpc。
+func QueryLogs(ctx context.Context, header http.Header, in *obstype.QueryLogsReq) (*obstype.QueryLogsRes, error) {
+	return Post[obstype.QueryLogsRes](ctx, commonconfig.ObservabilityUrl+
+		"/beaver-observability/api/observability/log/v1/query_logs", header, in)
 }

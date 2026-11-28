@@ -29,39 +29,41 @@ import (
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	server "github.com/wsrh8888/beaver-server-backend/remote/server"
-	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
+	observability "github.com/wsrh8888/beaver-server-backend/remote/observability"
+	obstype "github.com/wsrh8888/beaver-server-backend/types/remote/observability"
 )
 
 type QueryLogsLogic struct {
-	logger *beaverlog.Logger
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
+	logger *beaverlog.Logger
 }
 
+// 查询日志
 func NewQueryLogsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *QueryLogsLogic {
 	return &QueryLogsLogic{
-		logger: beaverlog.New("query_logs", ctx),
 		ctx:    ctx,
 		svcCtx: svcCtx,
+		logger: beaverlog.New("QueryLogs", ctx),
 	}
 }
 
+// QueryLogs 查询日志（beaver-logs 单索引，source 可选过滤 server/client）。
+// 后台不直连 OpenSearch，统一走可观测性仓的机器面；日志的采集、写入与索引由该仓负责。
 func (l *QueryLogsLogic) QueryLogs(req *types.QueryLogsReq) (resp *types.QueryLogsRes, err error) {
-	rpcRes, err := server.AdminQueryLogs(l.ctx, nil, &servertype.AdminQueryLogsReq{
-		BucketID:   req.BucketID,
-		Level:      req.Level,
-		StartTime:  req.StartTime,
-		EndTime:    req.EndTime,
-		Keyword:    req.Keyword,
-		UserFilter: req.UserFilter,
-		Page:       int32(req.Page),
-		PageSize:   int32(req.PageSize),
+	rpcRes, err := observability.QueryLogs(l.ctx, nil, &obstype.QueryLogsReq{
+		Source:    req.Source,
+		Level:     req.Level,
+		StartTime: req.StartTime,
+		EndTime:   req.EndTime,
+		Keyword:   req.Keyword,
+		Page:      int32(req.Page),
+		PageSize:  int32(req.PageSize),
 	})
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "查询日志失败",
-			Data: map[string]interface{}{"err": err.Error()},
+			Data: map[string]interface{}{"source": req.Source, "err": err.Error()},
 		})
 		return nil, err
 	}
@@ -69,9 +71,20 @@ func (l *QueryLogsLogic) QueryLogs(req *types.QueryLogsReq) (resp *types.QueryLo
 	logs := make([]types.QueryLogsItem, 0, len(rpcRes.Logs))
 	for _, item := range rpcRes.Logs {
 		logs = append(logs, types.QueryLogsItem{
-			Id:        uint(item.ID),
-			Timestamp: item.Timestamp,
-			Data:      item.Data,
+			Level:       item.Level,
+			Message:     item.Message,
+			Source:      item.Source,
+			Module:      item.Module,
+			Scene:       item.Scene,
+			Caller:      item.Caller,
+			TraceID:     item.TraceID,
+			UserID:      item.UserID,
+			DeviceID:    item.DeviceID,
+			Platform:    item.Platform,
+			ProjectName: item.ProjectName,
+			Version:     item.Version,
+			Timestamp:   item.Timestamp,
+			CreatedAt:   item.CreatedAt,
 		})
 	}
 

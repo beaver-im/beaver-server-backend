@@ -10,6 +10,7 @@ import "api/friend.api"
 import "api/group.api"
 import "api/knowledge.api"
 import "api/knowledge_source.api"
+import "api/log.api"
 import "api/moderation.api"
 import "api/monitor.api"
 import "api/operations.api"
@@ -17,9 +18,8 @@ import "api/moment.api"
 import "api/open.api"
 import "api/overview.api"
 import "api/system.api"
-import "api/track.api"
 import "api/update.api"
 import "api/user.api"
 import "api/workbench.api"
 
-// goctl api go -api backend_admin.api -dir . --home ../../../template
+// goctl api go -api backend_admin.api -dir . --home ../../template

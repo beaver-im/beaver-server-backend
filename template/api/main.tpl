@@ -3,8 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
-	"beaver/common/etcd"
-	"beaver/common/middleware"
+	"github.com/wsrh8888/beaver-server-backend/common/etcd"
 	{{.importPackages}}
 )
 

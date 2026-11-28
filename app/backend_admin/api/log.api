@@ -1,0 +1,53 @@
+syntax = "v1"
+
+// 日志查询。数据源是独立仓 beaver-server-observability 的 beaver-logs 单索引：
+//   source=server         → Vector 采集容器 stdout 的服务端运行日志
+//   source=main / render  → 桌面客户端（主进程 / 渲染进程）经 log_public 上报
+//   source=flutter        → 移动端经 log_public 上报
+//   source 留空            → 全部来源
+// source 是上报方自报的值，后台不枚举白名单，新增端不需要改契约。
+// 同桶的意义是能按 traceId / user_id 把两端日志串起来排查；后台只做契约与字段裁剪。
+// 只有日志检索，没有统计聚合——统计能力已整体删除。
+
+// 查询日志
+type (
+	QueryLogsReq {
+		Source    string `form:"source,optional"`      // 来源过滤（server/main/render/flutter…），空=全部
+		Level     string `form:"level,optional"`       // 日志级别(可选)
+		StartTime int64  `form:"startTime"`            // 开始时间戳(毫秒)
+		EndTime   int64  `form:"endTime"`              // 结束时间戳(毫秒)
+		Keyword   string `form:"keyword,optional"`     // 关键词(可选)
+		Page      int    `form:"page,default=1"`       // 页码
+		PageSize  int    `form:"pageSize,default=20"`  // 每页大小
+	}
+	QueryLogsItem {
+		Level       string `json:"level"`       // 日志级别
+		Message     string `json:"message"`     // 日志内容
+		Source      string `json:"source"`      // 上报方自报来源（server/main/render/flutter…）
+		Module      string `json:"module"`      // 服务名（服务端）/ 业务模块（客户端）
+		Scene       string `json:"scene"`       // 服务端子模块
+		Caller      string `json:"caller"`      // 服务端打印位置（file:line）
+		TraceID     string `json:"traceId"`     // 链路 ID
+		UserID      string `json:"userId"`      // 用户 ID
+		DeviceID    string `json:"deviceId"`    // 设备 ID
+		Platform    string `json:"platform"`    // 客户端平台
+		ProjectName string `json:"projectName"` // 项目名
+		Version     string `json:"version"`     // 版本
+		Timestamp   int64  `json:"timestamp"`   // 时间戳(毫秒)
+		CreatedAt   string `json:"createdAt"`   // 采集时间(RFC3339)
+	}
+	QueryLogsRes {
+		Total int64           `json:"total"` // 总数
+		Logs  []QueryLogsItem `json:"logs"`  // 日志条目
+	}
+)
+
+@server (
+	group: log
+	middleware: JwtS2s
+)
+service backend {
+	@doc "查询日志"
+	@handler queryLogs
+	get /beaver-admin/api/backend/log/v1/query_logs (QueryLogsReq) returns (QueryLogsRes)
+}

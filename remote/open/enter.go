@@ -21,9 +21,9 @@
 
 // Package open A 主体对开放接口服务（beaver-open）的 S2S 出站客户端。
 //
-// 跨仓不允许 etcd gRPC 直连（团队铁律），统一走对方网关 /beaver-open/api/open/machine/v1/*（client_credentials
-// 换票 + Bearer）。Req/Res 放到 types/remote/open（由 open_rpc proto 生成后整体迁入），
-// 本包不依赖 beaver-open 模块。
+// 跨仓不允许 etcd gRPC 直连（团队铁律），直连 open_api 业务面：换票走公开面 auth_public/v1/token，
+// 平台侧业务走 auth/bot/digital/oauth 各 v1 端点（client_credentials 换票 + Bearer）。
+// Req/Res 放到 types/remote/open，本包不依赖 beaver-open 模块。
 //
 // 结构对齐 remote/circle：Init 灌入凭据并把域名写入 commonconfig.OpenUrl；业务侧直接调包函数
 // open.GetDigitalByUserID(...) / open.ExchangeToken(...)。

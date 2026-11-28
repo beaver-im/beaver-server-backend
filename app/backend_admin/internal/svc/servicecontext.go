@@ -33,6 +33,7 @@ import (
 	circlecli "github.com/wsrh8888/beaver-server-backend/remote/circle"
 	doccli "github.com/wsrh8888/beaver-server-backend/remote/doc"
 	momentcli "github.com/wsrh8888/beaver-server-backend/remote/moment"
+	observabilitycli "github.com/wsrh8888/beaver-server-backend/remote/observability"
 	opencli "github.com/wsrh8888/beaver-server-backend/remote/open"
 	"github.com/wsrh8888/beaver-server-backend/remote/server"
 
@@ -83,6 +84,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	momentcli.Init(c.Name, commonconfig.TeamSecret("social"))
 	circlecli.Init(c.Name, commonconfig.TeamSecret("social"))
 	doccli.Init(c.Name, commonconfig.TeamSecret("doc"))
+	observabilitycli.Init(c.Name, commonconfig.TeamSecret("observability"))
 
 	return &ServiceContext{
 		Config:     c,

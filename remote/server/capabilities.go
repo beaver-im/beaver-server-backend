@@ -121,10 +121,6 @@ func UserCreate(ctx context.Context, header http.Header, in *servertype.UserCrea
 	return Post[servertype.UserCreateRes](ctx, commonconfig.BeaverAccountUrl+"/beaver/api/account/user/v1/create", header, in)
 }
 
-func AdminQueryLogs(ctx context.Context, header http.Header, in *servertype.AdminQueryLogsReq) (*servertype.AdminQueryLogsRes, error) {
-	return Post[servertype.AdminQueryLogsRes](ctx, commonconfig.BeaverPlatformUrl+"/beaver/api/platform/admin/v1/admin_query_logs", header, in)
-}
-
 func BatchDeleteFiles(ctx context.Context, header http.Header, in *servertype.BatchDeleteFilesReq) (*servertype.BatchDeleteFilesRes, error) {
 	return Post[servertype.BatchDeleteFilesRes](ctx, commonconfig.BeaverAssetUrl+"/beaver/api/asset/file/v1/batch_delete", header, in)
 }

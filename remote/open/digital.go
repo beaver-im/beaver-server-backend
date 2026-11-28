@@ -31,10 +31,10 @@ import (
 
 // GetDigitalByUserID 按用户 ID 取数字身份。
 func GetDigitalByUserID(ctx context.Context, header http.Header, body *opentype.GetDigitalByUserIDReq) (*opentype.GetDigitalByUserIDRes, error) {
-	return Post[opentype.GetDigitalByUserIDRes](ctx, commonconfig.OpenUrl+"/beaver-open/api/open/machine/v1/get_digital_by_user_id", header, body)
+	return Post[opentype.GetDigitalByUserIDRes](ctx, commonconfig.OpenUrl+"/beaver-open/api/open/digital/v1/digital_platform_by_user_id", header, body)
 }
 
 // GetDigitalConfig 取数字伙伴的渠道身份与 agent_id 绑定（编排配置去 AI 侧取）。
 func GetDigitalConfig(ctx context.Context, header http.Header, body *opentype.GetDigitalConfigReq) (*opentype.GetDigitalConfigRes, error) {
-	return Post[opentype.GetDigitalConfigRes](ctx, commonconfig.OpenUrl+"/beaver-open/api/open/machine/v1/get_digital_config", header, body)
+	return Post[opentype.GetDigitalConfigRes](ctx, commonconfig.OpenUrl+"/beaver-open/api/open/digital/v1/digital_platform_config_get", header, body)
 }

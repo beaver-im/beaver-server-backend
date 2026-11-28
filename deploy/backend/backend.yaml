@@ -96,3 +96,7 @@ RemoteProxy:
     ClientSecret: beaver-s2s-ai-backend-3d9f6a2c8b1e5074d3a9f6c2b8e17405
     Services:
       agent: http://127.0.0.1:22300
+  observability:
+    ClientSecret: beaver-s2s-observability-backend-2ec6df8d7b2bd5e8e88111ed9fe25c56
+    Services:
+      observability: http://127.0.0.1:22800

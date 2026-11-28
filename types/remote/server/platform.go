@@ -25,32 +25,6 @@
 // 不依赖 protobuf 运行时（无 protoimpl / protoreflect / state）。
 package server
 
-type AdminLogItem struct {
-	ID         uint64 `json:"id,omitempty"`
-	Level      string `json:"level,omitempty"`
-	Data       string `json:"data,omitempty"`
-	BucketID   string `json:"bucketId,omitempty"`
-	BucketName string `json:"bucketName,omitempty"`
-	Timestamp  int64  `json:"timestamp,omitempty"`
-	CreatedAt  string `json:"createdAt,omitempty"`
-}
-
-type AdminQueryLogsReq struct {
-	BucketID   string `json:"bucketId,omitempty"`
-	Level      string `json:"level,omitempty"`
-	StartTime  int64  `json:"startTime,omitempty"`
-	EndTime    int64  `json:"endTime,omitempty"`
-	Keyword    string `json:"keyword,omitempty"`
-	UserFilter string `json:"userFilter,omitempty"`
-	Page       int32  `json:"page,omitempty"`
-	PageSize   int32  `json:"pageSize,omitempty"`
-}
-
-type AdminQueryLogsRes struct {
-	Total int64           `json:"total,omitempty"`
-	Logs  []*AdminLogItem `json:"logs,omitempty"`
-}
-
 type AppItem struct {
 	ID          uint64 `json:"id,omitempty"`
 	AppID       string `json:"appId,omitempty"`
