@@ -126,8 +126,8 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 | **主仓** | beaver-server | [GitHub](https://github.com/beaver-im/beaver-server) | 后端微服务主仓 |
 | **客户端** | beaver-flutter | [GitHub](https://github.com/beaver-im/beaver-flutter) | 移动端（Flutter） |
 | | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | 桌面端（Electron） |
-| | beaver-manager | [GitHub](https://github.com/beaver-im/beaver-manager) | 后台管理系统前端 |
-| | beaver-oauth | [GitHub](https://github.com/beaver-im/beaver-oauth) | OAuth 授权登录页 |
+| | beaver-web-manager | [GitHub](https://github.com/beaver-im/beaver-web-manager) | 后台管理系统前端 |
+| | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth 授权登录页 |
 | **服务端子包** | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `backend_admin`（本仓库） |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent 服务（Python） |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | 音视频通话服务（LiveKit） |
