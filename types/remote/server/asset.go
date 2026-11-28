@@ -122,11 +122,13 @@ type GetFileDetailRes struct {
 	UpdatedAt    string `json:"updatedAt,omitempty"`
 }
 
-type GetQiniuUploadTokenReq struct{}
+type GetUploadTokenApiReq struct {
+	UserID string `json:"userId"`
+}
 
-type GetQiniuUploadTokenRes struct {
-	UploadToken string `json:"uploadToken,omitempty"`
-	ExpiresIn   int64  `json:"expiresIn,omitempty"`
+type GetUploadTokenApiRes struct {
+	UploadToken string `json:"uploadToken"`
+	ExpiresIn   int64  `json:"expiresIn"`
 }
 
 type ListEmojiCollectsReq struct {

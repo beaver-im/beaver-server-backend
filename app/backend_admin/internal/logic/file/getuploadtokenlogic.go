@@ -23,51 +23,46 @@ package logic
 
 import (
 	"context"
-
-	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
-	"github.com/wsrh8888/beaver-server-backend/utils/beaverlog/model"
+	"errors"
+	"strings"
 
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
 	server "github.com/wsrh8888/beaver-server-backend/remote/server"
 	servertype "github.com/wsrh8888/beaver-server-backend/types/remote/server"
+	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
+	"github.com/wsrh8888/beaver-server-backend/utils/beaverlog/model"
 )
 
-type GetQiniuUploadTokenLogic struct {
-	logger *beaverlog.Logger
+type GetUploadTokenLogic struct {
 	ctx    context.Context
 	svcCtx *svc.ServiceContext
+	logger *beaverlog.Logger
 }
 
-// 获取七牛云上传token
-func NewGetQiniuUploadTokenLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetQiniuUploadTokenLogic {
-	return &GetQiniuUploadTokenLogic{
-		logger: beaverlog.New("get_qiniu_upload_token", ctx),
+// 获取文件上传 token
+func NewGetUploadTokenLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUploadTokenLogic {
+	return &GetUploadTokenLogic{
 		ctx:    ctx,
 		svcCtx: svcCtx,
+		logger: beaverlog.New("get_upload_token", ctx),
 	}
 }
 
-func (l *GetQiniuUploadTokenLogic) GetQiniuUploadToken(req *types.GetQiniuUploadTokenReq) (resp *types.GetQiniuUploadTokenRes, err error) {
-	// 调用fileRpc服务获取七牛云上传token
-	rpcResp, err := server.GetQiniuUploadToken(l.ctx, nil, &servertype.GetQiniuUploadTokenReq{})
+func (l *GetUploadTokenLogic) GetUploadToken(req *types.GetUploadTokenReq) (*types.GetUploadTokenRes, error) {
+	if strings.TrimSpace(req.AdminID) == "" {
+		return nil, errors.New("缺少管理员身份")
+	}
+
+	assetResp, err := server.GetUploadTokenApi(l.ctx, nil, &servertype.GetUploadTokenApiReq{UserID: req.AdminID})
 	if err != nil {
-		l.logger.Error(model.LogMsg{
-			Text: "调用 fileRpc 获取七牛云 token 失败",
-			Data: map[string]interface{}{"err": err.Error()},
-		})
+		l.logger.Error(model.LogMsg{Text: "调用 asset 获取上传 token 失败", Data: map[string]interface{}{"err": err.Error()}})
 		return nil, err
 	}
-
-	// 转换为HTTP响应格式
-	resp = &types.GetQiniuUploadTokenRes{
-		UploadToken: rpcResp.UploadToken,
-		ExpiresIn:   rpcResp.ExpiresIn,
+	if assetResp == nil || strings.TrimSpace(assetResp.UploadToken) == "" {
+		return nil, errors.New("asset 未返回上传 token")
 	}
 
-	l.logger.Info(model.LogMsg{
-		Text: "成功获取七牛云上传token",
-		Data: map[string]interface{}{"expiresIn": resp.ExpiresIn},
-	})
-	return resp, nil
+	l.logger.Info(model.LogMsg{Text: "获取文件上传 token 成功", Data: map[string]interface{}{"expiresIn": assetResp.ExpiresIn}})
+	return &types.GetUploadTokenRes{UploadToken: assetResp.UploadToken, ExpiresIn: assetResp.ExpiresIn}, nil
 }

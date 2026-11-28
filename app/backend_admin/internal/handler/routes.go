@@ -533,28 +533,16 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 					Handler: file.PreviewHandler(serverCtx),
 				},
 				{
-					// 获取七牛云上传token
-					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/backend/file/v1/qiniu_token",
-					Handler: file.GetQiniuUploadTokenHandler(serverCtx),
-				},
-				{
 					// 保存文件信息到数据库
 					Method:  http.MethodPost,
 					Path:    "/beaver-admin/api/backend/file/v1/save",
 					Handler: file.SaveFileHandler(serverCtx),
 				},
 				{
-					// 文件上传本地
+					// 获取文件上传 token
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/backend/file/v1/upload_local",
-					Handler: file.FileUploadLocalHandler(serverCtx),
-				},
-				{
-					// 文件上传七牛云
-					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/backend/file/v1/upload_qiniu",
-					Handler: file.FileUploadQiniuHandler(serverCtx),
+					Path:    "/beaver-admin/api/backend/file/v1/upload_token",
+					Handler: file.GetUploadTokenHandler(serverCtx),
 				},
 			}...,
 		),

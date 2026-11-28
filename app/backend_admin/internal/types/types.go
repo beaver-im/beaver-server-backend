@@ -858,25 +858,6 @@ type ExecuteUserControlReq struct {
 type ExecuteUserControlRes struct {
 }
 
-type FileUploadLocalReq struct {
-	Source string `form:"source"` // 文件来源：qiniu 或 local
-}
-
-type FileUploadLocalRes struct {
-	FileURL      string `json:"fileUrl"`
-	OriginalName string `json:"originalName"`
-}
-
-type FileUploadQiniuReq struct {
-	AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
-	Source  string `form:"source,optional"`   // 文件来源：qiniu 或 local
-}
-
-type FileUploadQiniuRes struct {
-	FileURL      string `json:"fileUrl"`
-	OriginalName string `json:"originalName"`
-}
-
 type GetAdminUserListReq struct {
 	Page     int    `form:"page,default=1"`
 	PageSize int    `form:"pageSize,default=20"`
@@ -1934,14 +1915,6 @@ type GetOperationLogListRes struct {
 	Total int64              `json:"total"`
 }
 
-type GetQiniuUploadTokenReq struct {
-}
-
-type GetQiniuUploadTokenRes struct {
-	UploadToken string `json:"uploadToken"` // 上传token
-	ExpiresIn   int64  `json:"expiresIn"`   // token过期时间 (秒)
-}
-
 type GetReleasePoliciesReq struct {
 	AppID string `form:"appId"`
 }
@@ -1960,6 +1933,15 @@ type GetSensitiveWordListReq struct {
 type GetSensitiveWordListRes struct {
 	List  []SensitiveWordInfo `json:"list"`
 	Total int64               `json:"total"`
+}
+
+type GetUploadTokenReq struct {
+	AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+}
+
+type GetUploadTokenRes struct {
+	UploadToken string `json:"uploadToken"` // 上传token
+	ExpiresIn   int64  `json:"expiresIn"`   // token过期时间 (秒)
 }
 
 type GetUserDetailReq struct {

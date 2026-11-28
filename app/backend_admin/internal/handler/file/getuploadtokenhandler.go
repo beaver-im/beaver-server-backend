@@ -19,34 +19,28 @@
  * beaver-server-header-v1
  */
 
-package logic
+package handler
 
 import (
-	"context"
-
-	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
-
+	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/logic/file"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	"github.com/wsrh8888/beaver-server-backend/common/response"
+	"net/http"
+
+	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-type FileUploadLocalLogic struct {
-	logger *beaverlog.Logger
-	ctx    context.Context
-	svcCtx *svc.ServiceContext
-}
+func GetUploadTokenHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		var req types.GetUploadTokenReq
+		if err := httpx.Parse(r, &req); err != nil {
+			response.Response(r, w, nil, err)
+			return
+		}
 
-// 文件上传本地
-func NewFileUploadLocalLogic(ctx context.Context, svcCtx *svc.ServiceContext) *FileUploadLocalLogic {
-	return &FileUploadLocalLogic{
-		logger: beaverlog.New("file_upload_local", ctx),
-		ctx:    ctx,
-		svcCtx: svcCtx,
+		l := logic.NewGetUploadTokenLogic(r.Context(), svcCtx)
+		resp, err := l.GetUploadToken(&req)
+		response.Response(r, w, resp, err)
 	}
-}
-
-func (l *FileUploadLocalLogic) FileUploadLocal(req *types.FileUploadLocalReq) (resp *types.FileUploadLocalRes, err error) {
-	// Logic层主要处理业务逻辑，现在业务逻辑在Handler中处理
-	// 这里返回空的响应，由Handler填充实际数据
-	return &types.FileUploadLocalRes{}, nil
 }
