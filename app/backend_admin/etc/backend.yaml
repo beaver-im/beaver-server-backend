@@ -55,6 +55,10 @@ File:
     apk: 512
 MaxBytes: 1073741824 # 1GB - go-zero HTTP服务器最大请求体大小
 Domain: "http://192.168.3.4:20800" # 对外访问域名，用于生成本地文件完整 URL（与 file_api 网关一致）
+# 第三平面：asset 发给本平台的产品凭据（内网直连换票，非 S2S、不经网关）
+Upload:
+  ClientID: backend_admin
+  ClientSecret: beaver-asset-backend-9e2c5f8a1d6b4073c5f9a2d8b1e60374
 # 本地存储配置
 Local:
   UploadDir: ../../../static # 本地文件上传目录(相对路径，相对于程序运行目录)

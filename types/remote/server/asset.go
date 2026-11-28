@@ -122,15 +122,6 @@ type GetFileDetailRes struct {
 	UpdatedAt    string `json:"updatedAt,omitempty"`
 }
 
-type GetUploadTokenApiReq struct {
-	UserID string `json:"userId"`
-}
-
-type GetUploadTokenApiRes struct {
-	UploadToken string `json:"uploadToken"`
-	ExpiresIn   int64  `json:"expiresIn"`
-}
-
 type ListEmojiCollectsReq struct {
 	Page      int32  `json:"page,omitempty"`
 	PageSize  int32  `json:"pageSize,omitempty"`

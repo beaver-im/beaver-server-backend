@@ -181,10 +181,6 @@ func GetFileDetail(ctx context.Context, header http.Header, in *servertype.GetFi
 	return Post[servertype.GetFileDetailRes](ctx, commonconfig.BeaverAssetUrl+"/beaver/api/asset/file/v1/detail_by_key", header, in)
 }
 
-func GetUploadTokenApi(ctx context.Context, header http.Header, in *servertype.GetUploadTokenApiReq) (*servertype.GetUploadTokenApiRes, error) {
-	return Post[servertype.GetUploadTokenApiRes](ctx, commonconfig.BeaverAssetUrl+"/beaver/api/asset/file/v1/upload_token", header, in)
-}
-
 func GetWorkbenchApp(ctx context.Context, header http.Header, in *servertype.GetWorkbenchAppReq) (*servertype.GetWorkbenchAppRes, error) {
 	return Post[servertype.GetWorkbenchAppRes](ctx, commonconfig.BeaverPlatformUrl+"/beaver/api/platform/admin/v1/get_workbench_app", header, in)
 }

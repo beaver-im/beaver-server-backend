@@ -67,14 +67,14 @@ type (
 	PreviewRes {}
 )
 
-// 获取文件上传 token
+// 代领 asset 第三平面上传能力票（本服务持 Upload 产品秘钥，经网关向 asset 换票）
 type (
 	GetUploadTokenReq {
 		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
 	}
 	GetUploadTokenRes {
-		UploadToken string `json:"uploadToken"` // 上传token
-		ExpiresIn   int64  `json:"expiresIn"`   // token过期时间 (秒)
+		UploadToken string `json:"uploadToken"` // beaver:upload 短时票
+		ExpiresIn   int64  `json:"expiresIn"`   // 有效期（秒）
 	}
 )
 
