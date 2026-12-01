@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/wsrh8888/beaver-server-backend/commonconfig"
-	remotetype "github.com/wsrh8888/beaver-server-backend/types/remote"
-	"github.com/wsrh8888/beaver-server-backend/utils/ajax"
+	"github.com/beaver-im/beaver-server-backend/commonconfig"
+	remotetype "github.com/beaver-im/beaver-server-backend/types/remote"
+	"github.com/beaver-im/beaver-server-backend/utils/ajax"
 )
 
 // GetToken 走 observability_api 自己的机器票端点：lowerCamel JSON + go-zero 信封。

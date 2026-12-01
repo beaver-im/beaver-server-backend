@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-server
- * https://github.com/wsrh8888/beaver-server
+ * https://github.com/beaver-im/beaver-server
  *
  * beaver-server-header-v1
  */
@@ -14,15 +14,15 @@ import (
 	"errors"
 	"strings"
 
-	ai "github.com/wsrh8888/beaver-server-backend/remote/ai"
+	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
 
-	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
-	"github.com/wsrh8888/beaver-server-backend/utils/beaverlog/model"
+	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
+	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_models"
-	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
+	"github.com/beaver-im/beaver-server-backend/app/backend_models"
+	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
 )
 
 type RetrieveKnowledgeSourceLogic struct {

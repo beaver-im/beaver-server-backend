@@ -2,7 +2,7 @@ package handler
 
 import (
 	"net/http"
-	"github.com/wsrh8888/beaver-server-backend/common/response"
+	"github.com/beaver-im/beaver-server-backend/common/response"
 	{{.ImportPackages}}
 
 	{{if .HasRequest}}

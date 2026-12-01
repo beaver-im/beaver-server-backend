@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-server
- * https://github.com/wsrh8888.github.io/beaver-docs/community/license.html
+ * https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-server-header-v1
  */
@@ -13,8 +13,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/wsrh8888/beaver-server-backend/commonconfig"
-	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
+	"github.com/beaver-im/beaver-server-backend/commonconfig"
+	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
 )
 
 // 专家货架：走 AI console 面 *_expert，底层仍是 Agent 表；身份头由调用方透传。

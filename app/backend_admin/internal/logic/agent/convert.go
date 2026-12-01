@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-server
- * https://github.com/wsrh8888.github.io/beaver-docs/community/license.html
+ * https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-server-header-v1
  */
@@ -10,8 +10,8 @@
 package agent
 
 import (
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/wsrh8888/beaver-server-backend/types/remote/ai"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
+	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
 )
 
 // toAITypeConfigDetail 产品 API configDetail → AI 侧 config_detail。

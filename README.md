@@ -32,7 +32,7 @@
 |------|------|------|
 | 语言 / 框架 | Go 1.26.8 + Go-Zero v1.7.4 | 单进程 HTTP 管理面服务 `backend_admin` |
 | 数据存储 | MySQL 8.0（GORM）+ Redis 6.0 | 独占 `beaver_backend` 库与缓存 |
-| 服务发现与鉴权 | ETCD 3.5 + JWT / `JwtS2s` | 网关注入 + 东西向 S2S 机器票 |
+| 服务发现与鉴权 | ETCD 3.5 + JWT / `JwtS2s` | 网关注入 + 东西向 S2S Token |
 | 跨仓通信 | HTTP S2S（`remote/`） | 调用主仓及 AI / Open / Social / Doc / Observability |
 | 部署 | Docker + Compose | 配置与脚本位于 `deploy/`、`build/` |
 
@@ -115,7 +115,7 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 ## 文档与资源
 
 - 工程手册：[docs/README.md](docs/README.md)（架构 / 目录 / 契约 / 数据 / 构建 / 决策记录）
-- 文档站：[https://wsrh8888.github.io/beaver-docs/](https://wsrh8888.github.io/beaver-docs/)
+- 文档站：[https://beaver-im.github.io/beaver-docs/](https://beaver-im.github.io/beaver-docs/)
 - [变更记录](CHANGELOG.md) · [安全策略](SECURITY.md)
 - QQ 群：[1013328597](https://qm.qq.com/q/82rbf7QBzO)
 
@@ -148,7 +148,7 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 - 闭源交付第三方、去掉署名或对外 SaaS 收费运营请采购商业授权
 
 完整免责与署名规范：[LEGAL.md](LEGAL.md)
-商业授权说明：[版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)
+商业授权说明：[版权与商业授权](https://beaver-im.github.io/beaver-docs/community/license.html)
 联系：[751135385@qq.com](mailto:751135385@qq.com)
 
 ## Star 历史
