@@ -3,7 +3,7 @@ package logic
 import (
 	{{.imports}}
 
-	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
+	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 )
 
 // goctl 会把 logx 写进 imports，占位避免未使用导入。

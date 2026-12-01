@@ -6,8 +6,8 @@ package middleware
 import (
 	"net/http"
 
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/config"
-	backendjwt "github.com/wsrh8888/beaver-server-backend/middleware/jwt"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/config"
+	backendjwt "github.com/beaver-im/beaver-server-backend/middleware/jwt"
 	"github.com/zeromicro/go-zero/rest"
 )
 

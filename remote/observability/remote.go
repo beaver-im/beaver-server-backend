@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/wsrh8888/beaver-server-backend/utils/ajax"
+	"github.com/beaver-im/beaver-server-backend/utils/ajax"
 )
 
 const (

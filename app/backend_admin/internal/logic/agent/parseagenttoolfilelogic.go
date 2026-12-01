@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-server
- * https://github.com/wsrh8888/beaver-docs/community/license.html
+ * https://github.com/beaver-im/beaver-docs/community/license.html
  *
  * beaver-server-header-v1
  */
@@ -15,11 +15,11 @@ import (
 	"path"
 	"strings"
 
-	beaverlog "github.com/wsrh8888/beaver-server-backend/utils/beaverlog"
-	"github.com/wsrh8888/beaver-server-backend/utils/beaverlog/model"
+	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
+	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/types"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
 )
 
 // maxSkillFileBytes SKILL.md 大小上限（2MB），一个技能说明不该比这更大。

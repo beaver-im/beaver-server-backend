@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-server
- * https://github.com/wsrh8888/beaver-server
+ * https://github.com/beaver-im/beaver-server
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-server-header-v1
  */
@@ -25,30 +25,30 @@ package handler
 import (
 	"net/http"
 
-	agent "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/agent"
-	auth_public "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/auth_public"
-	chat "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/chat"
-	circle "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/circle"
-	digital "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/digital"
-	emoji "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/emoji"
-	feedback "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/feedback"
-	file "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/file"
-	friend "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/friend"
-	group "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/group"
-	knowledge "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/knowledge"
-	knowledge_source "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/knowledge_source"
-	log "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/log"
-	moderation "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/moderation"
-	moment "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/moment"
-	monitor "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/monitor"
-	open "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/open"
-	operations "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/operations"
-	overview "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/overview"
-	system "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/system"
-	update "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/update"
-	user "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/user"
-	workbench "github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/handler/workbench"
-	"github.com/wsrh8888/beaver-server-backend/app/backend_admin/internal/svc"
+	agent "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/agent"
+	auth_public "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/auth_public"
+	chat "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/chat"
+	circle "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/circle"
+	digital "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/digital"
+	emoji "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/emoji"
+	feedback "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/feedback"
+	file "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/file"
+	friend "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/friend"
+	group "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/group"
+	knowledge "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/knowledge"
+	knowledge_source "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/knowledge_source"
+	log "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/log"
+	moderation "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/moderation"
+	moment "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/moment"
+	monitor "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/monitor"
+	open "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/open"
+	operations "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/operations"
+	overview "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/overview"
+	system "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/system"
+	update "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/update"
+	user "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/user"
+	workbench "github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/handler/workbench"
+	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 
 	"github.com/zeromicro/go-zero/rest"
 )

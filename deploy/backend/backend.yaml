@@ -10,7 +10,7 @@ Timeout: 600000 # 10分钟超时，单位毫秒，文件上传需要更长的处
 Auth:
   AccessSecret: beaver-jwt-admin-b2135d16210e40058bc10319272bb994
   AccessExpire: 3600
-# 入站 S2S 机器票：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
+# 入站 S2S Token：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
 # 北向：JWKS 验网关 ES256 断言（公钥材料，可公开；轮换时 JWKS 可挂多 kid）。
 Assertion:
   Issuer: beaver-gateway

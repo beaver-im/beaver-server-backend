@@ -4,7 +4,7 @@
 
 ## 项目边界
 
-- 本仓是 Go / go-zero 管理面独立仓，模块名 `github.com/wsrh8888/beaver-server-backend`，服务入口为 `app/backend_admin`。
+- 本仓是 Go / go-zero 管理面独立仓，模块名 `github.com/beaver-im/beaver-server-backend`，服务入口为 `app/backend_admin`。
 - `.api` 是 HTTP 契约事实源。先改 `app/backend_admin/api/*.api`，用本仓 `template/` 生成，再写 logic；禁止手写等价 handler/routes/types。
 - 业务前缀为 `/beaver-admin/api/backend/<group>/v1/<action>`。`auth_public` 是登录与 Token 认证公开面，其余已登记 group 挂 `JwtS2s`。
 - 管理端用户票在网关校验；本服务按契约验证注入的机器票。公开面不等于免除业务校验。
