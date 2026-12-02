@@ -1,10 +1,10 @@
 services:
   backend_admin:
-    image: wsrh8888/backend_admin:1.0.0
+    image: wsrh8888/backend_admin:3.0.4
     container_name: backend_admin
     network_mode: "host"
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ./backend.yaml:/etc/backend.yaml:ro
+      - ./backend_admin.yaml:/etc/config.yaml:ro
     restart: "no"
     pull_policy: always
