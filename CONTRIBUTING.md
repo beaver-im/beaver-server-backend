@@ -72,7 +72,7 @@ go test ./...
   cd app/backend_admin
   goctl api go -api backend_admin.api -dir . --home ../../template
   ```
-- **Copyright Header**: Keep the `beaver-server-header-v1` bilingual license header on Go source files.
+- **Copyright Header**: Keep the MIT license header (`SPDX-License-Identifier: MIT`) on Go source files.
 - **Database & Cross-Repo Boundary**: This repo exclusively owns `beaver_backend`. Cross-service calls go through `remote/` + `types/remote/` S2S HTTP APIs (`*Api` naming).
 - **Logging**: Use `utils/beaverlog` (`logger.Info / Warn / Error(model.LogMsg{Text, Data})`), with Chinese `Text` and structured `Data`. Never log tokens, passwords, or raw headers.
 - **Handbook Check**: Run `node scripts/check-knowledge.mjs` whenever modifying `docs/` or `AGENTS.md`.

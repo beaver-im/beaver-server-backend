@@ -4,8 +4,6 @@
  * Project: beaver-server
  * https://github.com/beaver-im/beaver-server
  *
- * beaver-server-header-v1
- *
  * 场景知识源的公共工具：归属校验、索引集合定位、运行时列表回写、在线文档地址解析。
  */
 

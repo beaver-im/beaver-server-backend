@@ -16,8 +16,6 @@
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
- * beaver-server-header-v1
- *
  * 场景知识源：场景智能体侧的一等实体，归某个固定场景（assistant|chat|moment|workbench）所有。
  *
  * 与开放平台的 open_knowledge_source 同构，差别只在归属主体：

@@ -3,8 +3,6 @@
  * SPDX-License-Identifier: MIT
  * Project: beaver-server
  * https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-server-header-v1
  */
 
 package agent
