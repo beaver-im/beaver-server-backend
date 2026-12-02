@@ -60,31 +60,27 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	commonconfig.Load(c.RemoteProxy)
 
 	// fail-closed：backend 用到 A 主体全部六域，解析后地址缺一就别启动。
-	// 在 Load 之后校验：出站地址由 Load 从 RemoteProxy 显式配置灌入。
 	beaverAddrs := []struct{ name, addr string }{
-		{"Account", commonconfig.BeaverAccountUrl},
-		{"Relation", commonconfig.BeaverRelationUrl},
-		{"Message", commonconfig.BeaverMessageUrl},
-		{"Asset", commonconfig.BeaverAssetUrl},
-		{"Notification", commonconfig.BeaverNotificationUrl},
-		{"Platform", commonconfig.BeaverPlatformUrl},
+		{"account", commonconfig.BeaverAccountUrl},
+		{"relation", commonconfig.BeaverRelationUrl},
+		{"message", commonconfig.BeaverMessageUrl},
+		{"asset", commonconfig.BeaverAssetUrl},
+		{"notification", commonconfig.BeaverNotificationUrl},
+		{"platform", commonconfig.BeaverPlatformUrl},
 	}
 	for _, it := range beaverAddrs {
 		if it.addr == "" {
-			panic("backend_admin RemoteProxy.Beaver.Services." + it.name + " 未配置或未发现（A 主体该域 api 地址）")
+			panic("backend_admin RemoteProxy." + it.name + " 未配置或未发现（A 主体该域地址）")
 		}
 	}
 
-	server.Init(c.Name+"_api", commonconfig.TeamSecret("beaver"))
-	aicli.Init(c.Name+"_api", commonconfig.TeamSecret("ai"))
-
-	// 装配跨仓对端的 S2S 出站客户端（密钥来自本服务 yaml 的 RemoteProxy 团队子键）：
-	// open=开放平台，moment=圈子动态，circle=圈子，doc=在线文档。
-	opencli.Init(c.Name+"_api", commonconfig.TeamSecret("open"))
-	momentcli.Init(c.Name+"_api", commonconfig.TeamSecret("social"))
-	circlecli.Init(c.Name+"_api", commonconfig.TeamSecret("social"))
-	doccli.Init(c.Name+"_api", commonconfig.TeamSecret("doc"))
-	observabilitycli.Init(c.Name+"_api", commonconfig.TeamSecret("observability"))
+	server.Init(c.Name)
+	aicli.Init(c.Name, c.RemoteProxy.Agent.ClientSecret)
+	opencli.Init(c.Name, c.RemoteProxy.Open.ClientSecret)
+	momentcli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
+	circlecli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
+	doccli.Init(c.Name, c.RemoteProxy.Doc.ClientSecret)
+	observabilitycli.Init(c.Name, c.RemoteProxy.Observability.ClientSecret)
 
 	return &ServiceContext{
 		Config:     c,

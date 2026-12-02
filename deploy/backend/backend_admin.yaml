@@ -17,7 +17,7 @@ Assertion:
   JWKS: |
     {"keys":[{"alg":"ES256","crv":"P-256","kid":"gateway-2026-11","kty":"EC","use":"sig","x":"46Jx5dTVRu4EQsot-rtD1lBS302SYrVJ7EJsHblRtig","y":"wEbsT3a7M4uWO7nZLxM4tHCx9-QN-MnZAOn1jyqC6Zw"}]}
 S2S:
-  Secret: beaver-s2s-admin_api-2a8e5c1d7f4b6039a2c8e5d1f7b40639
+  Secret: beaver-s2s-admin-2a8e5c1d7f4b6039a2c8e5d1f7b40639
 Etcd: 127.0.0.1:2379
 Mysql:
   DataSource: root:123456@tcp(127.0.0.1:3306)/beaver_backend?charset=utf8mb4&parseTime=True&loc=Local
@@ -57,8 +57,8 @@ MaxBytes: 1073741824 # 1GB - go-zero HTTP服务器最大请求体大小
 Domain: "http://192.168.3.4:20800" # 对外访问域名，用于生成本地文件完整 URL（与 file_api 网关一致）
 # 第三平面：asset 发给本平台的产品凭据（内网直连换票，非 S2S、不经网关）
 Upload:
-  ClientID: admin_api
-  ClientSecret: beaver-asset_api-admin_api-9e2c5f8a1d6b4073c5f9a2d8b1e60374
+  ClientID: admin
+  ClientSecret: beaver-asset-admin-9e2c5f8a1d6b4073c5f9a2d8b1e60374
 # 本地存储配置
 Local:
   UploadDir: ../../../static # 本地文件上传目录(相对路径，相对于程序运行目录)
@@ -71,36 +71,38 @@ Qiniu:
   Bucket: your_qiniu_bucket_name
   Domain: 'your_qiniu_domain'
   ExpireTime: 3600 # 签名URL有效期, 单位：秒
-# RemoteProxy 出站注册表：团队名直接作为子键，团队下是密钥 + 服务地址表。
-# 服务地址一律写成 http(s):// 内网直连地址（如 http://127.0.0.1:20100），不走服务发现。
-# 加服务只改这里，不改代码。密钥挂在团队级，绝不写进 etcd。
+# RemoteProxy 按服务扁平登记：每个对端各自一把 ClientSecret（issuer-caller）。
 RemoteProxy:
-  beaver:
-    ClientSecret: beaver-s2s-account_api-admin_api-4014803bd8424192ba406a7b2e2fa84b
-    Services:
-      account: http://127.0.0.1:20100
-      relation: http://127.0.0.1:20200
-      message: http://127.0.0.1:20300
-      asset: http://127.0.0.1:20600
-      notification: http://127.0.0.1:21000
-      platform: http://127.0.0.1:21600
+  account:
+    BaseURL: http://127.0.0.1:20100
+    ClientSecret: beaver-s2s-account-admin-4014803bd8424192ba406a7b2e2fa84b
+  relation:
+    BaseURL: http://127.0.0.1:20200
+    ClientSecret: beaver-s2s-relation-admin-2326dd82db0d78cd09ea1831cab2f2fc
+  message:
+    BaseURL: http://127.0.0.1:20300
+    ClientSecret: beaver-s2s-message-admin-60feed8c39315a97f6316c3f2c2a4323
+  asset:
+    BaseURL: http://127.0.0.1:20600
+    ClientSecret: beaver-s2s-asset-admin-4921668b75718a793a30f5ac7fe8f9f5
+  notification:
+    BaseURL: http://127.0.0.1:21000
+    ClientSecret: beaver-s2s-notification-admin-620cc8033100a623e9c754b92126f770
+  platform:
+    BaseURL: http://127.0.0.1:21600
+    ClientSecret: beaver-s2s-platform-admin-412460e146a231c1e1bbee109f49c1eb
   social:
-    ClientSecret: beaver-s2s-social_api-admin_api-2f6a9c3d8e1b4705a9c2e7d3f6b85140
-    Services:
-      social: http://127.0.0.1:22100
-  doc:
-    ClientSecret: beaver-s2s-office_api-admin_api-6b3e8d1a4f7c2059b6e3a1d8c4f92057
-    Services:
-      office: http://127.0.0.1:22400
+    BaseURL: http://127.0.0.1:22100
+    ClientSecret: beaver-s2s-social-admin-2f6a9c3d8e1b4705a9c2e7d3f6b85140
+  office:
+    BaseURL: http://127.0.0.1:22400
+    ClientSecret: beaver-s2s-office-admin-6b3e8d1a4f7c2059b6e3a1d8c4f92057
   open:
-    ClientSecret: beaver-s2s-open_api-admin_api-5e8b2a1f7c9d4e63a0b5f2d8c7e91364
-    Services:
-      open: http://127.0.0.1:21900
-  ai:
-    ClientSecret: beaver-s2s-agent_api-admin_api-3d9f6a2c8b1e5074d3a9f6c2b8e17405
-    Services:
-      agent: http://127.0.0.1:22300
+    BaseURL: http://127.0.0.1:21900
+    ClientSecret: beaver-s2s-open-admin-5e8b2a1f7c9d4e63a0b5f2d8c7e91364
+  agent:
+    BaseURL: http://127.0.0.1:22300
+    ClientSecret: beaver-s2s-agent-admin-3d9f6a2c8b1e5074d3a9f6c2b8e17405
   observability:
-    ClientSecret: beaver-s2s-observability_api-admin_api-2ec6df8d7b2bd5e8e88111ed9fe25c56
-    Services:
-      observability: http://127.0.0.1:22800
+    BaseURL: http://127.0.0.1:22800
+    ClientSecret: beaver-s2s-observability-admin-2ec6df8d7b2bd5e8e88111ed9fe25c56
