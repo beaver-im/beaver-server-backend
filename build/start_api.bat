@@ -4,4 +4,4 @@ setlocal enabledelayedexpansion
 
 for %%i in ("%~dp0..") do set "ROOT_DIR=%%~fi"
 
-wt new-tab --title "Backend Admin" cmd /k "cd /d !ROOT_DIR!\app\backend_admin && go run backend.go"
+wt new-tab --title "Backend Admin" cmd /k "cd /d !ROOT_DIR!\app\admin_api && go run backend.go"

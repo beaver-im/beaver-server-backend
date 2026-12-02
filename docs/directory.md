@@ -4,16 +4,16 @@
 
 | 路径 | 职责 | 修改提示 |
 |---|---|---|
-| `app/backend_admin/backend_admin.api` | HTTP 契约统一入口 | 新增业务契约时在此 import |
-| `app/backend_admin/api/*.api` | 按管理业务拆分的契约 | 先改这里，再生成 |
-| `app/backend_admin/backend.go` | 服务进程入口 | 启动迁移、装配路由、注册 ETCD |
-| `app/backend_admin/internal/handler/` | goctl 生成的 HTTP 接入层 | 不手写等价实现 |
-| `app/backend_admin/internal/logic/` | 管理业务实现 | 普通业务扩展点 |
-| `app/backend_admin/internal/types/` | 契约请求/响应类型 | 由契约生成 |
-| `app/backend_admin/internal/config/` | 服务配置结构 | 与 yaml 字段同步 |
-| `app/backend_admin/internal/middleware/` | 服务中间件 | 鉴权、CORS 等边界 |
-| `app/backend_admin/internal/svc/` | 依赖装配与操作审计 | 不把 remote 客户端散落到 logic |
-| `app/backend_admin/etc/backend.yaml` | 本地运行配置 | 含环境相关值，不复制敏感内容进文档 |
+| `app/admin_api/admin_api.api` | HTTP 契约统一入口 | 新增业务契约时在此 import |
+| `app/admin_api/api/*.api` | 按管理业务拆分的契约 | 先改这里，再生成 |
+| `app/admin_api/backend.go` | 服务进程入口 | 启动迁移、装配路由、注册 ETCD |
+| `app/admin_api/internal/handler/` | goctl 生成的 HTTP 接入层 | 不手写等价实现 |
+| `app/admin_api/internal/logic/` | 管理业务实现 | 普通业务扩展点 |
+| `app/admin_api/internal/types/` | 契约请求/响应类型 | 由契约生成 |
+| `app/admin_api/internal/config/` | 服务配置结构 | 与 yaml 字段同步 |
+| `app/admin_api/internal/middleware/` | 服务中间件 | 鉴权、CORS 等边界 |
+| `app/admin_api/internal/svc/` | 依赖装配与操作审计 | 不把 remote 客户端散落到 logic |
+| `app/admin_api/etc/backend.yaml` | 本地运行配置 | 含环境相关值，不复制敏感内容进文档 |
 | `app/backend_models/` | 管理域本地模型 | 只属 `beaver_backend` |
 | `database/` | 建库、AutoMigrate | 启动时也会执行，谨慎验证 |
 | `remote/<domain>/` | 出站 S2S 客户端 | 跨团队 API 调用入口 |

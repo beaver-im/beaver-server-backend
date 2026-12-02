@@ -30,7 +30,7 @@ We take security vulnerabilities in **beaver-server-backend** seriously. If you 
 
 **Title**: [Brief description of the vulnerability]
 **Severity**: [Critical / High / Medium / Low]
-**Component**: [e.g. backend_admin / auth_public / JwtS2s / remote]
+**Component**: [e.g. admin_api / auth_public / JwtS2s / remote]
 **Description**: [Detailed description]
 **Steps to Reproduce**:
 1. ...
@@ -46,7 +46,7 @@ We take security vulnerabilities in **beaver-server-backend** seriously. If you 
 
 ## 🔍 Security Practices in This Repository
 
-- **Admin & S2S Auth**: Admin user tokens are verified at `gateway_api`; `backend_admin` enforces `JwtS2s` on protected groups and validates injected identity/machine claims.
+- **Admin & S2S Auth**: Admin user tokens are verified at `gateway_api`; `admin_api` enforces `JwtS2s` on protected groups and validates injected identity/machine claims.
 - **Database Isolation**: This service accesses only `beaver_backend`; cross-domain operations go through `remote/` S2S HTTP APIs with fail-closed credentials.
 - **Production Deployment**: Never use local development DSNs, JWT secrets, or S2S secrets from `etc/backend.yaml` or `deploy/` in production; inject rotated secrets via environment/deployment configs.
 

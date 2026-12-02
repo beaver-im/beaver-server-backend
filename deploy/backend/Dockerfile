@@ -2,7 +2,7 @@ FROM golang:1.25 AS builder
 
 WORKDIR /build
 COPY . .
-RUN go mod download && CGO_ENABLED=0 GOOS=linux go build -o backend_admin ./app/backend_admin
+RUN go mod download && CGO_ENABLED=0 GOOS=linux go build -o admin_api ./app/admin_api
 
 FROM alpine:latest
 
@@ -11,6 +11,6 @@ RUN apk add --no-cache ca-certificates tzdata
 
 WORKDIR /app
 
-COPY --from=builder /build/backend_admin/backend_admin .
+COPY --from=builder /build/admin_api/admin_api .
 
-CMD ["./backend_admin", "-f", "/etc/backend.yaml"]
+CMD ["./admin_api", "-f", "/etc/backend.yaml"]

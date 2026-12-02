@@ -6,7 +6,7 @@
 [![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
 [![QQ Group](https://img.shields.io/badge/QQ-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
 
-Go-Zero admin service (`backend_admin`) powering the admin console (`beaver-manager`) with governance, moderation, release management, workbench, and cross-service observability queries.
+Go-Zero admin service (`admin_api`) powering the admin console (`beaver-manager`) with governance, moderation, release management, workbench, and cross-service observability queries.
 
 Optional Value-Added Service: This repository is an independent, optional add-on under `beaver-server-package`. The core [beaver-server](https://github.com/beaver-im/beaver-server) is a self-contained IM closed loop—core IM works normally without deploying this service.
 
@@ -14,7 +14,7 @@ Optional Value-Added Service: This repository is an independent, optional add-on
 
 [English](README_EN.md) | [中文](README.md)
 
-> For development and AI collaboration, read the [Chinese engineering handbook](docs/README.md) and [AGENTS.md](AGENTS.md). `.api` files under `app/backend_admin/api/` are the source of truth for HTTP contracts.
+> For development and AI collaboration, read the [Chinese engineering handbook](docs/README.md) and [AGENTS.md](AGENTS.md). `.api` files under `app/admin_api/api/` are the source of truth for HTTP contracts.
 
 ---
 
@@ -30,7 +30,7 @@ Optional Value-Added Service: This repository is an independent, optional add-on
 
 | Area | Technology | Notes |
 |------|------------|-------|
-| Language / Framework | Go 1.26.8 + Go-Zero v1.7.4 | Single-process HTTP admin service `backend_admin` |
+| Language / Framework | Go 1.26.8 + Go-Zero v1.7.4 | Single-process HTTP admin service `admin_api` |
 | Storage | MySQL 8.0 (GORM) + Redis 6.0 | Exclusive `beaver_backend` database and cache |
 | Discovery & Auth | ETCD 3.5 + JWT / `JwtS2s` | Gateway ticket verification + east-west S2S machine tokens |
 | Cross-Repo Calls | HTTP S2S (`remote/`) | Calls core `beaver-server` and AI / Open / Social / Doc / Observability |
@@ -40,11 +40,11 @@ Optional Value-Added Service: This repository is an independent, optional add-on
 
 | Service | Port | Database | Route Prefix | Notes |
 |---------|-----:|----------|--------------|-------|
-| `backend_admin` | 40000 | `beaver_backend` | `/beaver-admin/api/backend/<group>/v1/<action>` | `auth_public` is public; other registered groups require `JwtS2s` |
+| `admin_api` | 40000 | `beaver_backend` | `/beaver-admin/api/backend/<group>/v1/<action>` | `auth_public` is public; other registered groups require `JwtS2s` |
 
 ```text
 beaver-manager (Admin Web)
-  └──► gateway_api :20800 ──► backend_admin :40000
+  └──► gateway_api :20800 ──► admin_api :40000
                                  ├──► MySQL (beaver_backend) / Redis
                                  └──► remote/* (S2S HTTP) ──► beaver-server / ai / open / social / doc / observability
 ```
@@ -58,7 +58,7 @@ beaver-manager (Admin Web)
 ```text
 beaver-server-backend/
 ├── app/
-│   ├── backend_admin/         # Admin HTTP service (api/, etc/, internal/, backend.go)
+│   ├── admin_api/         # Admin HTTP service (api/, etc/, internal/, backend.go)
 │   └── backend_models/        # Exclusive models for beaver_backend
 ├── common/                    # Shared constants, identity, response, interceptors
 ├── commonconfig/              # Shared configuration and outbound registry
@@ -103,11 +103,11 @@ go test ./...
 
 ### 3. Regenerate API Code
 
-After editing `app/backend_admin/api/*.api`:
+After editing `app/admin_api/api/*.api`:
 
 ```bash
-cd app/backend_admin
-goctl api go -api backend_admin.api -dir . --home ../../template
+cd app/admin_api
+goctl api go -api admin_api.api -dir . --home ../../template
 ```
 
 ## Documentation & Resources
@@ -126,7 +126,7 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 | | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | Desktop client (Electron) |
 | | beaver-web-manager | [GitHub](https://github.com/beaver-im/beaver-web-manager) | Admin web console |
 | | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth login portal |
-| Server Subrepos | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | Admin APIs (`backend_admin`, this repo) |
+| Server Subrepos | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | Admin APIs (`admin_api`, this repo) |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent service (Python) |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | Audio/video call service (LiveKit) |
 | | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | Logging & observability service |

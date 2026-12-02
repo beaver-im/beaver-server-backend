@@ -17,5 +17,5 @@ COPY . .
 RUN go mod tidy
 
 # ==================== BACKEND 相关服务 ====================
-# backend_admin（后台管理服务，40000）
-RUN go build -ldflags="-s -w" -o backend_admin/backend_admin app/backend_admin/backend.go
+# admin_api（后台管理服务，40000）
+RUN go build -ldflags="-s -w" -o admin_api/admin_api app/admin_api/backend.go

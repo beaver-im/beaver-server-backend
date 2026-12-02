@@ -24,7 +24,7 @@ Check existing issues first to avoid duplicates, then open an issue with reprodu
 
 ### 💡 Suggesting Enhancements
 
-Open an issue describing the problem statement, proposed solution, and any impact on `app/backend_admin/api/*.api` contracts or `remote/` S2S clients.
+Open an issue describing the problem statement, proposed solution, and any impact on `app/admin_api/api/*.api` contracts or `remote/` S2S clients.
 
 ### 🔧 Code Contributions
 
@@ -67,10 +67,10 @@ go test ./...
 ## 📝 Coding Standards
 
 - **Go Style**: Follow [Effective Go](https://golang.org/doc/effective_go.html), format with `gofmt`, and check with `go vet ./...`.
-- **Contract-First**: `.api` files under `app/backend_admin/api/` are the source of truth. Regenerate handler/routes/types using `--home ../../template` instead of hand-editing generated files:
+- **Contract-First**: `.api` files under `app/admin_api/api/` are the source of truth. Regenerate handler/routes/types using `--home ../../template` instead of hand-editing generated files:
   ```bash
-  cd app/backend_admin
-  goctl api go -api backend_admin.api -dir . --home ../../template
+  cd app/admin_api
+  goctl api go -api admin_api.api -dir . --home ../../template
   ```
 - **Copyright Header**: Keep the MIT license header (`SPDX-License-Identifier: MIT`) on Go source files.
 - **Database & Cross-Repo Boundary**: This repo exclusively owns `beaver_backend`. Cross-service calls go through `remote/` + `types/remote/` S2S HTTP APIs (`*Api` naming).

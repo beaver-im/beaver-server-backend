@@ -2,7 +2,7 @@
 
 | 术语 | 本仓含义 |
 |---|---|
-| backend_admin | 管理面 HTTP 服务目录与进程名 |
+| admin_api | 管理面 HTTP 服务目录与进程名 |
 | backend | 契约中的 service 名与管理业务前缀段 |
 | goctl | go-zero 代码生成工具；本仓只用于 `.api` → HTTP 接线 |
 | JwtS2s | 服务间/网关注入机器票验签中间件 |

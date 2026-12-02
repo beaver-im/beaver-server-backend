@@ -1,6 +1,6 @@
 # Beaver Server Backend — 海狸 IM 后台管理服务
 
-> 开发与 AI 协作请先读 [中文工程手册](docs/README.md) 与 [AGENTS.md](AGENTS.md)：`.api` 是 HTTP 契约事实源，先改 `app/backend_admin/api/*.api`，再用本仓 `template/` 生成 handler/routes/types。
+> 开发与 AI 协作请先读 [中文工程手册](docs/README.md) 与 [AGENTS.md](AGENTS.md)：`.api` 是 HTTP 契约事实源，先改 `app/admin_api/api/*.api`，再用本仓 `template/` 生成 handler/routes/types。
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
@@ -8,7 +8,7 @@
 [![Go-Zero](https://img.shields.io/badge/Go--Zero-v1.7.4-green.svg)](https://github.com/zeromicro/go-zero)
 [![QQ群](https://img.shields.io/badge/QQ群-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
 
-基于 Go-Zero 的管理面服务（`backend_admin`），为管理端（`beaver-manager`）提供平台治理、用户/群组/内容审计、版本发布、工作台与可观测性聚合查询能力。
+基于 Go-Zero 的管理面服务（`admin_api`），为管理端（`beaver-manager`）提供平台治理、用户/群组/内容审计、版本发布、工作台与可观测性聚合查询能力。
 
 独立可选增值服务：本仓属于 `beaver-server-package` 下的可选扩展服务；核心仓 [beaver-server](https://github.com/beaver-im/beaver-server) 自身即可形成完整 IM 闭环，未部署本服务时核心 IM 客户端聊天与基础能力仍可正常使用。
 
@@ -30,7 +30,7 @@
 
 | 类别 | 技术 | 说明 |
 |------|------|------|
-| 语言 / 框架 | Go 1.26.8 + Go-Zero v1.7.4 | 单进程 HTTP 管理面服务 `backend_admin` |
+| 语言 / 框架 | Go 1.26.8 + Go-Zero v1.7.4 | 单进程 HTTP 管理面服务 `admin_api` |
 | 数据存储 | MySQL 8.0（GORM）+ Redis 6.0 | 独占 `beaver_backend` 库与缓存 |
 | 服务发现与鉴权 | ETCD 3.5 + JWT / `JwtS2s` | 网关注入 + 东西向 S2S Token |
 | 跨仓通信 | HTTP S2S（`remote/`） | 调用主仓及 AI / Open / Social / Doc / Observability |
@@ -40,11 +40,11 @@
 
 | 服务 | 端口 | 数据库 | 路由前缀 | 说明 |
 |------|-----:|--------|----------|------|
-| `backend_admin` | 40000 | `beaver_backend` | `/beaver-admin/api/backend/<group>/v1/<action>` | `auth_public` 为认证公开面，其余已登记 group 挂 `JwtS2s` |
+| `admin_api` | 40000 | `beaver_backend` | `/beaver-admin/api/backend/<group>/v1/<action>` | `auth_public` 为认证公开面，其余已登记 group 挂 `JwtS2s` |
 
 ```text
 beaver-manager（管理端 Web）
-  └──► gateway_api :20800 ──► backend_admin :40000
+  └──► gateway_api :20800 ──► admin_api :40000
                                  ├──► MySQL (beaver_backend) / Redis
                                  └──► remote/* (S2S HTTP) ──► beaver-server / ai / open / social / doc / observability
 ```
@@ -58,7 +58,7 @@ beaver-manager（管理端 Web）
 ```text
 beaver-server-backend/
 ├── app/
-│   ├── backend_admin/         # 管理面 HTTP 服务（api/、etc/、internal/、backend.go）
+│   ├── admin_api/         # 管理面 HTTP 服务（api/、etc/、internal/、backend.go）
 │   └── backend_models/        # beaver_backend 独占数据模型
 ├── common/                    # 本仓公共常量、身份、响应与拦截器
 ├── commonconfig/              # 公共配置与出站地址注册
@@ -105,11 +105,11 @@ go test ./...
 
 ### 3. 契约代码生成
 
-修改 `app/backend_admin/api/*.api` 后，在 `app/backend_admin` 目录执行：
+修改 `app/admin_api/api/*.api` 后，在 `app/admin_api` 目录执行：
 
 ```bash
-cd app/backend_admin
-goctl api go -api backend_admin.api -dir . --home ../../template
+cd app/admin_api
+goctl api go -api admin_api.api -dir . --home ../../template
 ```
 
 ## 文档与资源
@@ -128,7 +128,7 @@ goctl api go -api backend_admin.api -dir . --home ../../template
 | | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | 桌面端（Electron） |
 | | beaver-web-manager | [GitHub](https://github.com/beaver-im/beaver-web-manager) | 后台管理系统前端 |
 | | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth 授权登录页 |
-| 服务端子包 | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `backend_admin`（本仓库） |
+| 服务端子包 | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `admin_api`（本仓库） |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent 服务（Python） |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | 音视频通话服务（LiveKit） |
 | | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | 日志与可观测性服务 |

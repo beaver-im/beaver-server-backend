@@ -3,7 +3,7 @@
 REGISTRY_URL="ghcr.io/beaver-im"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(tr -d '[:space:]' < "$ROOT_DIR/VERSION")"
-PUBLISH_PROBE_MODULE="backend_admin"
+PUBLISH_PROBE_MODULE="admin_api"
 
 # 检查当前版本是否已发布到镜像仓库
 assert_version_not_published() {
@@ -21,7 +21,7 @@ assert_version_not_published
 
 # 模块列表（与 app/、deploy/、Dockerfile 保持一致）
 modules=(
-    "backend_admin"
+    "admin_api"
 )
 
 # 主镜像是所有模块 COPY --from=builder 的基础，失败必须立即终止，
