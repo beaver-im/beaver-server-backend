@@ -75,16 +75,16 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		}
 	}
 
-	server.Init(c.Name, commonconfig.TeamSecret("beaver"))
-	aicli.Init(c.Name, commonconfig.TeamSecret("ai"))
+	server.Init(c.Name+"_api", commonconfig.TeamSecret("beaver"))
+	aicli.Init(c.Name+"_api", commonconfig.TeamSecret("ai"))
 
 	// 装配跨仓对端的 S2S 出站客户端（密钥来自本服务 yaml 的 RemoteProxy 团队子键）：
 	// open=开放平台，moment=圈子动态，circle=圈子，doc=在线文档。
-	opencli.Init(c.Name, commonconfig.TeamSecret("open"))
-	momentcli.Init(c.Name, commonconfig.TeamSecret("social"))
-	circlecli.Init(c.Name, commonconfig.TeamSecret("social"))
-	doccli.Init(c.Name, commonconfig.TeamSecret("doc"))
-	observabilitycli.Init(c.Name, commonconfig.TeamSecret("observability"))
+	opencli.Init(c.Name+"_api", commonconfig.TeamSecret("open"))
+	momentcli.Init(c.Name+"_api", commonconfig.TeamSecret("social"))
+	circlecli.Init(c.Name+"_api", commonconfig.TeamSecret("social"))
+	doccli.Init(c.Name+"_api", commonconfig.TeamSecret("doc"))
+	observabilitycli.Init(c.Name+"_api", commonconfig.TeamSecret("observability"))
 
 	return &ServiceContext{
 		Config:     c,

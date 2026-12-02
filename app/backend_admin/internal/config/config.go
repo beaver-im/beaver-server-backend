@@ -72,7 +72,7 @@ type Config struct {
 		Domain      string
 		ExpireTime  int64 // 签名URL有效期, 单位：秒
 	}
-	// Upload 第三平面：asset 发给本平台的产品凭据（beaver-asset-{本服务}，内网直连换票）。
+	// Upload 第三平面：asset 发给本平台的产品凭据（beaver-asset_api-{本服务}_api，内网直连换票）。
 	Upload struct {
 		ClientID     string `json:",optional"`
 		ClientSecret string `json:",optional"`
