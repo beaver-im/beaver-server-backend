@@ -1,4 +1,4 @@
-# 部署配置批量替换规则（beaver-server-backend）
+# 部署配置批量替换规则（beaver-server-admin）
 # 用法：确认下面的 new 值都是真实部署值，再运行 ./config.sh --config config_prod.yaml
 # 脚本只改写 deploy/dist/ 产物里的服务 yaml（不含 docker-compose.yaml）；app/ 与 deploy/ 源码配置不动。
 #
@@ -14,9 +14,9 @@
 # ★ S2S 密钥跨仓配对铁律（改任何一个都必须同步对端仓，否则验签失败）:
 #   - S2S.Secret（本仓入站验票）仅本仓东西向入站验票，不再同步网关
 #   - S2S.Clients.beaver-server.ClientSecret == beaver-server 侧 open 签发给 server 的值
-#   - S2S.Clients.beaver-backend.ClientSecret == beaver-backend 侧 open 签发给 backend 的值
+#   - S2S.Clients.beaver-admin.ClientSecret == beaver-admin 侧 open 签发给 admin 的值
 #   - RemoteProxy.account.ClientSecret == beaver-server 侧 core 签发给 open 的值
-#   - RemoteProxy.agent.ClientSecret   == beaver-ai 侧 ai 签发给 backend 的值
+#   - RemoteProxy.agent.ClientSecret   == beaver-ai 侧 ai 签发给 admin 的值
 #   - RemoteProxy.office.ClientSecret  == beaver-online 侧 doc 签发给 open 的值
 #   - 出站统一走 RemoteProxy.* 的 client_credentials 换票，本服务不自签机器票、不持有对端团队的共用密钥
 
@@ -28,7 +28,7 @@ rules:
       new: "REPLACE_ME_NEW_01"
 
   mysql:
-    - name: MySQL DSN（root 密码 + 宿主映射端口 42718；库 beaver_backend 不变）
+    - name: MySQL DSN（root 密码 + 宿主映射端口 42718；库 beaver_admin 不变）
       old: "REPLACE_ME_OLD_02"
       new: "REPLACE_ME_NEW_02"
 
@@ -86,14 +86,14 @@ rules:
         key: OPEN_SERVER
         old: "REPLACE_ME_OLD_13"
         new: "REPLACE_ME_NEW_13"
-      - name: open 签发给 backend（本仓 S2S.Clients.beaver-backend）
+      - name: open 签发给 admin（本仓 S2S.Clients.beaver-admin）
         key: OPEN_BACKEND
         old: "REPLACE_ME_OLD_14"
         new: "REPLACE_ME_NEW_14"
 
     # ai 团队签发
     ai:
-      - name: ai 签发给 backend（RemoteProxy.agent.ClientSecret）
+      - name: ai 签发给 admin（RemoteProxy.agent.ClientSecret）
         key: AI_OPEN
         old: "REPLACE_ME_OLD_15"
         new: "REPLACE_ME_NEW_15"

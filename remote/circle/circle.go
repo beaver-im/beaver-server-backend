@@ -28,8 +28,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	circletype "github.com/beaver-im/beaver-server-backend/types/remote/circle"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	circletype "github.com/beaver-im/beaver-server-admin/types/remote/circle"
 )
 
 // GetCircleList 获取圈子列表（支持按用户、关键词、ID 过滤）。

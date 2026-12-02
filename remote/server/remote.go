@@ -7,8 +7,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	"github.com/beaver-im/beaver-server-backend/utils/ajax"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	"github.com/beaver-im/beaver-server-admin/utils/ajax"
 )
 
 const (

@@ -1,6 +1,6 @@
-# 通用运行镜像：二进制由 build/build.sh 通过 BIN 参数指定（来自 beaver_server_backend 构建阶段）
+# 通用运行镜像：二进制由 build/build.sh 通过 BIN 参数指定（来自 beaver_server_admin 构建阶段）
 # 配置文件由各服务 docker-compose.yaml 挂载到 /etc/config.yaml
-FROM beaver_server_backend AS builder
+FROM beaver_server_admin AS builder
 FROM alpine:latest
 
 RUN apk add --no-cache ca-certificates tzdata

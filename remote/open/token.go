@@ -24,9 +24,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	remotetype "github.com/beaver-im/beaver-server-backend/types/remote"
-	"github.com/beaver-im/beaver-server-backend/utils/ajax"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	remotetype "github.com/beaver-im/beaver-server-admin/types/remote"
+	"github.com/beaver-im/beaver-server-admin/utils/ajax"
 )
 
 // GetToken 用 client_credentials 换一次出站令牌，返回 access_token 与有效期（秒，0 表示对端没给）。

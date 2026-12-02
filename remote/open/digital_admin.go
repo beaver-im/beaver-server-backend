@@ -23,8 +23,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	opentype "github.com/beaver-im/beaver-server-backend/types/remote/open"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	opentype "github.com/beaver-im/beaver-server-admin/types/remote/open"
 )
 
 // ListDigitals 列数字伙伴（数字人）。

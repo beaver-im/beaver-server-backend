@@ -27,8 +27,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	agenttype "github.com/beaver-im/beaver-server-admin/types/remote/agent"
 )
 
 func GetAgent(ctx context.Context, header http.Header, in *agenttype.GetAgentReq) (*agenttype.GetAgentRes, error) {

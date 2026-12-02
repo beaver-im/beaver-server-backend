@@ -88,7 +88,7 @@ GitHub: https://github.com/beaver-im/beaver-server
 文档与报价：
 https://beaver-im.github.io/beaver-docs/community/license.html
 
-联系：邮件 [751135385@qq.com](mailto:751135385@qq.com) · [文档社区页](https://beaver-im.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-backend/issues)
+联系：邮件 [751135385@qq.com](mailto:751135385@qq.com) · [文档社区页](https://beaver-im.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-admin/issues)
 
 ### 举报
 
@@ -148,7 +148,7 @@ GitHub: https://github.com/beaver-im/beaver-server
 - **Re-open-sourced** repos: README/docs must credit Beaver IM; runnable UIs same About rule
 - Exception: local-only debug; or paid **internal self-use** license for the licensee’s own deployment only
 
-#### Backend / repo
+#### Admin / repo
 
 - Derivative READMEs must credit Beaver IM with a link
 - Keep root `LICENSE` (MIT) and copyright headers
@@ -164,7 +164,7 @@ GitHub: https://github.com/beaver-im/beaver-server
 Details & pricing:
 https://beaver-im.github.io/beaver-docs/community/license.html
 
-Contact: [751135385@qq.com](mailto:751135385@qq.com) · [Docs community](https://beaver-im.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-backend/issues)
+Contact: [751135385@qq.com](mailto:751135385@qq.com) · [Docs community](https://beaver-im.github.io/beaver-docs/community/) · [GitHub Issues](https://github.com/beaver-im/beaver-server-admin/issues)
 
 ### Reporting
 

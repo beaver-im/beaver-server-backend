@@ -20,7 +20,7 @@
 package corerocketmq
 
 import (
-	"github.com/beaver-im/beaver-server-backend/common/const/mqwsconst"
+	"github.com/beaver-im/beaver-server-admin/common/const/mqwsconst"
 	"context"
 	"encoding/json"
 	"fmt"

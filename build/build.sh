@@ -20,7 +20,7 @@ fi
 # 获取参数
 module_name="$1"
 
-# 二进制在 beaver_server_backend 构建阶段的路径
+# 二进制在 beaver_server_admin 构建阶段的路径
 declare -A BIN_PATHS=(
     [admin_api]="admin_api/admin_api"
 )

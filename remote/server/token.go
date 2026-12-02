@@ -12,9 +12,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	remotetype "github.com/beaver-im/beaver-server-backend/types/remote"
-	"github.com/beaver-im/beaver-server-backend/utils/ajax"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	remotetype "github.com/beaver-im/beaver-server-admin/types/remote"
+	"github.com/beaver-im/beaver-server-admin/utils/ajax"
 )
 
 // GetToken 向指定对端换票：POST /beaver/api/{peer}/auth_public/v1/issue。

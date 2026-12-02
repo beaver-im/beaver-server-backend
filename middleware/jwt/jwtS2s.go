@@ -24,9 +24,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	"github.com/beaver-im/beaver-server-backend/utils/assertion"
-	"github.com/beaver-im/beaver-server-backend/utils/s2s"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	"github.com/beaver-im/beaver-server-admin/utils/assertion"
+	"github.com/beaver-im/beaver-server-admin/utils/s2s"
 	"github.com/zeromicro/go-zero/rest"
 )
 

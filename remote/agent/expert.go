@@ -11,8 +11,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	agenttype "github.com/beaver-im/beaver-server-admin/types/remote/agent"
 )
 
 // 专家货架：走 AI console 面 *_expert，底层仍是 Agent 表；身份头由调用方透传。

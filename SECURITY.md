@@ -9,7 +9,7 @@
 
 ## Reporting a Vulnerability
 
-We take security vulnerabilities in **beaver-server-backend** seriously. If you discover a security issue, please report it privately instead of opening a public issue.
+We take security vulnerabilities in **beaver-server-admin** seriously. If you discover a security issue, please report it privately instead of opening a public issue.
 
 ### 🚨 Immediate Actions
 
@@ -20,7 +20,7 @@ We take security vulnerabilities in **beaver-server-backend** seriously. If you 
 ### 📧 How to Report
 
 - **Email**: [751135385@qq.com](mailto:751135385@qq.com)
-- **Subject**: `[SECURITY] beaver-server-backend Vulnerability Report`
+- **Subject**: `[SECURITY] beaver-server-admin Vulnerability Report`
 - **Alternative Contact**: [QQ Group 1013328597](https://qm.qq.com/q/82rbf7QBzO) (private message to maintainer)
 
 ### 📋 Vulnerability Report Template
@@ -47,8 +47,8 @@ We take security vulnerabilities in **beaver-server-backend** seriously. If you 
 ## 🔍 Security Practices in This Repository
 
 - **Admin & S2S Auth**: Admin user tokens are verified at `gateway_api`; `admin_api` enforces `JwtS2s` on protected groups and validates injected identity/machine claims.
-- **Database Isolation**: This service accesses only `beaver_backend`; cross-domain operations go through `remote/` S2S HTTP APIs with fail-closed credentials.
-- **Production Deployment**: Never use local development DSNs, JWT secrets, or S2S secrets from `etc/backend.yaml` or `deploy/` in production; inject rotated secrets via environment/deployment configs.
+- **Database Isolation**: This service accesses only `beaver_admin`; cross-domain operations go through `remote/` S2S HTTP APIs with fail-closed credentials.
+- **Production Deployment**: Never use local development DSNs, JWT secrets, or S2S secrets from `etc/admin.yaml` or `deploy/` in production; inject rotated secrets via environment/deployment configs.
 
 ## 🔄 Response Timeline
 

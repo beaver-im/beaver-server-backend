@@ -23,8 +23,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	obstype "github.com/beaver-im/beaver-server-backend/types/remote/observability"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	obstype "github.com/beaver-im/beaver-server-admin/types/remote/observability"
 )
 
 // QueryLogs 后台查询日志（beaver-logs 单索引，source 可选过滤 server/client）：

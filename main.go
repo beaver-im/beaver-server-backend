@@ -17,11 +17,11 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-// Package main beaver-backend 独立仓数据库初始化入口。
+// Package main beaver-admin 独立仓数据库初始化入口。
 //
 // 用法：go run main.go -db
 //
-// 对齐 beaver-server/main.go：本仓只负责自己的库 beaver_backend，
+// 对齐 beaver-server/main.go：本仓只负责自己的库 beaver_admin，
 // 只做建库与本域表结构初始化，不承载任何业务启停逻辑。
 package main
 
@@ -29,10 +29,10 @@ import (
 	"flag"
 	"fmt"
 
-	"github.com/beaver-im/beaver-server-backend/database"
+	"github.com/beaver-im/beaver-server-admin/database"
 )
 
-const backendDSN = "root:123456@tcp(127.0.0.1:3306)/beaver_backend?charset=utf8mb4&parseTime=True&loc=Local"
+const adminDSN = "root:123456@tcp(127.0.0.1:3306)/beaver_admin?charset=utf8mb4&parseTime=True&loc=Local"
 
 type Options struct {
 	DB bool
@@ -41,18 +41,18 @@ type Options struct {
 // go run main.go -db
 func main() {
 	var opt Options
-	flag.BoolVar(&opt.DB, "db", false, "初始化 beaver_backend 库表")
+	flag.BoolVar(&opt.DB, "db", false, "初始化 beaver_admin 库表")
 	flag.Parse()
 
 	if !opt.DB {
 		return
 	}
 
-	// 复用本仓 database.RunMigrations：建库 + 按 backend_models 全量 AutoMigrate。
-	if err := database.RunMigrations(backendDSN); err != nil {
-		fmt.Printf("beaver_backend 表结构生成失败: %v\n", err)
+	// 复用本仓 database.RunMigrations：建库 + 按 admin_models 全量 AutoMigrate。
+	if err := database.RunMigrations(adminDSN); err != nil {
+		fmt.Printf("beaver_admin 表结构生成失败: %v\n", err)
 		return
 	}
-	fmt.Println("beaver_backend 表结构生成成功")
+	fmt.Println("beaver_admin 表结构生成成功")
 	fmt.Println("所有库表结构生成完成")
 }

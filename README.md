@@ -1,6 +1,6 @@
-# Beaver Server Backend — 海狸 IM 后台管理服务
+# Beaver Server Admin — 海狸 IM 后台管理服务
 
-> 开发与 AI 协作请先读 [中文工程手册](docs/README.md) 与 [AGENTS.md](AGENTS.md)：`.api` 是 HTTP 契约事实源，先改 `app/admin_api/api/*.api`，再用本仓 `template/` 生成 handler/routes/types。
+> 开发与 AI 协作请先读 [中文工程手册](docs/README.md) 与 [AGENTS.md](AGENTS.md)：`.api` 是 HTTP 契约事实源，先改 `app/admin/admin_api/api/*.api`，再用本仓 `template/` 生成 handler/routes/types。
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
@@ -31,7 +31,7 @@
 | 类别 | 技术 | 说明 |
 |------|------|------|
 | 语言 / 框架 | Go 1.26.8 + Go-Zero v1.7.4 | 单进程 HTTP 管理面服务 `admin_api` |
-| 数据存储 | MySQL 8.0（GORM）+ Redis 6.0 | 独占 `beaver_backend` 库与缓存 |
+| 数据存储 | MySQL 8.0（GORM）+ Redis 6.0 | 独占 `beaver_admin` 库与缓存 |
 | 服务发现与鉴权 | ETCD 3.5 + JWT / `JwtS2s` | 网关注入 + 东西向 S2S Token |
 | 跨仓通信 | HTTP S2S（`remote/`） | 调用主仓及 AI / Open / Social / Doc / Observability |
 | 部署 | Docker + Compose | 配置与脚本位于 `deploy/`、`build/` |
@@ -40,26 +40,26 @@
 
 | 服务 | 端口 | 数据库 | 路由前缀 | 说明 |
 |------|-----:|--------|----------|------|
-| `admin_api` | 40000 | `beaver_backend` | `/beaver-admin/api/backend/<group>/v1/<action>` | `auth_public` 为认证公开面，其余已登记 group 挂 `JwtS2s` |
+| `admin_api` | 40000 | `beaver_admin` | `/beaver-admin/api/admin/<group>/v1/<action>` | `auth_public` 为认证公开面，其余已登记 group 挂 `JwtS2s` |
 
 ```text
 beaver-manager（管理端 Web）
   └──► gateway_api :20800 ──► admin_api :40000
-                                 ├──► MySQL (beaver_backend) / Redis
+                                 ├──► MySQL (beaver_admin) / Redis
                                  └──► remote/* (S2S HTTP) ──► beaver-server / ai / open / social / doc / observability
 ```
 
 - **单进程无 RPC**：本仓没有 `.proto` 与独立 RPC 进程。
-- **跨仓隔离**：本仓独占 `beaver_backend`，不跨库 SQL/JOIN/事务，跨团队能力统一通过 `remote/` 与 `types/remote/` 走 S2S HTTP。
+- **跨仓隔离**：本仓独占 `beaver_admin`，不跨库 SQL/JOIN/事务，跨团队能力统一通过 `remote/` 与 `types/remote/` 走 S2S HTTP。
 - **CORS 统一收口**：CORS 由 `gateway_api` 统一处理，服务侧不重复设置响应头。
 
 ## 项目结构
 
 ```text
-beaver-server-backend/
+beaver-server-admin/
 ├── app/
-│   ├── admin_api/         # 管理面 HTTP 服务（api/、etc/、internal/、backend.go）
-│   └── backend_models/        # beaver_backend 独占数据模型
+│   ├── admin_api/         # 管理面 HTTP 服务（api/、etc/、internal/、admin.go）
+│   └── admin_models/        # beaver_admin 独占数据模型
 ├── common/                    # 本仓公共常量、身份、响应与拦截器
 ├── commonconfig/              # 公共配置与出站地址注册
 ├── core/                      # MySQL / Redis / ETCD 等客户端封装
@@ -81,8 +81,8 @@ beaver-server-backend/
 本仓自包含，无需在同级放置 `beaver-server`：
 
 ```bash
-git clone https://github.com/beaver-im/beaver-server-backend.git
-cd beaver-server-backend
+git clone https://github.com/beaver-im/beaver-server-admin.git
+cd beaver-server-admin
 go mod tidy
 ```
 
@@ -94,7 +94,7 @@ go mod tidy
 go run main.go -db
 ```
 
-> 注意：`backend.go` 启动时会执行 `database.RunMigrations`，`main.go -db` 仅用于建库与表结构初始化工具。
+> 注意：`admin.go` 启动时会执行 `database.RunMigrations`，`main.go -db` 仅用于建库与表结构初始化工具。
 
 ### 2. 编译与测试
 
@@ -105,10 +105,10 @@ go test ./...
 
 ### 3. 契约代码生成
 
-修改 `app/admin_api/api/*.api` 后，在 `app/admin_api` 目录执行：
+修改 `app/admin/admin_api/api/*.api` 后，在 `app/admin/admin_api` 目录执行：
 
 ```bash
-cd app/admin_api
+cd app/admin/admin_api
 goctl api go -api admin_api.api -dir . --home ../../template
 ```
 
@@ -128,7 +128,7 @@ goctl api go -api admin_api.api -dir . --home ../../template
 | | beaver-desktop | [GitHub](https://github.com/beaver-im/beaver-desktop) | 桌面端（Electron） |
 | | beaver-web-manager | [GitHub](https://github.com/beaver-im/beaver-web-manager) | 后台管理系统前端 |
 | | beaver-web-oauth | [GitHub](https://github.com/beaver-im/beaver-web-oauth) | OAuth 授权登录页 |
-| 服务端子包 | beaver-server-backend | [GitHub](https://github.com/beaver-im/beaver-server-backend) | 后台管理接口 `admin_api`（本仓库） |
+| 服务端子包 | beaver-server-admin | [GitHub](https://github.com/beaver-im/beaver-server-admin) | 后台管理接口 `admin_api`（本仓库） |
 | | beaver-server-ai | [GitHub](https://github.com/beaver-im/beaver-server-ai) | AI Agent 服务（Python） |
 | | beaver-server-call | [GitHub](https://github.com/beaver-im/beaver-server-call) | 音视频通话服务（LiveKit） |
 | | beaver-server-observability | [GitHub](https://github.com/beaver-im/beaver-server-observability) | 日志与可观测性服务 |
@@ -153,4 +153,4 @@ goctl api go -api admin_api.api -dir . --home ../../template
 
 ## Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=beaver-im/beaver-server-backend&type=Date)](https://star-history.com/#beaver-im/beaver-server-backend&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=beaver-im/beaver-server-admin&type=Date)](https://star-history.com/#beaver-im/beaver-server-admin&Date)

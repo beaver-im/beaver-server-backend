@@ -23,8 +23,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	opentype "github.com/beaver-im/beaver-server-backend/types/remote/open"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	opentype "github.com/beaver-im/beaver-server-admin/types/remote/open"
 )
 
 // ListBots 列开放平台机器人。

@@ -20,7 +20,7 @@
 package ua
 
 import (
-	"github.com/beaver-im/beaver-server-backend/utils/device"
+	"github.com/beaver-im/beaver-server-admin/utils/device"
 	"context"
 	"net/http"
 )
