@@ -25,14 +25,14 @@ import (
 	"context"
 	"errors"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type GetAgentModelLogic struct {
@@ -50,7 +50,7 @@ func (l *GetAgentModelLogic) GetAgentModel(req *types.GetAgentModelReq) (resp *t
 	if source == "" {
 		source = "official"
 	}
-	rpcRes, err := ai.GetAgentModel(l.ctx, nil, &aitype.GetAgentModelReq{
+	rpcRes, err := agent.GetAgentModel(l.ctx, nil, &agenttype.GetAgentModelReq{
 		ModelId:     req.ModelID,
 		ModelSource: source,
 		UserId:      req.UserID,

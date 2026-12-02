@@ -24,14 +24,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type GetAiAssistantLogic struct {
@@ -45,7 +45,7 @@ func NewGetAiAssistantLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetAiAssistantLogic) GetAiAssistant(req *types.GetAiAssistantReq) (resp *types.GetAiAssistantRes, err error) {
-	rpcRes, err := ai.GetAiAssistant(l.ctx, nil, &aitype.GetAiAssistantReq{Scene: req.Scene})
+	rpcRes, err := agent.GetAiAssistant(l.ctx, nil, &agenttype.GetAiAssistantReq{Scene: req.Scene})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "获取场景智能体失败", Data: map[string]any{"err": err.Error()}})
 		return nil, err

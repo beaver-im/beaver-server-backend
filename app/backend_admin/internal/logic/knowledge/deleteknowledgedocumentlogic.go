@@ -24,14 +24,14 @@ package knowledge
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type DeleteKnowledgeDocumentLogic struct {
@@ -45,7 +45,7 @@ func NewDeleteKnowledgeDocumentLogic(ctx context.Context, svcCtx *svc.ServiceCon
 }
 
 func (l *DeleteKnowledgeDocumentLogic) DeleteKnowledgeDocument(req *types.DeleteKnowledgeDocumentReq) (resp *types.DeleteKnowledgeDocumentRes, err error) {
-	_, err = ai.DeleteDocument(l.ctx, nil, &aitype.DeleteDocumentReq{
+	_, err = agent.DeleteDocument(l.ctx, nil, &agenttype.DeleteDocumentReq{
 		DocumentId: req.DocumentID,
 	})
 	if err != nil {

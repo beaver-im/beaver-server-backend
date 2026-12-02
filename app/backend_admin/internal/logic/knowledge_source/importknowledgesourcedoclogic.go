@@ -14,7 +14,7 @@ import (
 	"errors"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
@@ -22,7 +22,7 @@ import (
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
 	doccli "github.com/beaver-im/beaver-server-backend/remote/doc"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 	doctype "github.com/beaver-im/beaver-server-backend/types/remote/doc"
 )
 
@@ -79,7 +79,7 @@ func (l *ImportKnowledgeSourceDocLogic) ImportKnowledgeSourceDoc(req *types.Impo
 			continue
 		}
 		// 2) 建立引用：platform 侧 ingest 会按 doc_id 自动拉取并索引源文档。
-		if _, createErr := ai.CreateDocument(l.ctx, nil, &aitype.CreateDocumentReq{
+		if _, createErr := agent.CreateDocument(l.ctx, nil, &agenttype.CreateDocumentReq{
 			CollectionId: collectionID,
 			DocType:      docType,
 			SourceType:   "doc",

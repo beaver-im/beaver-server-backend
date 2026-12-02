@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type GetAgentLogic struct {
@@ -33,7 +33,7 @@ func NewGetAgentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetAgent
 }
 
 func (l *GetAgentLogic) GetAgent(req *types.GetAgentReq) (resp *types.GetAgentRes, err error) {
-	rpcRes, err := ai.GetAgent(l.ctx, nil, &aitype.GetAgentReq{
+	rpcRes, err := agent.GetAgent(l.ctx, nil, &agenttype.GetAgentReq{
 		AgentID: req.AgentID,
 		Scene:   req.Scene,
 	})

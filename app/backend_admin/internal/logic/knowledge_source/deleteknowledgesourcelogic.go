@@ -12,14 +12,14 @@ package knowledge_source
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type DeleteKnowledgeSourceLogic struct {
@@ -44,7 +44,7 @@ func (l *DeleteKnowledgeSourceLogic) DeleteKnowledgeSource(req *types.DeleteKnow
 		return nil, err
 	}
 	if collectionID := sourceCollectionID(row.KnowledgeIDs); collectionID != "" {
-		if _, rpcErr := ai.DeleteCollection(l.ctx, nil, &aitype.DeleteCollectionReq{
+		if _, rpcErr := agent.DeleteCollection(l.ctx, nil, &agenttype.DeleteCollectionReq{
 			CollectionId: collectionID,
 		}); rpcErr != nil {
 			l.logger.Warn(model.LogMsg{Text: "删除知识源索引集合失败，继续删除知识源", Data: map[string]interface{}{"collectionId": collectionID, "err": rpcErr.Error()}})

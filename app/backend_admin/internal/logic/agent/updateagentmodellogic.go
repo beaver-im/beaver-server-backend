@@ -24,14 +24,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type UpdateAgentModelLogic struct {
@@ -45,7 +45,7 @@ func NewUpdateAgentModelLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 }
 
 func (l *UpdateAgentModelLogic) UpdateAgentModel(req *types.UpdateAgentModelReq) (resp *types.UpdateAgentModelRes, err error) {
-	_, err = ai.UpdateAgentModel(l.ctx, nil, &aitype.UpdateAgentModelReq{
+	_, err = agent.UpdateAgentModel(l.ctx, nil, &agenttype.UpdateAgentModelReq{
 		ModelId:         req.ModelID,
 		Name:            req.Name,
 		CredentialId:    req.CredentialID,

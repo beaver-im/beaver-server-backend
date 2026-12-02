@@ -13,14 +13,14 @@ import (
 	"context"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type GetAgentListLogic struct {
@@ -37,7 +37,7 @@ func (l *GetAgentListLogic) GetAgentList(req *types.GetAgentListReq) (resp *type
 	// scene 入口：先经 ai_assistant 解析出 agent_id，再单查 Agent。
 	// 这样 scene 归属只存在绑定表，Agent 表不再复制 scene 字段。
 	if strings.TrimSpace(req.Scene) != "" {
-		assistantRes, err := ai.GetAiAssistant(l.ctx, nil, &aitype.GetAiAssistantReq{Scene: req.Scene})
+		assistantRes, err := agent.GetAiAssistant(l.ctx, nil, &agenttype.GetAiAssistantReq{Scene: req.Scene})
 		if err != nil {
 			l.logger.Error(model.LogMsg{Text: "按场景获取 Agent 绑定失败", Data: map[string]any{"err": err.Error()}})
 			return nil, err
@@ -45,7 +45,7 @@ func (l *GetAgentListLogic) GetAgentList(req *types.GetAgentListReq) (resp *type
 		if assistantRes.Assistant == nil || strings.TrimSpace(assistantRes.Assistant.AgentID) == "" {
 			return &types.GetAgentListRes{}, nil
 		}
-		agentRes, err := ai.GetAgent(l.ctx, nil, &aitype.GetAgentReq{AgentID: assistantRes.Assistant.AgentID})
+		agentRes, err := agent.GetAgent(l.ctx, nil, &agenttype.GetAgentReq{AgentID: assistantRes.Assistant.AgentID})
 		if err != nil {
 			l.logger.Error(model.LogMsg{Text: "按场景获取 Agent 失败", Data: map[string]any{"err": err.Error()}})
 			return nil, err
@@ -58,7 +58,7 @@ func (l *GetAgentListLogic) GetAgentList(req *types.GetAgentListReq) (resp *type
 		return res, nil
 	}
 
-	rpcRes, err := ai.ListAgents(l.ctx, nil, &aitype.ListAgentsReq{
+	rpcRes, err := agent.ListAgents(l.ctx, nil, &agenttype.ListAgentsReq{
 		Source:   req.Source,
 		Config:   req.Config,
 		Status:   int32(req.Status),

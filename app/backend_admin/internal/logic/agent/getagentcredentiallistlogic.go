@@ -24,14 +24,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type GetAgentCredentialListLogic struct {
@@ -50,7 +50,7 @@ func NewGetAgentCredentialListLogic(ctx context.Context, svcCtx *svc.ServiceCont
 
 // GetAgentCredentialList 后台只列平台官方通道（scope=platform）。个人通道由客户端自助管理，不在此暴露。
 func (l *GetAgentCredentialListLogic) GetAgentCredentialList(req *types.GetAgentCredentialListReq) (resp *types.GetAgentCredentialListRes, err error) {
-	rpcRes, err := ai.ListAgentCredentials(l.ctx, nil, &aitype.ListAgentCredentialsReq{
+	rpcRes, err := agent.ListAgentCredentials(l.ctx, nil, &agenttype.ListAgentCredentialsReq{
 		Scope:  "platform",
 		Status: int32(req.Status),
 	})

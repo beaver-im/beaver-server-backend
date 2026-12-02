@@ -13,14 +13,14 @@ import (
 	"context"
 	"net/http"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 // expertHeader 把管理员身份透传为 AI 侧 console.*_expert 需要的 Beaver-User-Id。
@@ -43,7 +43,7 @@ func NewGetExpertListLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 }
 
 func (l *GetExpertListLogic) GetExpertList(req *types.GetExpertListReq) (resp *types.GetExpertListRes, err error) {
-	rpcRes, err := ai.ListExperts(l.ctx, expertHeader(req.AdminID), &aitype.ListExpertsReq{
+	rpcRes, err := agent.ListExperts(l.ctx, expertHeader(req.AdminID), &agenttype.ListExpertsReq{
 		Page:     int32(req.Page),
 		PageSize: int32(req.PageSize),
 		Source:   req.Source,

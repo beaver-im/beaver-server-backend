@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type CreateExpertLogic struct {
@@ -33,7 +33,7 @@ func NewCreateExpertLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Crea
 }
 
 func (l *CreateExpertLogic) CreateExpert(req *types.CreateExpertReq) (resp *types.CreateExpertRes, err error) {
-	rpcRes, err := ai.CreateExpert(l.ctx, expertHeader(req.AdminID), &aitype.CreateExpertReq{
+	rpcRes, err := agent.CreateExpert(l.ctx, expertHeader(req.AdminID), &agenttype.CreateExpertReq{
 		Name:         req.Name,
 		Description:  req.Description,
 		Avatar:       req.Avatar,

@@ -24,14 +24,14 @@ package knowledge
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type ReindexKnowledgeDocumentLogic struct {
@@ -45,7 +45,7 @@ func NewReindexKnowledgeDocumentLogic(ctx context.Context, svcCtx *svc.ServiceCo
 }
 
 func (l *ReindexKnowledgeDocumentLogic) ReindexKnowledgeDocument(req *types.ReindexKnowledgeDocumentReq) (resp *types.ReindexKnowledgeDocumentRes, err error) {
-	_, err = ai.ReindexDocument(l.ctx, nil, &aitype.ReindexDocumentReq{
+	_, err = agent.ReindexDocument(l.ctx, nil, &agenttype.ReindexDocumentReq{
 		DocumentId: req.DocumentID,
 	})
 	if err != nil {

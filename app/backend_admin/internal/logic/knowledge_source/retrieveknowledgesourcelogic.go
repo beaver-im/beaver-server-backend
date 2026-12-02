@@ -14,7 +14,7 @@ import (
 	"errors"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
@@ -22,7 +22,7 @@ import (
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
 	"github.com/beaver-im/beaver-server-backend/app/backend_models"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type RetrieveKnowledgeSourceLogic struct {
@@ -62,7 +62,7 @@ func (l *RetrieveKnowledgeSourceLogic) RetrieveKnowledgeSource(req *types.Retrie
 		topK = backend_models.DefaultAgentKnowledgeSourceTopK
 	}
 
-	res, rpcErr := ai.RetrieveCollection(l.ctx, nil, &aitype.RetrieveCollectionReq{
+	res, rpcErr := agent.RetrieveCollection(l.ctx, nil, &agenttype.RetrieveCollectionReq{
 		CollectionId: collectionID,
 		Query:        query,
 		TopK:         int32(topK),

@@ -14,7 +14,7 @@ import (
 	"errors"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
@@ -22,7 +22,7 @@ import (
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
 	"github.com/beaver-im/beaver-server-backend/app/backend_models"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type SaveKnowledgeSourceLogic struct {
@@ -58,7 +58,7 @@ func (l *SaveKnowledgeSourceLogic) SaveKnowledgeSource(req *types.SaveKnowledgeS
 			topK = backend_models.DefaultAgentKnowledgeSourceTopK
 		}
 		// 新建知识源时同步建一个 platform 索引集合，文档引用（在线文档 / 本地文件）都挂在这个集合上。
-		collRes, collErr := ai.CreateCollection(l.ctx, nil, &aitype.CreateCollectionReq{
+		collRes, collErr := agent.CreateCollection(l.ctx, nil, &agenttype.CreateCollectionReq{
 			Name:        name,
 		})
 		if collErr != nil {

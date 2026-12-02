@@ -24,14 +24,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type SaveAiAssistantLogic struct {
@@ -45,7 +45,7 @@ func NewSaveAiAssistantLogic(ctx context.Context, svcCtx *svc.ServiceContext) *S
 }
 
 func (l *SaveAiAssistantLogic) SaveAiAssistant(req *types.SaveAiAssistantReq) (resp *types.SaveAiAssistantRes, err error) {
-	_, err = ai.SaveAiAssistant(l.ctx, nil, &aitype.SaveAiAssistantReq{
+	_, err = agent.SaveAiAssistant(l.ctx, nil, &agenttype.SaveAiAssistantReq{
 		Scene:   req.Scene,
 		AgentID: req.AgentID,
 		Name:    req.Name,

@@ -24,14 +24,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type DeleteAgentModelLogic struct {
@@ -45,7 +45,7 @@ func NewDeleteAgentModelLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 }
 
 func (l *DeleteAgentModelLogic) DeleteAgentModel(req *types.DeleteAgentModelReq) (resp *types.DeleteAgentModelRes, err error) {
-	_, err = ai.DeleteAgentModel(l.ctx, nil, &aitype.DeleteAgentModelReq{
+	_, err = agent.DeleteAgentModel(l.ctx, nil, &agenttype.DeleteAgentModelReq{
 		ModelId: req.ModelID,
 		Source:  req.Source,
 		UserId:  req.UserID,

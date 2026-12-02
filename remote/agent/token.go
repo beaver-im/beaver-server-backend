@@ -19,7 +19,7 @@
  * beaver-server-header-v1
  */
 
-package ai
+package agent
 
 import (
 	"context"
@@ -41,7 +41,7 @@ func GetToken(ctx context.Context, clientID, clientSecret string) (string, int, 
 	form.Set("client_id", clientID)
 	form.Set("client_secret", clientSecret)
 
-	out, err := ajax.PostForm[remotetype.TokenResponse](ctx, commonconfig.AiUrl+"/beaver-ai/api/ai/machine/v1/token", nil, form)
+	out, err := ajax.PostForm[remotetype.TokenResponse](ctx, commonconfig.AgentUrl+"/beaver-ai/api/ai/machine/v1/token", nil, form)
 	if err != nil {
 		return "", 0, fmt.Errorf("换票失败: %w", err)
 	}

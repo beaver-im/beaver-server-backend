@@ -29,7 +29,7 @@ import (
 	"github.com/beaver-im/beaver-server-backend/core/coregorm"
 	"github.com/beaver-im/beaver-server-backend/core/coreredis"
 	versionPkg "github.com/beaver-im/beaver-server-backend/core/version"
-	aicli "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agentcli "github.com/beaver-im/beaver-server-backend/remote/agent"
 	circlecli "github.com/beaver-im/beaver-server-backend/remote/circle"
 	doccli "github.com/beaver-im/beaver-server-backend/remote/doc"
 	momentcli "github.com/beaver-im/beaver-server-backend/remote/moment"
@@ -56,7 +56,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	client := coreredis.InitRedis(c.Redis.Addr, c.Redis.Password, c.Redis.Db)
 
 	// 出站 S2S：Load 解析层级注册表并灌各域地址，remote 包 Init 只灌密钥。
-	// logic 直接用包级函数（server.UserListInfo / ai.CreateAgent），svc 不持有任何客户端。
+	// logic 直接用包级函数（server.UserListInfo / agent.CreateAgent），svc 不持有任何客户端。
 	commonconfig.Load(c.RemoteProxy)
 
 	// fail-closed：backend 用到 A 主体全部六域，解析后地址缺一就别启动。
@@ -75,7 +75,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	}
 
 	server.Init(c.Name)
-	aicli.Init(c.Name, c.RemoteProxy.Agent.ClientSecret)
+	agentcli.Init(c.Name, c.RemoteProxy.Agent.ClientSecret)
 	opencli.Init(c.Name, c.RemoteProxy.Open.ClientSecret)
 	momentcli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)
 	circlecli.Init(c.Name, c.RemoteProxy.Social.ClientSecret)

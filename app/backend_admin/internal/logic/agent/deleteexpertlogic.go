@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type DeleteExpertLogic struct {
@@ -33,7 +33,7 @@ func NewDeleteExpertLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Dele
 }
 
 func (l *DeleteExpertLogic) DeleteExpert(req *types.DeleteExpertReq) (resp *types.DeleteExpertRes, err error) {
-	_, err = ai.DeleteExpert(l.ctx, expertHeader(req.AdminID), &aitype.DeleteExpertReq{AgentID: req.AgentID})
+	_, err = agent.DeleteExpert(l.ctx, expertHeader(req.AdminID), &agenttype.DeleteExpertReq{AgentID: req.AgentID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "删除专家失败", Data: map[string]any{"err": err.Error()}})
 		return nil, err

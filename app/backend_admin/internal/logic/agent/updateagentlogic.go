@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type UpdateAgentLogic struct {
@@ -37,7 +37,7 @@ func (l *UpdateAgentLogic) UpdateAgent(req *types.UpdateAgentReq) (resp *types.U
 		l.logger.Error(model.LogMsg{Text: "更新AI应用：知识库绑定校验失败", Data: map[string]any{"agentId": req.AgentID, "err": err.Error()}})
 		return nil, err
 	}
-	_, err = ai.UpdateAgent(l.ctx, nil, &aitype.UpdateAgentReq{
+	_, err = agent.UpdateAgent(l.ctx, nil, &agenttype.UpdateAgentReq{
 		AgentID:      req.AgentID,
 		Name:         req.Name,
 		Description:  req.Description,

@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type DeleteAgentMcpServerLogic struct {
@@ -33,7 +33,7 @@ func NewDeleteAgentMcpServerLogic(ctx context.Context, svcCtx *svc.ServiceContex
 }
 
 func (l *DeleteAgentMcpServerLogic) DeleteAgentMcpServer(req *types.DeleteAgentMcpServerReq) (resp *types.DeleteAgentMcpServerRes, err error) {
-	_, err = ai.DeleteAgentMcpServer(l.ctx, nil, &aitype.DeleteAgentMcpServerReq{
+	_, err = agent.DeleteAgentMcpServer(l.ctx, nil, &agenttype.DeleteAgentMcpServerReq{
 		McpServerId: req.McpServerID,
 	})
 	if err != nil {

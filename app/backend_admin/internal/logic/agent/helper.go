@@ -27,10 +27,10 @@ import (
 	"fmt"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 // validateKnowledgeBindings 保存 Agent 时校验其 knowledge_ids 绑定：
@@ -51,7 +51,7 @@ func validateKnowledgeBindings(ctx context.Context, svcCtx *svc.ServiceContext, 
 		if id == "" {
 			continue
 		}
-		res, err := ai.GetCollection(ctx, nil, &aitype.GetCollectionReq{CollectionId: id})
+		res, err := agent.GetCollection(ctx, nil, &agenttype.GetCollectionReq{CollectionId: id})
 		if err != nil {
 			return fmt.Errorf("校验知识库绑定失败 %s: %w", id, err)
 		}

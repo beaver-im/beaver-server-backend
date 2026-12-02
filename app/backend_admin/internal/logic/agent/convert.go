@@ -11,24 +11,24 @@ package agent
 
 import (
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 // toAITypeConfigDetail 产品 API configDetail → AI 侧 config_detail。
 // 两者同构（type + prompt/workflow 原始 JSON），字段直接拷贝，不做任何字段级映射。
-func toAITypeConfigDetail(d *types.AgentConfigDetail) *aitype.AgentConfigDetail {
+func toAITypeConfigDetail(d *types.AgentConfigDetail) *agenttype.AgentConfigDetail {
 	if d == nil {
 		return nil
 	}
-	return &aitype.AgentConfigDetail{
+	return &agenttype.AgentConfigDetail{
 		Type:     d.Type,
 		Prompt:   d.Prompt,
 		Workflow: d.Workflow,
 	}
 }
 
-// toAgentInfo aitype.AgentItem → 后台 types.AgentInfo（config/configDetail 同构透传）。
-func toAgentInfo(a *aitype.AgentItem) types.AgentInfo {
+// toAgentInfo agenttype.AgentItem → 后台 types.AgentInfo（config/configDetail 同构透传）。
+func toAgentInfo(a *agenttype.AgentItem) types.AgentInfo {
 	info := types.AgentInfo{
 		AgentID:      a.AgentID,
 		Name:         a.Name,
@@ -51,8 +51,8 @@ func toAgentInfo(a *aitype.AgentItem) types.AgentInfo {
 	return info
 }
 
-// toAgentToolInfo aitype.AgentToolItem → 后台 types.AgentToolInfo
-func toAgentToolInfo(t *aitype.AgentToolItem) types.AgentToolInfo {
+// toAgentToolInfo agenttype.AgentToolItem → 后台 types.AgentToolInfo
+func toAgentToolInfo(t *agenttype.AgentToolItem) types.AgentToolInfo {
 	return types.AgentToolInfo{
 		ToolID:      t.ToolId,
 		Name:        t.Name,
@@ -62,8 +62,8 @@ func toAgentToolInfo(t *aitype.AgentToolItem) types.AgentToolInfo {
 	}
 }
 
-// toAgentMcpServerInfo aitype.AgentMcpServerItem → 后台 types.AgentMcpServerInfo
-func toAgentMcpServerInfo(s *aitype.AgentMcpServerItem) types.AgentMcpServerInfo {
+// toAgentMcpServerInfo agenttype.AgentMcpServerItem → 后台 types.AgentMcpServerInfo
+func toAgentMcpServerInfo(s *agenttype.AgentMcpServerItem) types.AgentMcpServerInfo {
 	return types.AgentMcpServerInfo{
 		McpServerID: s.McpServerId,
 		Name:        s.Name,

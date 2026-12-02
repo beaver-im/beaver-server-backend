@@ -14,14 +14,14 @@ import (
 	"errors"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type ListKnowledgeSourceDocLogic struct {
@@ -50,7 +50,7 @@ func (l *ListKnowledgeSourceDocLogic) ListKnowledgeSourceDoc(req *types.ListKnow
 		return &types.ListKnowledgeSourceDocRes{List: []types.KnowledgeSourceDoc{}, Total: 0}, nil
 	}
 
-	res, rpcErr := ai.ListDocuments(l.ctx, nil, &aitype.ListDocumentsReq{
+	res, rpcErr := agent.ListDocuments(l.ctx, nil, &agenttype.ListDocumentsReq{
 		CollectionId: collectionID,
 		Page:         1,
 		PageSize:     200,

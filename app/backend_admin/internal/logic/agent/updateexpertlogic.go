@@ -13,14 +13,14 @@ import (
 	"context"
 	"net/http"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type UpdateExpertLogic struct {
@@ -34,7 +34,7 @@ func NewUpdateExpertLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Upda
 }
 
 func (l *UpdateExpertLogic) UpdateExpert(req *types.UpdateExpertReq) (resp *types.UpdateExpertRes, err error) {
-	_, err = ai.UpdateExpert(l.ctx, http.Header{}, &aitype.UpdateExpertReq{
+	_, err = agent.UpdateExpert(l.ctx, http.Header{}, &agenttype.UpdateExpertReq{
 		AgentID:      req.AgentID,
 		Name:         req.Name,
 		Description:  req.Description,

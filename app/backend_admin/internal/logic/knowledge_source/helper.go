@@ -22,14 +22,14 @@ import (
 	"strings"
 	"time"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_models"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 
 	"gorm.io/gorm"
 )
@@ -104,7 +104,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 	if marshalErr != nil {
 		return marshalErr
 	}
-	assistantRes, err := ai.GetAiAssistant(ctx, nil, &aitype.GetAiAssistantReq{Scene: scene})
+	assistantRes, err := agent.GetAiAssistant(ctx, nil, &agenttype.GetAiAssistantReq{Scene: scene})
 	if err != nil {
 		logger.Error(model.LogMsg{Text: "查询场景 Agent 绑定失败", Data: map[string]interface{}{"scene": scene, "err": err.Error()}})
 		return errors.New("同步检索配置失败")
@@ -114,7 +114,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 		agentID = strings.TrimSpace(assistantRes.Assistant.AgentID)
 	}
 	if agentID == "" {
-		createRes, createErr := ai.CreateAgent(ctx, nil, &aitype.CreateAgentReq{
+		createRes, createErr := agent.CreateAgent(ctx, nil, &agenttype.CreateAgentReq{
 			Name:         scene,
 			Source:       "custom",
 			KnowledgeIds: string(payload),
@@ -125,7 +125,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 			return errors.New("同步检索配置失败")
 		}
 		agentID = createRes.AgentID
-		if _, bindErr := ai.SaveAiAssistant(ctx, nil, &aitype.SaveAiAssistantReq{
+		if _, bindErr := agent.SaveAiAssistant(ctx, nil, &agenttype.SaveAiAssistantReq{
 			Scene: scene, AgentID: agentID, Status: 1,
 		}); bindErr != nil {
 			logger.Error(model.LogMsg{Text: "绑定场景 Agent 失败", Data: map[string]interface{}{"scene": scene, "err": bindErr.Error()}})
@@ -133,7 +133,7 @@ func syncSceneKnowledgeIDs(ctx context.Context, svcCtx *svc.ServiceContext, logg
 		}
 		return nil
 	}
-	if _, updateErr := ai.UpdateAgent(ctx, nil, &aitype.UpdateAgentReq{
+	if _, updateErr := agent.UpdateAgent(ctx, nil, &agenttype.UpdateAgentReq{
 		AgentID:      agentID,
 		KnowledgeIds: string(payload),
 	}); updateErr != nil {
@@ -148,7 +148,7 @@ func collectionDocCount(ctx context.Context, svcCtx *svc.ServiceContext, logger 
 	if collectionID == "" {
 		return 0
 	}
-	res, rpcErr := ai.ListDocuments(ctx, nil, &aitype.ListDocumentsReq{
+	res, rpcErr := agent.ListDocuments(ctx, nil, &agenttype.ListDocumentsReq{
 		CollectionId: collectionID,
 		Page:         1,
 		PageSize:     1,

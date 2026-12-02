@@ -13,14 +13,14 @@ import (
 	"context"
 	"strings"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type CreateAgentLogic struct {
@@ -38,7 +38,7 @@ func (l *CreateAgentLogic) CreateAgent(req *types.CreateAgentReq) (resp *types.C
 		l.logger.Error(model.LogMsg{Text: "创建AI应用：知识库绑定校验失败", Data: map[string]any{"err": err.Error()}})
 		return nil, err
 	}
-	rpcRes, err := ai.CreateAgent(l.ctx, nil, &aitype.CreateAgentReq{
+	rpcRes, err := agent.CreateAgent(l.ctx, nil, &agenttype.CreateAgentReq{
 		AgentID:      req.AgentID,
 		Name:         req.Name,
 		Description:  req.Description,
@@ -56,7 +56,7 @@ func (l *CreateAgentLogic) CreateAgent(req *types.CreateAgentReq) (resp *types.C
 	}
 	// 场景入口：创建大脑后只写 scene↔agent_id 绑定，不往 Agent 上复制 scene。
 	if strings.TrimSpace(req.Scene) != "" {
-		if _, bindErr := ai.SaveAiAssistant(l.ctx, nil, &aitype.SaveAiAssistantReq{
+		if _, bindErr := agent.SaveAiAssistant(l.ctx, nil, &agenttype.SaveAiAssistantReq{
 			Scene: req.Scene, AgentID: rpcRes.AgentID, Status: int32(req.Status),
 		}); bindErr != nil {
 			l.logger.Error(model.LogMsg{Text: "绑定场景到 Agent 失败", Data: map[string]any{"err": bindErr.Error()}})

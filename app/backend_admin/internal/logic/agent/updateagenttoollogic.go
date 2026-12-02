@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type UpdateAgentToolLogic struct {
@@ -33,7 +33,7 @@ func NewUpdateAgentToolLogic(ctx context.Context, svcCtx *svc.ServiceContext) *U
 }
 
 func (l *UpdateAgentToolLogic) UpdateAgentTool(req *types.UpdateAgentToolReq) (resp *types.UpdateAgentToolRes, err error) {
-	_, err = ai.UpdateAgentTool(l.ctx, nil, &aitype.UpdateAgentToolReq{
+	_, err = agent.UpdateAgentTool(l.ctx, nil, &agenttype.UpdateAgentToolReq{
 		ToolId:      req.ToolID,
 		Name:        req.Name,
 		Description: req.Description,

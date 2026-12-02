@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type UpdateAgentMcpServerLogic struct {
@@ -33,7 +33,7 @@ func NewUpdateAgentMcpServerLogic(ctx context.Context, svcCtx *svc.ServiceContex
 }
 
 func (l *UpdateAgentMcpServerLogic) UpdateAgentMcpServer(req *types.UpdateAgentMcpServerReq) (resp *types.UpdateAgentMcpServerRes, err error) {
-	_, err = ai.UpdateAgentMcpServer(l.ctx, nil, &aitype.UpdateAgentMcpServerReq{
+	_, err = agent.UpdateAgentMcpServer(l.ctx, nil, &agenttype.UpdateAgentMcpServerReq{
 		McpServerId: req.McpServerID,
 		Name:        req.Name,
 		Status:      int32(req.Status),

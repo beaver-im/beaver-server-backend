@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type DeleteAgentToolLogic struct {
@@ -33,7 +33,7 @@ func NewDeleteAgentToolLogic(ctx context.Context, svcCtx *svc.ServiceContext) *D
 }
 
 func (l *DeleteAgentToolLogic) DeleteAgentTool(req *types.DeleteAgentToolReq) (resp *types.DeleteAgentToolRes, err error) {
-	_, err = ai.DeleteAgentTool(l.ctx, nil, &aitype.DeleteAgentToolReq{
+	_, err = agent.DeleteAgentTool(l.ctx, nil, &agenttype.DeleteAgentToolReq{
 		ToolId: req.ToolID,
 	})
 	if err != nil {

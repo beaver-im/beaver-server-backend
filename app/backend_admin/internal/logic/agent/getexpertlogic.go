@@ -12,14 +12,14 @@ package agent
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type GetExpertLogic struct {
@@ -33,7 +33,7 @@ func NewGetExpertLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetExpe
 }
 
 func (l *GetExpertLogic) GetExpert(req *types.GetExpertReq) (resp *types.GetExpertRes, err error) {
-	rpcRes, err := ai.GetExpert(l.ctx, expertHeader(req.AdminID), &aitype.GetExpertReq{AgentID: req.AgentID})
+	rpcRes, err := agent.GetExpert(l.ctx, expertHeader(req.AdminID), &agenttype.GetExpertReq{AgentID: req.AgentID})
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "获取专家详情失败", Data: map[string]any{"err": err.Error()}})
 		return nil, err

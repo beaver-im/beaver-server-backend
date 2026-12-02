@@ -24,14 +24,14 @@ package knowledge
 import (
 	"context"
 
-	ai "github.com/beaver-im/beaver-server-backend/remote/ai"
+	agent "github.com/beaver-im/beaver-server-backend/remote/agent"
 
 	beaverlog "github.com/beaver-im/beaver-server-backend/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
 
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/svc"
 	"github.com/beaver-im/beaver-server-backend/app/backend_admin/internal/types"
-	aitype "github.com/beaver-im/beaver-server-backend/types/remote/ai"
+	agenttype "github.com/beaver-im/beaver-server-backend/types/remote/agent"
 )
 
 type UpdateKnowledgeCollectionLogic struct {
@@ -45,7 +45,7 @@ func NewUpdateKnowledgeCollectionLogic(ctx context.Context, svcCtx *svc.ServiceC
 }
 
 func (l *UpdateKnowledgeCollectionLogic) UpdateKnowledgeCollection(req *types.UpdateKnowledgeCollectionReq) (resp *types.UpdateKnowledgeCollectionRes, err error) {
-	_, err = ai.UpdateCollection(l.ctx, nil, &aitype.UpdateCollectionReq{
+	_, err = agent.UpdateCollection(l.ctx, nil, &agenttype.UpdateCollectionReq{
 		CollectionId: req.CollectionID,
 		Name:         req.Name,
 		Description:  req.Description,
