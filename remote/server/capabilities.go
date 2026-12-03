@@ -123,11 +123,11 @@ func BatchDeleteFiles(ctx context.Context, header http.Header, in *servertype.Ba
 }
 
 func CreateApp(ctx context.Context, header http.Header, in *servertype.CreateAppReq) (*servertype.CreateAppRes, error) {
-	return Post[servertype.CreateAppRes](ctx, "platform", "/beaver/api/platform/admin/v1/create_app", header, in)
+	return Post[servertype.CreateAppRes](ctx, "platform", "/beaver/api/platform/update/v1/create_app", header, in)
 }
 
 func CreateArchitecture(ctx context.Context, header http.Header, in *servertype.CreateArchitectureReq) (*servertype.CreateArchitectureRes, error) {
-	return Post[servertype.CreateArchitectureRes](ctx, "platform", "/beaver/api/platform/admin/v1/create_architecture", header, in)
+	return Post[servertype.CreateArchitectureRes](ctx, "platform", "/beaver/api/platform/update/v1/create_architecture", header, in)
 }
 
 func CreateCredential(ctx context.Context, header http.Header, in *servertype.CreateCredentialReq) (*servertype.CreateCredentialRes, error) {
@@ -135,15 +135,15 @@ func CreateCredential(ctx context.Context, header http.Header, in *servertype.Cr
 }
 
 func CreateVersion(ctx context.Context, header http.Header, in *servertype.CreateVersionReq) (*servertype.CreateVersionRes, error) {
-	return Post[servertype.CreateVersionRes](ctx, "platform", "/beaver/api/platform/admin/v1/create_version", header, in)
+	return Post[servertype.CreateVersionRes](ctx, "platform", "/beaver/api/platform/update/v1/create_version", header, in)
 }
 
 func CreateWorkbenchApp(ctx context.Context, header http.Header, in *servertype.CreateWorkbenchAppReq) (*servertype.CreateWorkbenchAppRes, error) {
-	return Post[servertype.CreateWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/admin/v1/create_workbench_app", header, in)
+	return Post[servertype.CreateWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/workbench/v1/create_workbench_app", header, in)
 }
 
 func DeleteFeedback(ctx context.Context, header http.Header, in *servertype.DeleteFeedbackReq) (*servertype.DeleteFeedbackRes, error) {
-	return Post[servertype.DeleteFeedbackRes](ctx, "platform", "/beaver/api/platform/admin/v1/delete_feedback", header, in)
+	return Post[servertype.DeleteFeedbackRes](ctx, "platform", "/beaver/api/platform/feedback/v1/delete_feedback", header, in)
 }
 
 func DeleteFile(ctx context.Context, header http.Header, in *servertype.DeleteFileReq) (*servertype.DeleteFileRes, error) {
@@ -151,19 +151,19 @@ func DeleteFile(ctx context.Context, header http.Header, in *servertype.DeleteFi
 }
 
 func DeleteVersion(ctx context.Context, header http.Header, in *servertype.DeleteVersionReq) (*servertype.DeleteVersionRes, error) {
-	return Post[servertype.DeleteVersionRes](ctx, "platform", "/beaver/api/platform/admin/v1/delete_version", header, in)
+	return Post[servertype.DeleteVersionRes](ctx, "platform", "/beaver/api/platform/update/v1/delete_version", header, in)
 }
 
 func DeleteWorkbenchApp(ctx context.Context, header http.Header, in *servertype.DeleteWorkbenchAppReq) (*servertype.DeleteWorkbenchAppRes, error) {
-	return Post[servertype.DeleteWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/admin/v1/delete_workbench_app", header, in)
+	return Post[servertype.DeleteWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/workbench/v1/delete_workbench_app", header, in)
 }
 
 func GetContentReport(ctx context.Context, header http.Header, in *servertype.GetContentReportReq) (*servertype.GetContentReportRes, error) {
-	return Post[servertype.GetContentReportRes](ctx, "platform", "/beaver/api/platform/admin/v1/get_content_report", header, in)
+	return Post[servertype.GetContentReportRes](ctx, "platform", "/beaver/api/platform/report/v1/get_content_report", header, in)
 }
 
 func GetFeedback(ctx context.Context, header http.Header, in *servertype.GetFeedbackReq) (*servertype.GetFeedbackRes, error) {
-	return Post[servertype.GetFeedbackRes](ctx, "platform", "/beaver/api/platform/admin/v1/get_feedback", header, in)
+	return Post[servertype.GetFeedbackRes](ctx, "platform", "/beaver/api/platform/feedback/v1/get_feedback", header, in)
 }
 
 func GetFileById(ctx context.Context, header http.Header, in *servertype.GetFileByIdReq) (*servertype.GetFileByIdRes, error) {
@@ -179,23 +179,23 @@ func GetFileDetail(ctx context.Context, header http.Header, in *servertype.GetFi
 }
 
 func GetWorkbenchApp(ctx context.Context, header http.Header, in *servertype.GetWorkbenchAppReq) (*servertype.GetWorkbenchAppRes, error) {
-	return Post[servertype.GetWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/admin/v1/get_workbench_app", header, in)
+	return Post[servertype.GetWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/workbench/v1/get_workbench_app", header, in)
 }
 
 func HandleFeedback(ctx context.Context, header http.Header, in *servertype.HandleFeedbackReq) (*servertype.HandleFeedbackRes, error) {
-	return Post[servertype.HandleFeedbackRes](ctx, "platform", "/beaver/api/platform/admin/v1/handle_feedback", header, in)
+	return Post[servertype.HandleFeedbackRes](ctx, "platform", "/beaver/api/platform/feedback/v1/handle_feedback", header, in)
 }
 
 func ListAppVersions(ctx context.Context, header http.Header, in *servertype.ListAppVersionsReq) (*servertype.ListAppVersionsRes, error) {
-	return Post[servertype.ListAppVersionsRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_app_versions", header, in)
+	return Post[servertype.ListAppVersionsRes](ctx, "platform", "/beaver/api/platform/update/v1/list_app_versions", header, in)
 }
 
 func ListApps(ctx context.Context, header http.Header, in *servertype.ListAppsReq) (*servertype.ListAppsRes, error) {
-	return Post[servertype.ListAppsRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_apps", header, in)
+	return Post[servertype.ListAppsRes](ctx, "platform", "/beaver/api/platform/update/v1/list_apps", header, in)
 }
 
 func ListArchitectures(ctx context.Context, header http.Header, in *servertype.ListArchitecturesReq) (*servertype.ListArchitecturesRes, error) {
-	return Post[servertype.ListArchitecturesRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_architectures", header, in)
+	return Post[servertype.ListArchitecturesRes](ctx, "platform", "/beaver/api/platform/update/v1/list_architectures", header, in)
 }
 
 func ListChatMessages(ctx context.Context, header http.Header, in *servertype.ListChatMessagesReq) (*servertype.ListChatMessagesRes, error) {
@@ -203,7 +203,7 @@ func ListChatMessages(ctx context.Context, header http.Header, in *servertype.Li
 }
 
 func ListContentReports(ctx context.Context, header http.Header, in *servertype.ListContentReportsReq) (*servertype.ListContentReportsRes, error) {
-	return Post[servertype.ListContentReportsRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_content_reports", header, in)
+	return Post[servertype.ListContentReportsRes](ctx, "platform", "/beaver/api/platform/report/v1/list_content_reports", header, in)
 }
 
 func ListConversations(ctx context.Context, header http.Header, in *servertype.ListConversationsReq) (*servertype.ListConversationsRes, error) {
@@ -223,7 +223,7 @@ func ListEmojis(ctx context.Context, header http.Header, in *servertype.ListEmoj
 }
 
 func ListFeedback(ctx context.Context, header http.Header, in *servertype.ListFeedbackReq) (*servertype.ListFeedbackRes, error) {
-	return Post[servertype.ListFeedbackRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_feedback", header, in)
+	return Post[servertype.ListFeedbackRes](ctx, "platform", "/beaver/api/platform/feedback/v1/list_feedback", header, in)
 }
 
 func ListFiles(ctx context.Context, header http.Header, in *servertype.ListFilesReq) (*servertype.ListFilesRes, error) {
@@ -251,7 +251,7 @@ func ListGroups(ctx context.Context, header http.Header, in *servertype.ListGrou
 }
 
 func ListReleasePolicies(ctx context.Context, header http.Header, in *servertype.ListReleasePoliciesReq) (*servertype.ListReleasePoliciesRes, error) {
-	return Post[servertype.ListReleasePoliciesRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_release_policies", header, in)
+	return Post[servertype.ListReleasePoliciesRes](ctx, "platform", "/beaver/api/platform/update/v1/list_release_policies", header, in)
 }
 
 func ListUserDevices(ctx context.Context, header http.Header, in *servertype.ListUserDevicesReq) (*servertype.ListUserDevicesRes, error) {
@@ -263,11 +263,11 @@ func ListUsers(ctx context.Context, header http.Header, in *servertype.ListUsers
 }
 
 func ListVersions(ctx context.Context, header http.Header, in *servertype.ListVersionsReq) (*servertype.ListVersionsRes, error) {
-	return Post[servertype.ListVersionsRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_versions", header, in)
+	return Post[servertype.ListVersionsRes](ctx, "platform", "/beaver/api/platform/update/v1/list_versions", header, in)
 }
 
 func ListWorkbenchApps(ctx context.Context, header http.Header, in *servertype.ListWorkbenchAppsReq) (*servertype.ListWorkbenchAppsRes, error) {
-	return Post[servertype.ListWorkbenchAppsRes](ctx, "platform", "/beaver/api/platform/admin/v1/list_workbench_apps", header, in)
+	return Post[servertype.ListWorkbenchAppsRes](ctx, "platform", "/beaver/api/platform/workbench/v1/list_workbench_apps", header, in)
 }
 
 func ResetPassword(ctx context.Context, header http.Header, in *servertype.ResetPasswordReq) (*servertype.ResetPasswordRes, error) {
@@ -287,7 +287,7 @@ func SaveFile(ctx context.Context, header http.Header, in *servertype.SaveFileRe
 }
 
 func UpdateArchitecture(ctx context.Context, header http.Header, in *servertype.UpdateArchitectureReq) (*servertype.UpdateArchitectureRes, error) {
-	return Post[servertype.UpdateArchitectureRes](ctx, "platform", "/beaver/api/platform/admin/v1/update_architecture", header, in)
+	return Post[servertype.UpdateArchitectureRes](ctx, "platform", "/beaver/api/platform/update/v1/update_architecture", header, in)
 }
 
 func UpdateChatMessages(ctx context.Context, header http.Header, in *servertype.UpdateChatMessagesReq) (*servertype.UpdateChatMessagesRes, error) {
@@ -295,7 +295,7 @@ func UpdateChatMessages(ctx context.Context, header http.Header, in *servertype.
 }
 
 func UpdateContentReports(ctx context.Context, header http.Header, in *servertype.UpdateContentReportsReq) (*servertype.UpdateContentReportsRes, error) {
-	return Post[servertype.UpdateContentReportsRes](ctx, "platform", "/beaver/api/platform/admin/v1/update_content_reports", header, in)
+	return Post[servertype.UpdateContentReportsRes](ctx, "platform", "/beaver/api/platform/report/v1/update_content_reports", header, in)
 }
 
 func UpdateEmojiPackageContent(ctx context.Context, header http.Header, in *servertype.UpdateEmojiPackageContentReq) (*servertype.UpdateEmojiPackageContentRes, error) {
@@ -327,9 +327,9 @@ func UpdateUsersStatus(ctx context.Context, header http.Header, in *servertype.U
 }
 
 func UpdateWorkbenchApp(ctx context.Context, header http.Header, in *servertype.UpdateWorkbenchAppReq) (*servertype.UpdateWorkbenchAppRes, error) {
-	return Post[servertype.UpdateWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/admin/v1/update_workbench_app", header, in)
+	return Post[servertype.UpdateWorkbenchAppRes](ctx, "platform", "/beaver/api/platform/workbench/v1/update_workbench_app", header, in)
 }
 
 func UpsertReleasePolicy(ctx context.Context, header http.Header, in *servertype.UpsertReleasePolicyReq) (*servertype.UpsertReleasePolicyRes, error) {
-	return Post[servertype.UpsertReleasePolicyRes](ctx, "platform", "/beaver/api/platform/admin/v1/upsert_release_policy", header, in)
+	return Post[servertype.UpsertReleasePolicyRes](ctx, "platform", "/beaver/api/platform/update/v1/upsert_release_policy", header, in)
 }
