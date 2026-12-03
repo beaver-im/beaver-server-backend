@@ -1,106 +1,120 @@
-# 部署配置批量替换规则（beaver-server-admin）
-# 用法：确认下面的 new 值都是真实部署值，再运行 ./config.sh --config config_prod.yaml
+# 部署配置批量替换规则模板（beaver-server-admin / admin_api）—— 骨架，new 全是占位符
+# 用法：复制本文件、把 new 填成真实部署值，再运行 ./config.sh --config <文件名>；生产直接用 config_prod.yaml。
 # 脚本只改写 deploy/dist/ 产物里的服务 yaml（不含 docker-compose.yaml）；app/ 与 deploy/ 源码配置不动。
 #
-# 结构：rules -> 分组 -> 规则列表
-#   - 带 key: 的规则是密钥
-#   - 密钥统一「带前缀短格式」：JWT = beaver-jwt-{user|open|admin}-{32hex}，
-#     S2S = beaver-s2s-{签发方}-{接收方}-{32hex}；前缀只标归属，便于开发时肉眼区分，32hex 提供 122bit 熵
-#   - old 是当前生效值（源码态），new 是目标值（产物态）
-#   - 其他规则是地址/密码，需按实际部署环境手工填写
+# 约定：
+#   - old = 源码态当前生效值（deploy/<服务>/*.yaml 里的原值），不要手改
+#   - new = 目标部署值；仍为 REPLACE_ME_* 的规则被脚本静默跳过，全占位时脚本直接拒绝执行
+#   - 带 key: 的是密钥；带 section: 的只在该 yaml 段标题下替换（gateway 一文件多槽，靠 old 值区分，不写嵌套路径）
+#   - S2S 密钥跨仓配对：改任何一条都要同步对端仓，否则换票或验签失败
 #
-# ⚠️ 本文件含 MySQL / Redis 明文密码 + JWT / S2S 密钥，提交到开源仓库前请脱敏。
-#
-# ★ S2S 密钥跨仓配对铁律（改任何一个都必须同步对端仓，否则验签失败）:
-#   - S2S.Secret（本仓入站验票）仅本仓东西向入站验票，不再同步网关
-#   - S2S.Clients.beaver-server.ClientSecret == beaver-server 侧 open 签发给 server 的值
-#   - S2S.Clients.beaver-admin.ClientSecret == beaver-admin 侧 open 签发给 admin 的值
-#   - RemoteProxy.account.ClientSecret == beaver-server 侧 core 签发给 open 的值
-#   - RemoteProxy.agent.ClientSecret   == beaver-ai 侧 ai 签发给 admin 的值
-#   - RemoteProxy.office.ClientSecret  == beaver-online 侧 doc 签发给 open 的值
-#   - 出站统一走 RemoteProxy.* 的 client_credentials 换票，本服务不自签机器票、不持有对端团队的共用密钥
+# ⚠️ 填入真实值后本文件即含明文密码与密钥，勿直接提交公开仓库。
 
 rules:
-  # ========== 基础设施 ==========
   etcd:
     - name: Etcd 地址（宿主 2379:2379）
-      old: "REPLACE_ME_OLD_01"
-      new: "REPLACE_ME_NEW_01"
+      old: "Etcd: 127.0.0.1:2379"
+      new: "REPLACE_ME_ETCD_01"
 
   mysql:
     - name: MySQL DSN（root 密码 + 宿主映射端口 42718；库 beaver_admin 不变）
-      old: "REPLACE_ME_OLD_02"
-      new: "REPLACE_ME_NEW_02"
+      old: "root:123456@tcp(127.0.0.1:3306)/beaver_admin"
+      new: "REPLACE_ME_MYSQL_01"
 
   redis:
     - name: Redis 地址（宿主映射端口 51594）
-      old: "REPLACE_ME_OLD_03"
-      new: "REPLACE_ME_NEW_03"
+      old: "Addr: 127.0.0.1:6379"
+      new: "REPLACE_ME_REDIS_01"
     - name: Redis 密码
-      old: "REPLACE_ME_OLD_04"
-      new: "REPLACE_ME_NEW_04"
+      old: "Password: '123456'"
+      new: "REPLACE_ME_REDIS_02"
 
-  rocketmq:
-    - name: RocketMQ 地址（宿主 9876:9876）
-      old: "REPLACE_ME_OLD_05"
-      new: "REPLACE_ME_NEW_05"
-
-  # ========== 服务地址 ==========
   addresses:
-    - name: 主站 beaver-server 网关地址（RemoteProxy.account）
-      old: "REPLACE_ME_OLD_06"
-      new: "REPLACE_ME_NEW_06"
-    - name: AI 服务地址（RemoteProxy.agent，ai_api 22200 / agent_api 22300）
-      old: "REPLACE_ME_OLD_07"
-      new: "REPLACE_ME_NEW_07"
-    - name: 在线文档地址（RemoteProxy.office，doc_api 22400）
-      old: "REPLACE_ME_OLD_08"
-      new: "REPLACE_ME_NEW_08"
-    - name: 对外域名 Domain（开发者控制台调用主站的地址）
-      old: "REPLACE_ME_OLD_09"
-      new: "REPLACE_ME_NEW_09"
+    - name: RemoteProxy.account 六域地址
+      old: "http://127.0.0.1:20100"
+      new: "REPLACE_ME_ADDRESSES_01"
+      section: RemoteProxy
+    - name: RemoteProxy.relation
+      old: "http://127.0.0.1:20200"
+      new: "REPLACE_ME_ADDRESSES_02"
+      section: RemoteProxy
+    - name: RemoteProxy.message
+      old: "http://127.0.0.1:20300"
+      new: "REPLACE_ME_ADDRESSES_03"
+      section: RemoteProxy
+    - name: RemoteProxy.asset
+      old: "http://127.0.0.1:20600"
+      new: "REPLACE_ME_ADDRESSES_04"
+      section: RemoteProxy
+    - name: RemoteProxy.notification
+      old: "http://127.0.0.1:21000"
+      new: "REPLACE_ME_ADDRESSES_05"
+      section: RemoteProxy
+    - name: RemoteProxy.platform
+      old: "http://127.0.0.1:21600"
+      new: "REPLACE_ME_ADDRESSES_06"
+      section: RemoteProxy
+    - name: RemoteProxy.social
+      old: "http://127.0.0.1:22100"
+      new: "REPLACE_ME_ADDRESSES_07"
+      section: RemoteProxy
+    - name: RemoteProxy.office(office)
+      old: "http://127.0.0.1:22400"
+      new: "REPLACE_ME_ADDRESSES_08"
+      section: RemoteProxy
+    - name: RemoteProxy.open
+      old: "http://127.0.0.1:21900"
+      new: "REPLACE_ME_ADDRESSES_09"
+      section: RemoteProxy
+    - name: RemoteProxy.agent(agent)
+      old: "http://127.0.0.1:22300"
+      new: "REPLACE_ME_ADDRESSES_10"
+      section: RemoteProxy
+    - name: RemoteProxy.observability
+      old: "http://127.0.0.1:22800"
+      new: "REPLACE_ME_ADDRESSES_11"
+      section: RemoteProxy
 
-  # ========== 密钥 ==========
+  assertion:
+    - name: 网关断言 JWKS（全站同值，kid gateway-2026-11-a9bb0f）
+      old: '{"keys":[{"alg":"ES256","crv":"P-256","kid":"gateway-2026-11","kty":"EC","use":"sig","x":"46Jx5dTVRu4EQsot-rtD1lBS302SYrVJ7EJsHblRtig","y":"wEbsT3a7M4uWO7nZLxM4tHCx9-QN-MnZAOn1jyqC6Zw"}]}'
+      new: "REPLACE_ME_ASSERTION_01"
+
   jwt:
-    - name: JWT 开放平台开发者票（本服务签发、网关 Auth.Developer 验票）
-      key: JWT_OPEN
-      section: Developer
-      old: "REPLACE_ME_OLD_10"
-      new: "REPLACE_ME_NEW_10"
+    - name: JWT 后台管理员票（本服务签发、网关 AuthAdmin 验票）
+      key: JWT_ADMIN
+      section: Auth
+      old: "beaver-jwt-admin-b2135d16210e40058bc10319272bb994"
+      new: "REPLACE_ME_JWT_01"
 
   s2s:
-    # core 团队签发
+    admin:
+      - name: admin 入站验票（S2S.Secret）
+        key: ADMIN
+        old: "beaver-s2s-admin-2a8e5c1d7f4b6039a2c8e5d1f7b40639"
+        new: "REPLACE_ME_S2S_ADMIN_01"
     core:
-      - name: core 签发给 open（RemoteProxy.account.ClientSecret）
-        key: CORE_OPEN
-        old: "REPLACE_ME_OLD_11"
-        new: "REPLACE_ME_NEW_11"
-
-    # open 团队签发（本仓验票）
-    open:
-      - name: open 共用验票密钥（本仓 S2S.Secret，本仓东西向入站）
-        key: OPEN
-        old: "REPLACE_ME_OLD_12"
-        new: "REPLACE_ME_NEW_12"
-      - name: open 签发给 server（本仓 S2S.Clients.beaver-server）
-        key: OPEN_SERVER
-        old: "REPLACE_ME_OLD_13"
-        new: "REPLACE_ME_NEW_13"
-      - name: open 签发给 admin（本仓 S2S.Clients.beaver-admin）
-        key: OPEN_BACKEND
-        old: "REPLACE_ME_OLD_14"
-        new: "REPLACE_ME_NEW_14"
-
-    # ai 团队签发
-    ai:
-      - name: ai 签发给 admin（RemoteProxy.agent.ClientSecret）
-        key: AI_OPEN
-        old: "REPLACE_ME_OLD_15"
-        new: "REPLACE_ME_NEW_15"
-
-    # doc 团队签发（beaver-server-online）
+      - name: core 签发给 admin（RemoteProxy.account）
+        key: CORE_BACKEND
+        old: "beaver-s2s-account-admin-4014803bd8424192ba406a7b2e2fa84b"
+        new: "REPLACE_ME_S2S_CORE_01"
+    social:
+      - name: social 签发给 admin（RemoteProxy.social）
+        key: SOCIAL_BACKEND
+        old: "beaver-s2s-social-admin-2f6a9c3d8e1b4705a9c2e7d3f6b85140"
+        new: "REPLACE_ME_S2S_SOCIAL_01"
     doc:
-      - name: doc 签发给 open（RemoteProxy.office.ClientSecret）
-        key: DOC_OPEN
-        old: "REPLACE_ME_OLD_16"
-        new: "REPLACE_ME_NEW_16"
+      - name: doc 签发给 admin（RemoteProxy.office）
+        key: DOC_BACKEND
+        old: "beaver-s2s-office-admin-6b3e8d1a4f7c2059b6e3a1d8c4f92057"
+        new: "REPLACE_ME_S2S_DOC_01"
+    open:
+      - name: open 签发给 admin（RemoteProxy.open）
+        key: OPEN_BACKEND
+        old: "beaver-s2s-open-admin-5e8b2a1f7c9d4e63a0b5f2d8c7e91364"
+        new: "REPLACE_ME_S2S_OPEN_01"
+    ai:
+      - name: ai 签发给 admin（RemoteProxy.agent）
+        key: AI_BACKEND
+        old: "beaver-s2s-agent-admin-3d9f6a2c8b1e5074d3a9f6c2b8e17405"
+        new: "REPLACE_ME_S2S_AI_01"
