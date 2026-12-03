@@ -27,7 +27,6 @@ import (
 	beaverlog "github.com/beaver-im/beaver-server-admin/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-admin/utils/beaverlog/model"
 	"github.com/beaver-im/beaver-server-admin/utils/jwts"
-	utils "github.com/beaver-im/beaver-server-admin/utils/list"
 
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/types"
@@ -50,11 +49,7 @@ func NewAuthenticationLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Au
 }
 
 func (l *AuthenticationLogic) Authentication(req *types.AuthenticationReq) (resp *types.AuthenticationRes, err error) {
-	if utils.InListByRegex(l.svcCtx.Config.WhiteList, req.ValidPath) {
-		return &types.AuthenticationRes{}, nil
-	}
-
-	claims, err := jwts.ParseToken(req.Token, l.svcCtx.Config.Auth.AccessSecret)
+	claims, err := jwts.ParseToken(req.Token, l.svcCtx.Config.Auth.Admin.AccessSecret)
 	if err != nil {
 		return nil, errors.New("认证失败")
 	}

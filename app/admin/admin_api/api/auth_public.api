@@ -17,8 +17,7 @@ type (
 type (
 	// 网关 Token 校验
 	AuthenticationReq {
-		Token     string `header:"Token,optional"` // string JWT，可选
-		ValidPath string `header:"ValidPath,optional"` // string 当前请求路径，用于白名单判断
+		Token string `header:"Token,optional"` // string JWT，可选
 	}
 	AuthenticationRes {
 		UserID string `json:"userId"` // string 管理员用户 ID

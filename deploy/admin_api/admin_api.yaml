@@ -8,8 +8,9 @@ Log:
   Stat: false
 Timeout: 600000 # 10分钟超时，单位毫秒，文件上传需要更长的处理时间
 Auth:
-  AccessSecret: beaver-jwt-admin-b2135d16210e40058bc10319272bb994
-  AccessExpire: 3600
+  Admin:
+    AccessSecret: beaver-jwt-admin-b2135d16210e40058bc10319272bb994
+    AccessExpire: 3600
 # 入站 S2S Token：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
 # 北向：JWKS 验网关 ES256 断言（公钥材料，可公开；轮换时 JWKS 可挂多 kid）。
 Assertion:
@@ -25,10 +26,6 @@ Redis:
   Addr: 127.0.0.1:6379
   Password: '123456'
   DB: 0
-WhiteList:
-  - /admin/admin/auth_public/v1/login
-  - /admin/admin/auth_public/v1/authentication
-BlackList: []
 File:
   WhiteList:
     - png
@@ -41,9 +38,6 @@ File:
     - pdf
     - exe
     - apk
-  BlackList:
-    - sh
-    - bat
   MaxSize:
     image: 2
     video: 10
@@ -59,16 +53,10 @@ Domain: "http://192.168.3.4:20800" # 对外访问域名，用于生成本地文�
 Upload:
   ClientID: admin
   ClientSecret: beaver-asset-admin-9e2c5f8a1d6b4073c5f9a2d8b1e60374
-# 本地存储配置
-Local:
-  UploadDir: ../../../static # 本地文件上传目录(相对路径，相对于程序运行目录)
-  ProjectName: beaver # 项目名称，用于文件路径前缀
 # 七牛云配置
 Qiniu:
-  ProjectName: beaver # 项目名称，用于文件路径前缀
   AK: your_qiniu_access_key
   SK: your_qiniu_secret_key
-  Bucket: your_qiniu_bucket_name
   Domain: 'your_qiniu_domain'
   ExpireTime: 3600 # 签名URL有效期, 单位：秒
 # RemoteProxy 按服务扁平登记：每个对端各自一把 ClientSecret（issuer-caller）。

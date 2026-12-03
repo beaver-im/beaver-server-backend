@@ -37,20 +37,15 @@ type Config struct {
 		Password string
 		Db       int
 	}
-	WhiteList []string //白名单
-	BlackList []string //黑名单
-	File      struct {
+	File struct {
 		WhiteList []string
-		BlackList []string
 		MaxSize   map[string]float64 // 文件大小限制
 	}
 	// RemoteProxy 唯一出站注册表：Beaver 是 A 主体各域内网直连，其余为其它团队。
 	// 队内多进程、etcd 不在此登记；remote/server 按域直连地址拼 /beaver/api/... 路径。
 	RemoteProxy commonconfig.RemoteProxy `json:",optional"`
-	Auth        struct {
-		AccessSecret string
-		AccessExpire int
-	}
+	// Auth 本服务签发/校验管理员票（beaver:admin），只用 Admin 槽位。
+	Auth commonconfig.AuthConfigs `json:",optional"`
 	// Assertion 北向：用 JWKS 验网关 ES256 断言（iss + kid）。
 	Assertion commonconfig.AssertionVerify `json:",optional"`
 	// S2S 入站机器票：东西向本团队凭据（受众 admin:internal）。
@@ -58,17 +53,11 @@ type Config struct {
 		Secret  string                     `json:",optional"`
 		Clients map[string]s2s.ClientEntry `json:",optional"`
 	}
-	Local struct {
-		UploadDir   string // 本地文件上传目录
-		ProjectName string // 项目名称，用于文件路径前缀
-	}
 	Qiniu struct {
-		ProjectName string // 项目名称，用于文件路径前缀
-		AK          string
-		SK          string
-		Bucket      string
-		Domain      string
-		ExpireTime  int64 // 签名URL有效期, 单位：秒
+		AK         string
+		SK         string
+		Domain     string
+		ExpireTime int64 // 签名URL有效期, 单位：秒
 	}
 	// Upload 第三平面：asset 发给本平台的产品凭据（beaver-asset-{本服务}_api，内网直连换票）。
 	Upload struct {

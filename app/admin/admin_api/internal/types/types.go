@@ -180,8 +180,7 @@ type AiAssistantInfo struct {
 }
 
 type AuthenticationReq struct {
-	Token     string `header:"Token,optional"`     // string JWT，可选
-	ValidPath string `header:"ValidPath,optional"` // string 当前请求路径，用于白名单判断
+	Token string `header:"Token,optional"` // string JWT，可选
 }
 
 type AuthenticationRes struct {
