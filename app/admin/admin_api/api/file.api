@@ -17,7 +17,7 @@ type (
 		FileName     string `json:"fileName"`
 		OriginalName string `json:"originalName"`
 		Size         int64  `json:"size"`
-		Path         string `json:"path"` // 完整访问 URL（本地 Domain + preview，七牛 Qiniu.Domain）
+		Path         string `json:"path"` // asset 返回的完整访问 URL
 		Md5          string `json:"md5"`
 		Type         string `json:"type"`
 		CreatedAt    string `json:"createdAt"`
@@ -35,7 +35,7 @@ type (
 		FileName     string `json:"fileName"`
 		OriginalName string `json:"originalName"`
 		Size         int64  `json:"size"`
-		Path         string `json:"path"` // 完整访问 URL（本地 Domain + preview，七牛 Qiniu.Domain）
+		Path         string `json:"path"` // asset 返回的完整访问 URL
 		Md5          string `json:"md5"`
 		Type         string `json:"type"`
 		CreatedAt    string `json:"createdAt"`
@@ -57,14 +57,6 @@ type (
 		Ids []uint `json:"ids"`
 	}
 	BatchDeleteFileRes {}
-)
-
-// 文件预览
-type (
-	PreviewReq {
-		FileName string `form:"fileName"`
-	}
-	PreviewRes {}
 )
 
 // 代领 asset 上传能力票（经 S2S 调 asset 受保护换票口）
@@ -114,10 +106,6 @@ service admin {
 	@doc "批量删除文件"
 	@handler BatchDeleteFile
 	post /beaver-admin/api/admin/file/v1/batch_delete (BatchDeleteFileReq) returns (BatchDeleteFileRes)
-
-	@doc "文件预览"
-	@handler Preview
-	get /beaver-admin/api/admin/file/v1/preview (PreviewReq) returns (PreviewRes)
 
 	@doc "获取文件上传 token"
 	@handler GetUploadToken

@@ -25,11 +25,6 @@ Redis:
   Addr: 127.0.0.1:6379
   Password: '123456'
   DB: 0
-# 第三平面：asset 发给本平台的产品凭据（内网直连换上传能力票，非 S2S、不经网关）。
-# 文件字节直传 asset，审核/预览/URL 全部由 asset 负责，本服务不持有任何存储配置。
-Upload:
-  ClientID: admin
-  ClientSecret: beaver-asset-admin-9e2c5f8a1d6b4073c5f9a2d8b1e60374
 # RemoteProxy 按服务扁平登记：每个对端各自一把 ClientSecret（issuer-caller）。
 RemoteProxy:
   account:
