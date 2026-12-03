@@ -26,8 +26,8 @@ import (
 
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/types"
-	"github.com/beaver-im/beaver-server-admin/commonconfig"
 	"github.com/beaver-im/beaver-server-admin/common/response"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
