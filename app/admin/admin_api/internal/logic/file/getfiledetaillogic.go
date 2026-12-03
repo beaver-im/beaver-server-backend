@@ -57,7 +57,7 @@ func (l *GetFileDetailLogic) GetFileDetail(req *types.GetFileDetailReq) (resp *t
 		FileName:     f.FileKey,
 		OriginalName: f.OriginalName,
 		Size:         f.Size,
-		Path:         buildFileAccessURL(l.svcCtx, f),
+		Path:         f.Url, // asset 按来源生成的完整访问 URL
 		Md5:          f.Md5,
 		Type:         f.Type,
 		CreatedAt:    f.CreatedAt,

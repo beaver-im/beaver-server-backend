@@ -20,43 +20,37 @@
 package handler
 
 import (
-	"github.com/beaver-im/beaver-server-admin/common/response"
 	"fmt"
+	"net/http"
+	"strings"
+
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/types"
-	server "github.com/beaver-im/beaver-server-admin/remote/server"
-	servertype "github.com/beaver-im/beaver-server-admin/types/remote/server"
-	"net/http"
-	"time"
-
-	"github.com/qiniu/go-sdk/v7/auth/qbox"
-	"github.com/qiniu/go-sdk/v7/storage"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	"github.com/beaver-im/beaver-server-admin/common/response"
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
+// PreviewHandler 预览全部委托 asset：302 到 asset 的 file_public/v1/preview。
+// asset 按文件来源输出本地文件流 / 七牛私有签名 URL / MinIO 预签名 URL。
+// admin 不持有 Qiniu/Domain 等存储配置。
 func PreviewHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		var req types.PreviewReq
 		if err := httpx.Parse(r, &req); err != nil {
-			fmt.Println("err:", err)
 			response.Response(r, w, nil, err)
 			return
 		}
-
-		fileDetail, err := server.GetFileDetail(r.Context(), nil, &servertype.GetFileDetailReq{
-			FileKey: req.FileName,
-		})
-		if err != nil {
-			// 出站是 HTTP S2S，错误里没有 gRPC status；对端查不到就是一个普通业务错误。
-			response.Response(r, w, nil, err)
+		fileKey := strings.TrimSpace(req.FileName)
+		if fileKey == "" {
+			response.Response(r, w, nil, fmt.Errorf("fileName 不能为空"))
 			return
 		}
-
-		mac := qbox.NewMac(svcCtx.Config.Qiniu.AK, svcCtx.Config.Qiniu.SK)
-		deadline := time.Now().Add(time.Duration(svcCtx.Config.Qiniu.ExpireTime) * time.Second).Unix()
-		privateAccessURL := storage.MakePrivateURL(mac, svcCtx.Config.Qiniu.Domain, fileDetail.Path, deadline)
-
-		fmt.Println("privateAccessURL:", privateAccessURL)
-		http.Redirect(w, r, privateAccessURL, http.StatusFound)
+		base := strings.TrimRight(commonconfig.BeaverAssetUrl, "/")
+		if base == "" {
+			response.Response(r, w, nil, fmt.Errorf("asset 地址未配置"))
+			return
+		}
+		http.Redirect(w, r, base+"/beaver/api/asset/file_public/v1/preview?fileKey="+fileKey, http.StatusFound)
 	}
 }

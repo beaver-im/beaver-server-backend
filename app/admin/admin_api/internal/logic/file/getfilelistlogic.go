@@ -25,7 +25,6 @@ import (
 	beaverlog "github.com/beaver-im/beaver-server-admin/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-admin/utils/beaverlog/model"
 
-	filecommon "github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/handler/file/common"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/types"
 	server "github.com/beaver-im/beaver-server-admin/remote/server"
@@ -64,7 +63,7 @@ func (l *GetFileListLogic) GetFileList(req *types.GetFileListReq) (resp *types.G
 			FileName:     f.FileKey,
 			OriginalName: f.OriginalName,
 			Size:         f.Size,
-			Path:         buildFileAccessURL(l.svcCtx, f),
+			Path:         f.Url, // asset 按来源生成的完整访问 URL，admin 不持有存储配置
 			Md5:          f.Md5,
 			Type:         f.Type,
 			CreatedAt:    f.CreatedAt,
@@ -73,15 +72,4 @@ func (l *GetFileListLogic) GetFileList(req *types.GetFileListReq) (resp *types.G
 	}
 
 	return &types.GetFileListRes{List: list, Total: rpcRes.Total}, nil
-}
-
-// buildFileAccessURL 按来源拼完整访问 URL（本地用 Domain，七牛用 Qiniu.Domain）
-func buildFileAccessURL(svcCtx *svc.ServiceContext, f *servertype.FileItem) string {
-	if f == nil {
-		return ""
-	}
-	if f.Source == "qiniu" {
-		return filecommon.BuildQiniuFileURL(svcCtx.Config.Qiniu.Domain, f.Path)
-	}
-	return filecommon.BuildLocalFileURL(svcCtx.Config.Domain, f.FileKey)
 }

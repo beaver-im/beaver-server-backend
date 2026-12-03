@@ -67,7 +67,7 @@ type (
 	PreviewRes {}
 )
 
-// 代领 asset 第三平面上传能力票（本服务持 Upload 产品秘钥，经网关向 asset 换票）
+// 代领 asset 上传能力票（经 S2S 调 asset 受保护换票口）
 type (
 	GetUploadTokenReq {
 		AdminID string `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）

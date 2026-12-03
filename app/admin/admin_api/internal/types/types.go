@@ -1459,7 +1459,7 @@ type GetFileDetailRes struct {
 	FileName     string `json:"fileName"`
 	OriginalName string `json:"originalName"`
 	Size         int64  `json:"size"`
-	Path         string `json:"path"` // 完整访问 URL（本地 Domain + preview，七牛 Qiniu.Domain）
+	Path         string `json:"path"` // asset 返回的完整访问 URL
 	Md5          string `json:"md5"`
 	Type         string `json:"type"`
 	CreatedAt    string `json:"createdAt"`
@@ -1471,7 +1471,7 @@ type GetFileListItem struct {
 	FileName     string `json:"fileName"`
 	OriginalName string `json:"originalName"`
 	Size         int64  `json:"size"`
-	Path         string `json:"path"` // 完整访问 URL（本地 Domain + preview，七牛 Qiniu.Domain）
+	Path         string `json:"path"` // asset 返回的完整访问 URL
 	Md5          string `json:"md5"`
 	Type         string `json:"type"`
 	CreatedAt    string `json:"createdAt"`

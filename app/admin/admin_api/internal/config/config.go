@@ -27,19 +27,14 @@ import (
 
 type Config struct {
 	rest.RestConf
-	Domain string // 对外访问域名（用于生成本地文件完整 URL）
-	Etcd   string
-	Mysql  struct {
+	Etcd  string
+	Mysql struct {
 		DataSource string
 	}
 	Redis struct {
 		Addr     string
 		Password string
 		Db       int
-	}
-	File struct {
-		WhiteList []string
-		MaxSize   map[string]float64 // 文件大小限制
 	}
 	// RemoteProxy 唯一出站注册表：Beaver 是 A 主体各域内网直连，其余为其它团队。
 	// 队内多进程、etcd 不在此登记；remote/server 按域直连地址拼 /beaver/api/... 路径。
@@ -52,16 +47,5 @@ type Config struct {
 	S2S struct {
 		Secret  string                     `json:",optional"`
 		Clients map[string]s2s.ClientEntry `json:",optional"`
-	}
-	Qiniu struct {
-		AK         string
-		SK         string
-		Domain     string
-		ExpireTime int64 // 签名URL有效期, 单位：秒
-	}
-	// Upload 第三平面：asset 发给本平台的产品凭据（beaver-asset-{本服务}_api，内网直连换票）。
-	Upload struct {
-		ClientID     string `json:",optional"`
-		ClientSecret string `json:",optional"`
 	}
 }

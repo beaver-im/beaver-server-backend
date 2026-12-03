@@ -85,6 +85,7 @@ type FileItem struct {
 	Md5          string `json:"md5,omitempty"`
 	Type         string `json:"type,omitempty"`
 	Source       string `json:"source,omitempty"`
+	Url          string `json:"url,omitempty"` // asset 按来源生成的完整访问 URL
 	CreatedAt    string `json:"createdAt,omitempty"`
 	UpdatedAt    string `json:"updatedAt,omitempty"`
 }
@@ -238,3 +239,14 @@ type UpdateEmojiPackageContentRes struct {
 	RelationID string `json:"relationId,omitempty"`
 	EmojiID    string `json:"emojiId,omitempty"`
 }
+
+// 代领 asset 短时上传能力票：POST /beaver/api/asset/file/v1/upload_token（S2S 保护）。
+type (
+	GetUploadTokenReq struct {
+		UserID string `json:"userId"`
+	}
+	GetUploadTokenRes struct {
+		UploadToken string `json:"uploadToken"`
+		ExpiresIn   int64  `json:"expiresIn"`
+	}
+)

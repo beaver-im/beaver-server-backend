@@ -26,8 +26,8 @@ import (
 
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/types"
-	"github.com/beaver-im/beaver-server-admin/commonconfig"
-	"github.com/beaver-im/beaver-server-admin/utils/ajax"
+	"github.com/beaver-im/beaver-server-admin/remote/server"
+	servertype "github.com/beaver-im/beaver-server-admin/types/remote/server"
 	beaverlog "github.com/beaver-im/beaver-server-admin/utils/beaverlog"
 	"github.com/beaver-im/beaver-server-admin/utils/beaverlog/model"
 )
@@ -38,7 +38,7 @@ type GetUploadTokenLogic struct {
 	logger *beaverlog.Logger
 }
 
-// 代领 asset 上传能力票（第三平面：内网直连，持 asset 发给本平台的秘钥）
+// 代领 asset 上传能力票（经 S2S 调用 asset 受保护换票口）。
 func NewGetUploadTokenLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUploadTokenLogic {
 	return &GetUploadTokenLogic{
 		ctx:    ctx,
@@ -47,36 +47,19 @@ func NewGetUploadTokenLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 	}
 }
 
-type assetUploadTokenReq struct {
-	ClientID     string `json:"clientId"`
-	ClientSecret string `json:"clientSecret"`
-	UserID       string `json:"userId"`
-}
-
-type assetUploadTokenRes struct {
-	UploadToken string `json:"uploadToken"`
-	ExpiresIn   int64  `json:"expiresIn"`
-}
-
 func (l *GetUploadTokenLogic) GetUploadToken(req *types.GetUploadTokenReq) (*types.GetUploadTokenRes, error) {
 	adminID := strings.TrimSpace(req.AdminID)
 	if adminID == "" {
 		return nil, errors.New("缺少管理员身份")
 	}
-	clientID := strings.TrimSpace(l.svcCtx.Config.Upload.ClientID)
-	clientSecret := strings.TrimSpace(l.svcCtx.Config.Upload.ClientSecret)
-	if clientID == "" || clientSecret == "" {
-		return nil, errors.New("asset 产品凭据未配置")
-	}
-	if strings.TrimSpace(commonconfig.BeaverAssetUrl) == "" {
-		return nil, errors.New("asset 地址未配置")
-	}
 
-	res, err := ajax.Post[assetUploadTokenRes](l.ctx, commonconfig.BeaverAssetUrl, "/beaver/api/asset/file_public/v1/upload_token", nil, assetUploadTokenReq{
-		ClientID:     clientID,
-		ClientSecret: clientSecret,
-		UserID:       adminID,
-	})
+	res, err := server.Post[servertype.GetUploadTokenRes](
+		l.ctx,
+		"asset",
+		"/beaver/api/asset/file/v1/upload_token",
+		nil,
+		servertype.GetUploadTokenReq{UserID: adminID},
+	)
 	if err != nil {
 		l.logger.Error(model.LogMsg{Text: "向 asset 换取上传能力票失败", Data: map[string]interface{}{"err": err.Error()}})
 		return nil, err

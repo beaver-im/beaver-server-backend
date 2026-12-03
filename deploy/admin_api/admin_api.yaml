@@ -6,7 +6,6 @@ Log:
   TimeFormat: 2006-01-02T15:04:05
   Level: info
   Stat: false
-Timeout: 600000 # 10分钟超时，单位毫秒，文件上传需要更长的处理时间
 Auth:
   Admin:
     AccessSecret: beaver-jwt-admin-b2135d16210e40058bc10319272bb994
@@ -26,39 +25,11 @@ Redis:
   Addr: 127.0.0.1:6379
   Password: '123456'
   DB: 0
-File:
-  WhiteList:
-    - png
-    - jpg
-    - jpeg
-    - gif
-    - webp
-    - mp4
-    - mp3
-    - pdf
-    - exe
-    - apk
-  MaxSize:
-    image: 2
-    video: 10
-    audio: 2
-    archive: 2
-    document: 2
-    unknown: 10
-    exe: 1024
-    apk: 512
-MaxBytes: 1073741824 # 1GB - go-zero HTTP服务器最大请求体大小
-Domain: "http://192.168.3.4:20800" # 对外访问域名，用于生成本地文件完整 URL（与 file_api 网关一致）
-# 第三平面：asset 发给本平台的产品凭据（内网直连换票，非 S2S、不经网关）
+# 第三平面：asset 发给本平台的产品凭据（内网直连换上传能力票，非 S2S、不经网关）。
+# 文件字节直传 asset，审核/预览/URL 全部由 asset 负责，本服务不持有任何存储配置。
 Upload:
   ClientID: admin
   ClientSecret: beaver-asset-admin-9e2c5f8a1d6b4073c5f9a2d8b1e60374
-# 七牛云配置
-Qiniu:
-  AK: your_qiniu_access_key
-  SK: your_qiniu_secret_key
-  Domain: 'your_qiniu_domain'
-  ExpireTime: 3600 # 签名URL有效期, 单位：秒
 # RemoteProxy 按服务扁平登记：每个对端各自一把 ClientSecret（issuer-caller）。
 RemoteProxy:
   account:
