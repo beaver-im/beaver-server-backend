@@ -1,4 +1,4 @@
-module github.com/beaver-im/beaver-server-backend
+module github.com/beaver-im/beaver-server-admin
 
 go 1.26.8
 

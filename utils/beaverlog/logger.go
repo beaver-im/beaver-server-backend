@@ -15,8 +15,6 @@
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-server-header-v1
  */
 
 package beaverlog
@@ -28,9 +26,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/beaver-im/beaver-server-backend/common/middleware/ua"
-	"github.com/beaver-im/beaver-server-backend/common/traceid"
-	"github.com/beaver-im/beaver-server-backend/utils/beaverlog/model"
+	"github.com/beaver-im/beaver-server-admin/common/middleware/ua"
+	"github.com/beaver-im/beaver-server-admin/common/traceid"
+	"github.com/beaver-im/beaver-server-admin/utils/beaverlog/model"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/service"

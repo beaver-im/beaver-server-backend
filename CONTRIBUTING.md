@@ -1,6 +1,6 @@
-# 🤝 Contributing to Beaver Server Backend
+# 🤝 Contributing to Beaver Server Admin
 
-Thank you for your interest in contributing to **beaver-server-backend**! This guide covers repository setup, engineering conventions, and the pull request workflow.
+Thank you for your interest in contributing to **beaver-server-admin**! This guide covers repository setup, engineering conventions, and the pull request workflow.
 
 ## 📋 Table of Contents
 
@@ -24,11 +24,11 @@ Check existing issues first to avoid duplicates, then open an issue with reprodu
 
 ### 💡 Suggesting Enhancements
 
-Open an issue describing the problem statement, proposed solution, and any impact on `app/backend_admin/api/*.api` contracts or `remote/` S2S clients.
+Open an issue describing the problem statement, proposed solution, and any impact on `app/admin/admin_api/api/*.api` contracts or `remote/` S2S clients.
 
 ### 🔧 Code Contributions
 
-1. **Fork** `https://github.com/beaver-im/beaver-server-backend`
+1. **Fork** `https://github.com/beaver-im/beaver-server-admin`
 2. **Create** a feature branch (`git checkout -b feature/your-feature`)
 3. **Implement** and verify your changes
 4. **Submit** a pull request
@@ -39,7 +39,7 @@ Open an issue describing the problem statement, proposed solution, and any impac
 
 - Go >= 1.26 (pinned in [go.mod](go.mod): `1.26.8`)
 - `goctl` (matching go-zero `v1.7.4`)
-- MySQL >= 8.0 (`beaver_backend`)
+- MySQL >= 8.0 (`beaver_admin`)
 - Redis >= 6.0
 - ETCD >= 3.5
 
@@ -47,16 +47,16 @@ Open an issue describing the problem statement, proposed solution, and any impac
 
 ```bash
 # 1. Clone your fork
-git clone https://github.com/YOUR_USERNAME/beaver-server-backend.git
-cd beaver-server-backend
+git clone https://github.com/YOUR_USERNAME/beaver-server-admin.git
+cd beaver-server-admin
 
 # 2. Add upstream remote
-git remote add upstream https://github.com/beaver-im/beaver-server-backend.git
+git remote add upstream https://github.com/beaver-im/beaver-server-admin.git
 
 # 3. Install dependencies
 go mod tidy
 
-# 4. Initialize beaver_backend database and tables
+# 4. Initialize beaver_admin database and tables
 go run main.go -db
 
 # 5. Build & test
@@ -67,13 +67,13 @@ go test ./...
 ## 📝 Coding Standards
 
 - **Go Style**: Follow [Effective Go](https://golang.org/doc/effective_go.html), format with `gofmt`, and check with `go vet ./...`.
-- **Contract-First**: `.api` files under `app/backend_admin/api/` are the source of truth. Regenerate handler/routes/types using `--home ../../template` instead of hand-editing generated files:
+- **Contract-First**: `.api` files under `app/admin/admin_api/api/` are the source of truth. Regenerate handler/routes/types using `--home ../../template` instead of hand-editing generated files:
   ```bash
-  cd app/backend_admin
-  goctl api go -api backend_admin.api -dir . --home ../../template
+  cd app/admin/admin_api
+  goctl api go -api admin_api.api -dir . --home ../../template
   ```
-- **Copyright Header**: Keep the `beaver-server-header-v1` bilingual license header on Go source files.
-- **Database & Cross-Repo Boundary**: This repo exclusively owns `beaver_backend`. Cross-service calls go through `remote/` + `types/remote/` S2S HTTP APIs (`*Api` naming).
+- **Copyright Header**: Keep the MIT license header (`SPDX-License-Identifier: MIT`) on Go source files.
+- **Database & Cross-Repo Boundary**: This repo exclusively owns `beaver_admin`. Cross-service calls go through `remote/` + `types/remote/` S2S HTTP APIs (`*Api` naming).
 - **Logging**: Use `utils/beaverlog` (`logger.Info / Warn / Error(model.LogMsg{Text, Data})`), with Chinese `Text` and structured `Data`. Never log tokens, passwords, or raw headers.
 - **Handbook Check**: Run `node scripts/check-knowledge.mjs` whenever modifying `docs/` or `AGENTS.md`.
 
@@ -107,6 +107,6 @@ Common types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore
 
 ## 🆘 Getting Help
 
-- **Issues**: [GitHub Issues](https://github.com/beaver-im/beaver-server-backend/issues)
+- **Issues**: [GitHub Issues](https://github.com/beaver-im/beaver-server-admin/issues)
 - **Email**: [751135385@qq.com](mailto:751135385@qq.com)
 - **QQ Group**: [1013328597](https://qm.qq.com/q/82rbf7QBzO)

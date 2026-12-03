@@ -1,8 +1,8 @@
 # Beaver 管理面工程手册
 
-给人顺着读、给 AI 按任务查。适用仓库：`beaver-server-backend`。
+给人顺着读、给 AI 按任务查。适用仓库：`beaver-server-admin`。
 
-**定位**：Go / go-zero 管理面服务；`app/backend_admin/api/*.api` 是 HTTP 契约事实源，`template/` 提供本仓生成模板。最后核验：2026-11-25。
+**定位**：Go / go-zero 管理面服务；`app/admin/admin_api/api/*.api` 是 HTTP 契约事实源，`template/` 提供本仓生成模板。最后核验：2026-11-25。
 
 ## 结构标准
 

@@ -1,4 +1,4 @@
-// Package observability backend_admin → 日志可观测性独立仓的 S2S 出站客户端。
+// Package observability admin_api → 日志可观测性独立仓的 S2S 出站客户端。
 //
 // 日志能力是增值服务，不在 A 主体核心仓；跨仓一律走对方机器面
 // /beaver-observability/api/observability/machine/v1/*（client_credentials 换票 + Bearer）。

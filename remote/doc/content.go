@@ -15,8 +15,6 @@
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-server-header-v1
  */
 
 package doc
@@ -25,8 +23,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/beaver-im/beaver-server-backend/commonconfig"
-	doctype "github.com/beaver-im/beaver-server-backend/types/remote/doc"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
+	doctype "github.com/beaver-im/beaver-server-admin/types/remote/doc"
 )
 
 // GetDoc 读取在线文档元信息（标题 / 类型 / 同步状态等）。

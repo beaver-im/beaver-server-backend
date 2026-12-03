@@ -15,8 +15,6 @@
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-server-header-v1
  */
 
 package open
@@ -28,7 +26,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/beaver-im/beaver-server-backend/utils/ajax"
+	"github.com/beaver-im/beaver-server-admin/utils/ajax"
 )
 
 // 本包唯一的出站通道：换票 + 带票发包，其余不碰（不重试、不聚合、不缓存业务结果）。

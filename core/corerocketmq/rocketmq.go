@@ -15,14 +15,12 @@
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-server-header-v1
  */
 
 package corerocketmq
 
 import (
-	"github.com/beaver-im/beaver-server-backend/common/const/mqwsconst"
+	"github.com/beaver-im/beaver-server-admin/common/const/mqwsconst"
 	"context"
 	"encoding/json"
 	"fmt"

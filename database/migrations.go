@@ -15,26 +15,24 @@
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-server-header-v1
  */
 
 // Package database 独立仓自建库迁移：建库 + 后台域本地表 AutoMigrate。
-// 拆分前该逻辑在 beaver-server main.go 的 beaver_backend 迁移块中，随仓拆出归位。
+// 拆分前该逻辑在 beaver-server main.go 的 beaver_admin 迁移块中，随仓拆出归位。
 package database
 
 import (
 	"fmt"
 	"regexp"
 
-	"github.com/beaver-im/beaver-server-backend/app/backend_models"
-	"github.com/beaver-im/beaver-server-backend/core/coregorm"
+	"github.com/beaver-im/beaver-server-admin/app/admin/admin_models"
+	"github.com/beaver-im/beaver-server-admin/core/coregorm"
 )
 
-const backendDBName = "beaver_backend"
+const adminDBName = "beaver_admin"
 
 // RunMigrations 从 yaml 的 Mysql.DataSource 解析连接信息，
-// 建 beaver_backend 库并迁移后台域全部本地表。
+// 建 beaver_admin 库并迁移后台域全部本地表。
 func RunMigrations(dataSource string) error {
 	m := regexp.MustCompile(`([^@/\s]+@tcp\([^)]+\))/[^?]*`).FindStringSubmatch(dataSource)
 	if m == nil {
@@ -46,25 +44,25 @@ func RunMigrations(dataSource string) error {
 	serverDB := coregorm.InitGorm(base + "/?charset=utf8mb4&parseTime=True&loc=Local")
 	if err := serverDB.Exec(fmt.Sprintf(
 		"CREATE DATABASE IF NOT EXISTS `%s` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci",
-		backendDBName,
+		adminDBName,
 	)).Error; err != nil {
-		return fmt.Errorf("database: 创建 %s 失败: %w", backendDBName, err)
+		return fmt.Errorf("database: 创建 %s 失败: %w", adminDBName, err)
 	}
 	if sqlDB, err := serverDB.DB(); err == nil {
 		_ = sqlDB.Close()
 	}
 
 	// 迁移后台域本地表
-	db := coregorm.InitGorm(base + "/" + backendDBName + "?charset=utf8mb4&parseTime=True&loc=Local")
+	db := coregorm.InitGorm(base + "/" + adminDBName + "?charset=utf8mb4&parseTime=True&loc=Local")
 	return db.AutoMigrate(
-		&backend_models.AdminUser{},
-		&backend_models.AdminSystemAuthority{},
-		&backend_models.AdminSystemAuthorityMenu{},
-		&backend_models.AdminSystemAuthorityUser{},
-		&backend_models.AdminSystemMenu{},
-		&backend_models.AgentKnowledgeSource{},
-		&backend_models.AdminModerationCase{},
-		&backend_models.AdminOperationLog{},
-		&backend_models.AdminSensitiveWord{},
+		&admin_models.AdminUser{},
+		&admin_models.AdminSystemAuthority{},
+		&admin_models.AdminSystemAuthorityMenu{},
+		&admin_models.AdminSystemAuthorityUser{},
+		&admin_models.AdminSystemMenu{},
+		&admin_models.AgentKnowledgeSource{},
+		&admin_models.AdminModerationCase{},
+		&admin_models.AdminOperationLog{},
+		&admin_models.AdminSensitiveWord{},
 	)
 }

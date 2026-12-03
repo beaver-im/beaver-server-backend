@@ -1,5 +1,5 @@
 {
-  "description": "beaver-server-backend 管理面工程手册只读校验登记。",
+  "description": "beaver-server-admin 管理面工程手册只读校验登记。",
   "validationBoundary": "只校验登记、链接、章节顺序和源码路径；不证明语义正确、代码可编译或环境可部署。",
   "documents": [
     "docs/README.md",
@@ -41,18 +41,18 @@
     "AGENTS.md",
     "go.mod",
     "main.go",
-    "app/backend_admin/backend.go",
-    "app/backend_admin/backend_admin.api",
-    "app/backend_admin/api",
-    "app/backend_admin/internal/svc/servicecontext.go",
-    "app/backend_admin/etc/backend.yaml",
-    "app/backend_models",
+    "app/admin/admin_api/admin.go",
+    "app/admin/admin_api/admin_api.api",
+    "app/admin/admin_api/api",
+    "app/admin/admin_api/internal/svc/servicecontext.go",
+    "app/admin/admin_api/etc/admin.yaml",
+    "app/admin/admin_models",
     "database/migrations.go",
     "remote",
     "types/remote",
     "commonconfig",
     "template",
-    "deploy/backend/docker-compose.yaml",
+    "deploy/admin/docker-compose.yaml",
     "scripts/check-knowledge.mjs"
   ]
 }

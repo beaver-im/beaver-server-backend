@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # 配置变量
-REGISTRY_URL="wsrh8888"
+REGISTRY_URL="ghcr.io/beaver-im"
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(tr -d '[:space:]' < "$ROOT_DIR/VERSION")"
 
@@ -13,16 +13,16 @@ get_image_id() {
 # 检查是否传入了参数
 if [ -z "$1" ];then
     echo "Usage: $0 module_name"
-    echo "  module_name: backend_admin"
+    echo "  module_name: admin_api"
     exit 1
 fi
 
 # 获取参数
 module_name="$1"
 
-# 二进制在 beaver_server_backend 构建阶段的路径
+# 二进制在 beaver_server_admin 构建阶段的路径
 declare -A BIN_PATHS=(
-    [backend_admin]="backend_admin/backend_admin"
+    [admin_api]="admin_api/admin_api"
 )
 bin_path="${BIN_PATHS[$module_name]}"
 if [ -z "$bin_path" ]; then

@@ -1,0 +1,62 @@
+Name: admin_api
+Host: 0.0.0.0
+Port: 40000
+Log:
+  Encoding: json
+  TimeFormat: 2006-01-02T15:04:05
+  Level: info
+  Stat: false
+Auth:
+  Admin:
+    AccessSecret: beaver-jwt-admin-b2135d16210e40058bc10319272bb994
+    AccessExpire: 3600
+# 入站 S2S Token：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
+# 北向：JWKS 验网关 ES256 断言（公钥材料，可公开；轮换时 JWKS 可挂多 kid）。
+Assertion:
+  Issuer: beaver-gateway
+  JWKS: |
+    {"keys":[{"alg":"ES256","crv":"P-256","kid":"gateway-2026-11","kty":"EC","use":"sig","x":"46Jx5dTVRu4EQsot-rtD1lBS302SYrVJ7EJsHblRtig","y":"wEbsT3a7M4uWO7nZLxM4tHCx9-QN-MnZAOn1jyqC6Zw"}]}
+S2S:
+  Secret: beaver-s2s-admin-2a8e5c1d7f4b6039a2c8e5d1f7b40639
+Etcd: 127.0.0.1:2379
+Mysql:
+  DataSource: root:123456@tcp(127.0.0.1:3306)/beaver_admin?charset=utf8mb4&parseTime=True&loc=Local
+Redis:
+  Addr: 127.0.0.1:6379
+  Password: '123456'
+  DB: 0
+# RemoteProxy 按服务扁平登记：每个对端各自一把 ClientSecret（issuer-caller）。
+RemoteProxy:
+  account:
+    BaseURL: http://127.0.0.1:20100
+    ClientSecret: beaver-s2s-account-admin-4014803bd8424192ba406a7b2e2fa84b
+  relation:
+    BaseURL: http://127.0.0.1:20200
+    ClientSecret: beaver-s2s-relation-admin-2326dd82db0d78cd09ea1831cab2f2fc
+  message:
+    BaseURL: http://127.0.0.1:20300
+    ClientSecret: beaver-s2s-message-admin-60feed8c39315a97f6316c3f2c2a4323
+  asset:
+    BaseURL: http://127.0.0.1:20600
+    ClientSecret: beaver-s2s-asset-admin-4921668b75718a793a30f5ac7fe8f9f5
+  notification:
+    BaseURL: http://127.0.0.1:21000
+    ClientSecret: beaver-s2s-notification-admin-620cc8033100a623e9c754b92126f770
+  platform:
+    BaseURL: http://127.0.0.1:21600
+    ClientSecret: beaver-s2s-platform-admin-412460e146a231c1e1bbee109f49c1eb
+  social:
+    BaseURL: http://127.0.0.1:22100
+    ClientSecret: beaver-s2s-social-admin-2f6a9c3d8e1b4705a9c2e7d3f6b85140
+  office:
+    BaseURL: http://127.0.0.1:22400
+    ClientSecret: beaver-s2s-office-admin-6b3e8d1a4f7c2059b6e3a1d8c4f92057
+  open:
+    BaseURL: http://127.0.0.1:21900
+    ClientSecret: beaver-s2s-open-admin-5e8b2a1f7c9d4e63a0b5f2d8c7e91364
+  agent:
+    BaseURL: http://127.0.0.1:22300
+    ClientSecret: beaver-s2s-agent-admin-3d9f6a2c8b1e5074d3a9f6c2b8e17405
+  observability:
+    BaseURL: http://127.0.0.1:22800
+    ClientSecret: beaver-s2s-observability-admin-2ec6df8d7b2bd5e8e88111ed9fe25c56

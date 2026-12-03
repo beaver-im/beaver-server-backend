@@ -1,0 +1,504 @@
+type (
+	// AgentInfo 渠道无关的 AI 编排定义（agents 表）。scene 归属在 ai_assistant，不在 Agent 上。
+	// AgentConfigDetail 编排详情，与 AI 侧 config_detail 同构，内部键 snake_case 原样透传。
+	AgentConfigDetail {
+		Type     int    `json:"type"`
+		Prompt   string `json:"prompt,optional"`   // JSON，type=1 时为 {system,opening_message,opening_questions,variables}
+		Workflow string `json:"workflow,optional"` // JSON，type=2 时为工作流定义
+	}
+
+	AgentInfo {
+		AgentID      string             `json:"agentId"`
+		Name         string             `json:"name"`
+		Description  string             `json:"description"`
+		OwnerUserID  string             `json:"ownerUserId"`
+		Source       string             `json:"source"` // official | custom
+		Avatar       string             `json:"avatar"`
+		Config       int                `json:"config"`       // 1提示词 2工作流
+		ConfigDetail *AgentConfigDetail `json:"configDetail"` // 编排详情
+		KnowledgeIDs string             `json:"knowledgeIds"` // AI 侧 KnowledgeSource.agent_id 归属
+		Status       int                `json:"status"`       // 1启用 2停用
+		Sort         int                `json:"sort"`
+	}
+
+	GetAgentListReq {
+		Scene     string `form:"scene,optional"`  // 传入时经 ai_assistant 解析出 agent_id 单查
+		Source    string `form:"source,optional"` // official | custom
+		Config    int    `form:"config,optional"` // 1提示词 2工作流；0=全部
+		Status    int    `form:"status,optional"` // 0全部 1启用 2停用
+		Page      int    `form:"page,default=1"`
+		PageSize  int    `form:"pageSize,default=10"`
+	}
+	GetAgentListRes {
+		Total int64        `json:"total"`
+		List  []AgentInfo  `json:"list"`
+	}
+
+	GetAgentReq {
+		AgentID string `form:"agentId,optional"`
+		Scene   string `form:"scene,optional"` // 传 scene 时经 ai_assistant 解析出 agent_id
+	}
+	GetAgentRes {
+		Agent AgentInfo `json:"agent"`
+	}
+
+	CreateAgentReq {
+		AdminID      string             `header:"Beaver-Admin-Id"` // 当前管理员ID（网关注入的可信身份头）
+		AgentID      string             `json:"agentId,optional"`
+		Name         string             `json:"name"`
+		Scene        string             `json:"scene,optional"` // 传入时创建后绑定 scene↔agent_id
+		Description  string             `json:"description,optional"`
+		Source       string             `json:"source,optional"` // official | custom
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"` // 1提示词 2工作流
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional,default=1"`
+		Sort         int                `json:"sort,optional"`
+	}
+	CreateAgentRes {
+		AgentID string `json:"agentId"`
+	}
+
+	UpdateAgentReq {
+		AgentID      string             `json:"agentId"`
+		Name         string             `json:"name,optional"`
+		Description  string             `json:"description,optional"`
+		Source       string             `json:"source,optional"`
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"`
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional"`
+		Sort         int                `json:"sort,optional"`
+	}
+	UpdateAgentRes {}
+
+	DeleteAgentReq {
+		AgentID string `json:"agentId"`
+	}
+	DeleteAgentRes {}
+
+	// —— 技能目录（agent_tools，一个技能 = 一份 SKILL.md）——
+	AgentToolInfo {
+		ToolID      string `json:"toolId"`
+		Name        string `json:"name"`
+		Description string `json:"description"` // 一句话描述，运行时据此判断是否调用
+		Version     string `json:"version"`
+		SkillMD     string `json:"skillMd"`  // 技能正文
+		FileName    string `json:"fileName"` // 上传时的原始文件名
+		ToolType    string `json:"toolType"`
+		Config      string `json:"config"` // frontmatter 其余字段
+		Status      int    `json:"status"`
+		Sort        int    `json:"sort"`
+	}
+	GetAgentToolListReq {
+		Status int    `form:"status,optional"` // 0全部 1启用 2停用
+		Source string `form:"source,optional"` // official|custom，空为全部
+	}
+	GetAgentToolListRes {
+		List []AgentToolInfo `json:"list"`
+	}
+	GetAgentToolReq {
+		ToolID string `form:"toolId"`
+	}
+	GetAgentToolRes {
+		Tool AgentToolInfo `json:"tool"`
+	}
+	// 上传 SKILL.md 解析，不落库：前端先看解析结果，确认后调 tool_create
+	ParseAgentToolFileReq {
+		FileName string `json:"fileName"`
+		Data     string `json:"data"` // 文件内容的 base64
+	}
+	ParseAgentToolFileRes {
+		Name        string `json:"name"`
+		Description string `json:"description"`
+		Version     string `json:"version"`
+		SkillMD     string `json:"skillMd"`
+		FileName    string `json:"fileName"`
+		Config      string `json:"config"` // frontmatter 其余字段（JSON）
+		Msg         string `json:"msg"`
+	}
+	CreateAgentToolReq {
+		Name        string `json:"name"`
+		Description string `json:"description,optional"`
+		Version     string `json:"version,optional"`
+		SkillMD     string `json:"skillMd,optional"`
+		FileName    string `json:"fileName,optional"`
+		ToolType    string `json:"toolType,optional"`
+		Config      string `json:"config,optional"`
+		Status      int    `json:"status,optional,default=1"`
+		Sort        int    `json:"sort,optional"`
+	}
+	CreateAgentToolRes {
+		ToolID string `json:"toolId"`
+	}
+	UpdateAgentToolReq {
+		ToolID      string `json:"toolId"`
+		Name        string `json:"name,optional"`
+		Description string `json:"description,optional"`
+		Version     string `json:"version,optional"`
+		SkillMD     string `json:"skillMd,optional"`
+		FileName    string `json:"fileName,optional"`
+		ToolType    string `json:"toolType,optional"`
+		Config      string `json:"config,optional"`
+		Status      int    `json:"status,optional"`
+		Sort        int    `json:"sort,optional"`
+	}
+	UpdateAgentToolRes {}
+	DeleteAgentToolReq {
+		ToolID string `json:"toolId"`
+	}
+	DeleteAgentToolRes {}
+
+	// —— MCP 服务目录（agent_mcp_servers）——
+	AgentMcpServerInfo {
+		McpServerID string `json:"mcpServerId"`
+		Name        string `json:"name"`
+		ServerName  string `json:"serverName"`
+		Transport   string `json:"transport"` // stdio|sse|websocket
+		Config      string `json:"config"`    // JSON 连接配置
+		Tools       string `json:"tools"`     // JSON 能力清单
+		Status      int    `json:"status"`
+	}
+	GetAgentMcpServerListReq {
+		Status int    `form:"status,optional"` // 0全部 1启用 2停用
+		Source string `form:"source,optional"` // official|custom，空为全部
+	}
+	GetAgentMcpServerListRes {
+		List []AgentMcpServerInfo `json:"list"`
+	}
+	GetAgentMcpServerReq {
+		McpServerID string `form:"mcpServerId"`
+	}
+	GetAgentMcpServerRes {
+		Server AgentMcpServerInfo `json:"server"`
+	}
+	CreateAgentMcpServerReq {
+		Name       string `json:"name"`
+		ServerName string `json:"serverName"`
+		Transport  string `json:"transport"`
+		Config     string `json:"config,optional"` // JSON
+		Tools      string `json:"tools,optional"`  // JSON
+		Status     int    `json:"status,optional,default=1"`
+	}
+	CreateAgentMcpServerRes {
+		McpServerID string `json:"mcpServerId"`
+	}
+	UpdateAgentMcpServerReq {
+		McpServerID string `json:"mcpServerId"`
+		Name        string `json:"name,optional"`
+		ServerName  string `json:"serverName,optional"`
+		Transport   string `json:"transport,optional"`
+		Config      string `json:"config,optional"`
+		Tools       string `json:"tools,optional"`
+		Status      int    `json:"status,optional"`
+	}
+	UpdateAgentMcpServerRes {}
+	DeleteAgentMcpServerReq {
+		McpServerID string `json:"mcpServerId"`
+	}
+	DeleteAgentMcpServerRes {}
+)
+
+type (
+	AgentModelInfo {
+		ModelID         string `json:"modelId"`
+		Source          string `json:"source"` // official|custom
+		UserID          string `json:"userId"`
+		Name            string `json:"name"`
+		Provider        string `json:"provider"` // 由接入通道解析（厂商族）
+		ModelName       string `json:"modelName"`
+		CredentialID    string `json:"credentialId"` // 绑定的接入通道
+		ChannelName     string `json:"channelName"`  // 通道展示名，列表回显「走哪条通道」
+		ContextWindow   int64  `json:"contextWindow"`
+		MaxOutputTokens int    `json:"maxOutputTokens"`
+		SupportsTools   bool   `json:"supportsTools"`
+		SupportsVision  bool   `json:"supportsVision"`
+		Sort            int    `json:"sort"`
+		Status          int    `json:"status"`
+	}
+	GetAgentModelListReq {
+		Source   string `form:"source,optional"` // official|custom，空为全部
+		UserID   string `form:"userId,optional"`
+		Status   int    `form:"status,optional"` // 0全部 1启用 2停用
+		Page     int    `form:"page,default=1"`
+		PageSize int    `form:"pageSize,default=20"`
+	}
+	GetAgentModelListRes {
+		Total int64            `json:"total"`
+		List  []AgentModelInfo `json:"list"`
+	}
+	GetAgentModelReq {
+		ModelID string `form:"modelId"`
+		Source  string `form:"source,optional"`
+		UserID  string `form:"userId,optional"`
+	}
+	GetAgentModelRes {
+		Model AgentModelInfo `json:"model"`
+	}
+	CreateAgentModelReq {
+		Name            string `json:"name"`
+		Source          string `json:"source"` // official|custom
+		UserID          string `json:"userId,optional"`
+		CredentialID    string `json:"credentialId"` // 绑接入通道（取代原 provider/endpoint/apiKey）
+		ModelName       string `json:"modelName,optional"`
+		ContextWindow   int64  `json:"contextWindow,optional"`
+		MaxOutputTokens int    `json:"maxOutputTokens,optional"`
+		SupportsTools   bool   `json:"supportsTools,optional"`
+		SupportsVision  bool   `json:"supportsVision,optional"`
+		Sort            int    `json:"sort,optional"`
+		Status          int    `json:"status,optional,default=1"`
+	}
+	CreateAgentModelRes {
+		ModelID string `json:"modelId"`
+	}
+	UpdateAgentModelReq {
+		ModelID         string `json:"modelId"`
+		Name            string `json:"name,optional"`
+		CredentialID    string `json:"credentialId,optional"` // 改绑接入通道，空=不改
+		ModelName       string `json:"modelName,optional"`
+		ContextWindow   int64  `json:"contextWindow,optional"`
+		MaxOutputTokens int    `json:"maxOutputTokens,optional"`
+		SupportsTools   bool   `json:"supportsTools,optional"`
+		SupportsVision  bool   `json:"supportsVision,optional"`
+		Sort            int    `json:"sort,optional"`
+		Status          int    `json:"status,optional"`
+	}
+	UpdateAgentModelRes {}
+	DeleteAgentModelReq {
+		ModelID string `json:"modelId"`
+		Source  string `json:"source,optional"`
+		UserID  string `json:"userId,optional"`
+	}
+	DeleteAgentModelRes {}
+
+	// —— 模型接入通道（官方渠道，密钥只进不出）——
+	AgentCredentialInfo {
+		CredentialID  string `json:"credentialId"`
+		Name          string `json:"name"`
+		ModelService  string `json:"modelService"`
+		ChannelType   string `json:"channelType"`
+		BaseURL       string `json:"baseUrl"`
+		KeyHint       string `json:"keyHint"`
+		KeyConfigured bool   `json:"keyConfigured"`
+		Sort          int    `json:"sort"`
+		Status        int    `json:"status"`
+	}
+	GetAgentCredentialListReq {
+		Status int `form:"status,optional"` // 0全部 1启用 2停用
+	}
+	GetAgentCredentialListRes {
+		List []AgentCredentialInfo `json:"list"`
+	}
+	CreateAgentCredentialReq {
+		Name         string `json:"name"`
+		ModelService string `json:"modelService"`
+		ChannelType  string `json:"channelType,optional"`
+		BaseURL      string `json:"baseUrl"`
+		APIKey       string `json:"apiKey,optional"` // 明文入，加密落库，不回显
+		Sort         int    `json:"sort,optional"`
+		Status       int    `json:"status,optional,default=1"`
+	}
+	CreateAgentCredentialRes {
+		CredentialID string `json:"credentialId"`
+	}
+	UpdateAgentCredentialReq {
+		CredentialID string `json:"credentialId"`
+		Name         string `json:"name,optional"`
+		ModelService string `json:"modelService,optional"`
+		ChannelType  string `json:"channelType,optional"`
+		BaseURL      string `json:"baseUrl,optional"`
+		APIKey       string `json:"apiKey,optional"` // 空=不改
+		Sort         int    `json:"sort,optional"`
+		Status       int    `json:"status,optional"`
+	}
+	UpdateAgentCredentialRes {}
+	DeleteAgentCredentialReq {
+		CredentialID string `json:"credentialId"`
+	}
+	DeleteAgentCredentialRes {}
+)
+
+type (
+	GetAiAssistantReq {
+		Scene string `form:"scene"` // assistant|chat|moment|workbench
+	}
+	// AiAssistantInfo 只是 scene ↔ agent_id 的绑定，编排字段一律去 GetAgent 取。
+	AiAssistantInfo {
+		Scene   string `json:"scene"`
+		AgentID string `json:"agentId"`
+		Name    string `json:"name"`
+		Status  int    `json:"status"`
+		Version int64  `json:"version"`
+	}
+	GetAiAssistantRes {
+		Assistant AiAssistantInfo `json:"assistant"`
+	}
+)
+
+type (
+	SaveAiAssistantReq {
+		Scene   string `json:"scene"`
+		AgentID string `json:"agentId"`
+		Name    string `json:"name,optional"`
+		Status  int    `json:"status,optional"`
+	}
+	SaveAiAssistantRes {}
+)
+
+
+type (
+	// —— 专家货架（走 AI console *_expert，底层 Agent 表）——
+	GetExpertListReq {
+		AdminID  string `header:"Beaver-Admin-Id"`
+		Source   string `form:"source,optional"`
+		Status   int    `form:"status,optional"`
+		Page     int    `form:"page,default=1"`
+		PageSize int    `form:"pageSize,default=10"`
+	}
+	GetExpertListRes {
+		Total int64       `json:"total"`
+		List  []AgentInfo `json:"list"`
+	}
+	GetExpertReq {
+		AdminID string `header:"Beaver-Admin-Id"`
+		AgentID string `form:"agentId"`
+	}
+	GetExpertRes {
+		Expert AgentInfo `json:"expert"`
+	}
+	CreateExpertReq {
+		AdminID      string             `header:"Beaver-Admin-Id"`
+		Name         string             `json:"name"`
+		Description  string             `json:"description,optional"`
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"`
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional,default=1"`
+		Sort         int                `json:"sort,optional"`
+	}
+	CreateExpertRes {
+		AgentID string `json:"agentId"`
+	}
+	UpdateExpertReq {
+		AgentID      string             `json:"agentId"`
+		Name         string             `json:"name,optional"`
+		Description  string             `json:"description,optional"`
+		Avatar       string             `json:"avatar,optional"`
+		Config       int                `json:"config,optional"`
+		ConfigDetail *AgentConfigDetail `json:"configDetail,optional"`
+		KnowledgeIDs string             `json:"knowledgeIds,optional"`
+		Status       int                `json:"status,optional"`
+		Sort         int                `json:"sort,optional"`
+	}
+	UpdateExpertRes {}
+	DeleteExpertReq {
+		AdminID string `header:"Beaver-Admin-Id"`
+		AgentID string `json:"agentId"`
+	}
+	DeleteExpertRes {}
+)
+
+@server (
+	group: agent
+	middleware: JwtS2s
+)
+service admin {
+	@handler GetAgentList
+	get /beaver-admin/api/admin/agent/v1/list (GetAgentListReq) returns (GetAgentListRes)
+
+	@handler GetAgent
+	get /beaver-admin/api/admin/agent/v1/detail (GetAgentReq) returns (GetAgentRes)
+
+	@handler CreateAgent
+	post /beaver-admin/api/admin/agent/v1/create (CreateAgentReq) returns (CreateAgentRes)
+
+	@handler UpdateAgent
+	put /beaver-admin/api/admin/agent/v1/update (UpdateAgentReq) returns (UpdateAgentRes)
+
+	@handler DeleteAgent
+	delete /beaver-admin/api/admin/agent/v1/delete (DeleteAgentReq) returns (DeleteAgentRes)
+
+	@handler GetAgentToolList
+	get /beaver-admin/api/admin/agent/v1/tool_list (GetAgentToolListReq) returns (GetAgentToolListRes)
+
+	@handler GetAgentTool
+	get /beaver-admin/api/admin/agent/v1/tool_detail (GetAgentToolReq) returns (GetAgentToolRes)
+
+	@handler ParseAgentToolFile
+	post /beaver-admin/api/admin/agent/v1/tool_parse (ParseAgentToolFileReq) returns (ParseAgentToolFileRes)
+
+	@handler CreateAgentTool
+	post /beaver-admin/api/admin/agent/v1/tool_create (CreateAgentToolReq) returns (CreateAgentToolRes)
+
+	@handler UpdateAgentTool
+	put /beaver-admin/api/admin/agent/v1/tool_update (UpdateAgentToolReq) returns (UpdateAgentToolRes)
+
+	@handler DeleteAgentTool
+	delete /beaver-admin/api/admin/agent/v1/tool_delete (DeleteAgentToolReq) returns (DeleteAgentToolRes)
+
+	@handler GetAgentMcpServerList
+	get /beaver-admin/api/admin/agent/v1/mcp_list (GetAgentMcpServerListReq) returns (GetAgentMcpServerListRes)
+
+	@handler GetAgentMcpServer
+	get /beaver-admin/api/admin/agent/v1/mcp_detail (GetAgentMcpServerReq) returns (GetAgentMcpServerRes)
+
+	@handler CreateAgentMcpServer
+	post /beaver-admin/api/admin/agent/v1/mcp_create (CreateAgentMcpServerReq) returns (CreateAgentMcpServerRes)
+
+	@handler UpdateAgentMcpServer
+	put /beaver-admin/api/admin/agent/v1/mcp_update (UpdateAgentMcpServerReq) returns (UpdateAgentMcpServerRes)
+
+	@handler DeleteAgentMcpServer
+	delete /beaver-admin/api/admin/agent/v1/mcp_delete (DeleteAgentMcpServerReq) returns (DeleteAgentMcpServerRes)
+
+	@handler GetAgentModelList
+	get /beaver-admin/api/admin/agent/v1/model_list (GetAgentModelListReq) returns (GetAgentModelListRes)
+
+	@handler GetAgentModel
+	get /beaver-admin/api/admin/agent/v1/model_detail (GetAgentModelReq) returns (GetAgentModelRes)
+
+	@handler CreateAgentModel
+	post /beaver-admin/api/admin/agent/v1/model_create (CreateAgentModelReq) returns (CreateAgentModelRes)
+
+	@handler UpdateAgentModel
+	put /beaver-admin/api/admin/agent/v1/model_update (UpdateAgentModelReq) returns (UpdateAgentModelRes)
+
+	@handler DeleteAgentModel
+	delete /beaver-admin/api/admin/agent/v1/model_delete (DeleteAgentModelReq) returns (DeleteAgentModelRes)
+
+	@handler GetAgentCredentialList
+	get /beaver-admin/api/admin/agent/v1/credential_list (GetAgentCredentialListReq) returns (GetAgentCredentialListRes)
+
+	@handler CreateAgentCredential
+	post /beaver-admin/api/admin/agent/v1/credential_create (CreateAgentCredentialReq) returns (CreateAgentCredentialRes)
+
+	@handler UpdateAgentCredential
+	put /beaver-admin/api/admin/agent/v1/credential_update (UpdateAgentCredentialReq) returns (UpdateAgentCredentialRes)
+
+	@handler DeleteAgentCredential
+	delete /beaver-admin/api/admin/agent/v1/credential_delete (DeleteAgentCredentialReq) returns (DeleteAgentCredentialRes)
+
+	@handler GetAiAssistant
+	get /beaver-admin/api/admin/agent/v1/assistant_detail (GetAiAssistantReq) returns (GetAiAssistantRes)
+
+	@handler SaveAiAssistant
+	put /beaver-admin/api/admin/agent/v1/assistant_save (SaveAiAssistantReq) returns (SaveAiAssistantRes)
+
+	@handler GetExpertList
+	get /beaver-admin/api/admin/agent/v1/expert_list (GetExpertListReq) returns (GetExpertListRes)
+
+	@handler GetExpert
+	get /beaver-admin/api/admin/agent/v1/expert_detail (GetExpertReq) returns (GetExpertRes)
+
+	@handler CreateExpert
+	post /beaver-admin/api/admin/agent/v1/expert_create (CreateExpertReq) returns (CreateExpertRes)
+
+	@handler UpdateExpert
+	put /beaver-admin/api/admin/agent/v1/expert_update (UpdateExpertReq) returns (UpdateExpertRes)
+
+	@handler DeleteExpert
+	delete /beaver-admin/api/admin/agent/v1/expert_delete (DeleteExpertReq) returns (DeleteExpertRes)
+}

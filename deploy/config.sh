@@ -10,10 +10,10 @@
 # 产物结构（与 deploy/ 平级一致，start/stop/update 按子目录找 docker-compose.yaml）：
 #   dist/
 #     start.sh  stop.sh  update.sh
-#     backend/   ← 服务目录（后台管理服务，40000）
+#     admin/   ← 服务目录（后台管理服务，40000）
 #     config.yaml   ← 规则文件原样副本（old=当前值 / new=目标值）
 #
-# 用法：./config.sh [--config <file>]  （默认读 config.yaml 模板；生产用 --config config_prod.yaml）
+# 用法：./config.sh --config config_prod.yaml
 
 set -euo pipefail
 
@@ -193,7 +193,7 @@ fi
 # ============================================================================
 DIST_DIR="$SCRIPT_DIR/dist"
 BUILD_SCRIPTS=(start.sh stop.sh update.sh)
-SERVICE_DIRS=(backend)
+SERVICE_DIRS=(admin)
 
 echo ""
 echo "🧹 清理旧产物: $DIST_DIR"
@@ -284,7 +284,7 @@ def replace_rule(text, rule):
     if not section:
         return text.replace(old, new)
     lines = text.splitlines(keepends=True)
-    # 找段标题行（顶格或缩进的 "AuthBeaver:" 形式）
+    # 找段标题行（顶格或缩进的 "User:" / "Developer:" / "Admin:" 形式）
     sec_idx = None
     for i, line in enumerate(lines):
         if re.match(r"^\s*" + re.escape(section) + r"\s*:\s*(?:#.*)?$", line.rstrip("\r\n")):
