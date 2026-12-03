@@ -10,7 +10,7 @@
 # 产物结构（与 deploy/ 平级一致，start/stop/update 按子目录找 docker-compose.yaml）：
 #   dist/
 #     start.sh  stop.sh  update.sh
-#     admin_api/   ← 服务目录（后台管理服务，40000）
+#     admin/   ← 服务目录（后台管理服务，40000）
 #     config.yaml   ← 规则文件原样副本（old=当前值 / new=目标值）
 #
 # 用法：./config.sh --config config_prod.yaml
@@ -193,7 +193,7 @@ fi
 # ============================================================================
 DIST_DIR="$SCRIPT_DIR/dist"
 BUILD_SCRIPTS=(start.sh stop.sh update.sh)
-SERVICE_DIRS=(admin_api)
+SERVICE_DIRS=(admin)
 
 echo ""
 echo "🧹 清理旧产物: $DIST_DIR"
