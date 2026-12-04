@@ -20,14 +20,14 @@
 package main
 
 import (
+	"flag"
+	"fmt"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/config"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/handler"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
-	"github.com/beaver-im/beaver-server-admin/database"
 	"github.com/beaver-im/beaver-server-admin/common/etcd"
+	"github.com/beaver-im/beaver-server-admin/database"
 	"github.com/beaver-im/beaver-server-admin/utils/beaverlog"
-	"flag"
-	"fmt"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/rest"
@@ -57,7 +57,7 @@ func main() {
 
 	handler.RegisterHandlers(server, ctx)
 
-	etcd.DeliveryAddress(c.Etcd, c.Name, fmt.Sprintf("%s:%d", c.Host, c.Port))
+	etcd.DeliveryAddress(c.Etcd.Addrs(), c.Etcd.User, c.Etcd.Pass, c.Name, fmt.Sprintf("%s:%d", c.Host, c.Port))
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
 	server.Start()
