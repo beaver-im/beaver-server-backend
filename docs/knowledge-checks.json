@@ -52,7 +52,9 @@
     "types/remote",
     "commonconfig",
     "template",
-    "deploy/admin/docker-compose.yaml",
+    "deploy/docker/docker-compose.yaml",
+    "deploy/docker/admin/admin_api.yaml",
+    "deploy/k8s/admin.yaml",
     "scripts/check-knowledge.mjs"
   ]
 }

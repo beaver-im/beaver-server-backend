@@ -34,7 +34,7 @@
 | 数据存储 | MySQL 8.0（GORM）+ Redis 6.0 | 独占 `beaver_admin` 库与缓存 |
 | 服务发现与鉴权 | ETCD 3.5 + JWT / `JwtS2s` | 网关注入 + 东西向 S2S Token |
 | 跨仓通信 | HTTP S2S（`remote/`） | 调用主仓及 AI / Open / Social / Doc / Observability |
-| 部署 | Docker + Compose | 配置与脚本位于 `deploy/`、`build/` |
+| 部署 | Docker + Compose（另备 K8s 清单） | 配置与脚本位于 `deploy/docker/`、`deploy/k8s/`、`build/` |
 
 ## 服务架构与边界
 
@@ -69,7 +69,7 @@ beaver-server-admin/
 ├── types/                     # remote 请求与响应 DTO
 ├── utils/                     # 日志（beaverlog）、JWT、S2S 等工具
 ├── template/                  # 本仓定制 goctl 代码生成模板
-├── deploy/                    # Dockerfile、Compose 与配置脚本
+├── deploy/                    # docker/（compose 套件）与 k8s/（K8s 清单）
 ├── build/                     # 构建与本地启动脚本
 ├── docs/                      # 工程手册（7 章 + 目录 / 术语）
 ├── scripts/                   # 文档一致性检查脚本
