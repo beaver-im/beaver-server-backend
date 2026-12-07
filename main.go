@@ -21,18 +21,31 @@
 //
 // 用法：go run main.go -db
 //
-// 对齐 beaver-server/main.go：本仓只负责自己的库 beaver_admin，
-// 只做建库与本域表结构初始化，不承载任何业务启停逻辑。
+// 只做建库、表结构初始化，不承载任何业务启停逻辑；
+// admin_api 进程启动不跑迁移。
 package main
 
 import (
 	"flag"
 	"fmt"
 
-	"github.com/beaver-im/beaver-server-admin/database"
+	"github.com/beaver-im/beaver-server-admin/app/admin/admin_models"
+	"github.com/beaver-im/beaver-server-admin/core/coregorm"
+	"gorm.io/gorm"
 )
 
-const adminDSN = "root:123456@tcp(127.0.0.1:3306)/beaver_admin?charset=utf8mb4&parseTime=True&loc=Local"
+const (
+	// 本地初始化连接凭据：要连别的实例时自己替换这两行
+	mysqlUser = "root:123456"
+	mysqlAddr = "127.0.0.1:3306"
+	// adminDBName 本仓独占库（后台管理域）
+	adminDBName = "beaver_admin"
+)
+
+// dbDSN 按库名拼出完整连接串；dbName 为空时连接实例本身（用于 CREATE DATABASE）
+func dbDSN(dbName string) string {
+	return fmt.Sprintf("%s@tcp(%s)/%s?charset=utf8mb4&parseTime=True&loc=Local", mysqlUser, mysqlAddr, dbName)
+}
 
 type Options struct {
 	DB bool
@@ -48,11 +61,51 @@ func main() {
 		return
 	}
 
-	// 复用本仓 database.RunMigrations：建库 + 按 admin_models 全量 AutoMigrate。
-	if err := database.RunMigrations(adminDSN); err != nil {
-		fmt.Printf("beaver_admin 表结构生成失败: %v\n", err)
-		return
+	// 建库：先连实例本身（不带库名）
+	serverDB := coregorm.InitGorm(dbDSN(""))
+
+	databases := []string{
+		adminDBName,
 	}
-	fmt.Println("beaver_admin 表结构生成成功")
+	for _, name := range databases {
+		if err := serverDB.Exec("CREATE DATABASE IF NOT EXISTS `" + name + "` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci").Error; err != nil {
+			fmt.Printf("创建数据库 %s 失败: %v\n", name, err)
+			return
+		}
+	}
+
+	migrations := []struct {
+		name string
+		run  func(*gorm.DB) error
+	}{
+		{
+			name: adminDBName,
+			run: func(db *gorm.DB) error {
+				return db.AutoMigrate(
+					&admin_models.AdminUser{},
+					&admin_models.AdminSystemAuthority{},
+					&admin_models.AdminSystemAuthorityMenu{},
+					&admin_models.AdminSystemAuthorityUser{},
+					&admin_models.AdminSystemMenu{},
+					&admin_models.AgentKnowledgeSource{},
+					&admin_models.AdminModerationCase{},
+					&admin_models.AdminOperationLog{},
+					&admin_models.AdminSensitiveWord{},
+				)
+			},
+		},
+	}
+
+	for _, m := range migrations {
+		db := coregorm.InitGorm(dbDSN(m.name))
+		db.Exec("SET FOREIGN_KEY_CHECKS = 0")
+		if err := m.run(db); err != nil {
+			fmt.Printf("%s 表结构生成失败: %v\n", m.name, err)
+			return
+		}
+		db.Exec("SET FOREIGN_KEY_CHECKS = 1")
+		fmt.Printf("%s 表结构生成成功\n", m.name)
+	}
+
 	fmt.Println("所有库表结构生成完成")
 }
