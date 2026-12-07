@@ -1,4 +1,4 @@
-Name: admin_api
+﻿Name: admin_api
 Host: 0.0.0.0
 Port: 40000
 Log:
@@ -21,8 +21,8 @@ S2S:
 Etcd:
   Hosts:
   - 127.0.0.1:2379
-  User: beaver
-  Pass: 'beaver123456'
+  User: root
+  Pass: 'root123456'
 Mysql:
   DataSource: root:123456@tcp(127.0.0.1:3306)/beaver_admin?charset=utf8mb4&parseTime=True&loc=Local
 Redis:

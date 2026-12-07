@@ -27,9 +27,8 @@ import (
 
 type Config struct {
 	rest.RestConf
-	Etcd          commonconfig.EtcdConf
-	AdvertiseHost string // 注册到 etcd 的广播地址；留空时读 POD_IP，再退回监听 host
-	Mysql         struct {
+	Etcd  commonconfig.EtcdConf
+	Mysql struct {
 		DataSource string
 	}
 	Redis struct {
