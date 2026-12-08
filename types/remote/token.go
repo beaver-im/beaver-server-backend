@@ -1,10 +1,24 @@
-// Package remotetype 出站 S2S 的公共响应类型（与具体对端无关的部分）。
+// Package remotetype 出站 S2S 的公共类型（跨对端 auth_public/v1/issue 共用协议）。
 package remotetype
 
-// TokenResponse 是 snake_case 换票协议（OAuth2 风格）的响应体。
-// 用于核心网关 beaver/api/auth/token/v1/issue 的信封 result，以及 beaver-ai Python 换票端点的裸 JSON；
-// 两条线的字段都是 access_token / expires_in，故共用本类型。改动 tag 前先确认这两条线。
-type TokenResponse struct {
+// auth_public / go-zero 换票（JSON lowerCamel + 信封 result）。
+type (
+	// TokenRequest 换票端点的请求体（client_credentials）。
+	TokenRequest struct {
+		ClientID     string `json:"clientId"`
+		ClientSecret string `json:"clientSecret"`
+	}
+
+	// TokenResponse 换票端点的回包（标准 .api 信封 result；ajax.Post 已解信封）。
+	TokenResponse struct {
+		AccessToken string `json:"accessToken"`
+		TokenType   string `json:"tokenType"`
+		ExpiresIn   int    `json:"expiresIn"`
+	}
+)
+
+// OAuthFormTokenResponse 外仓 machine/v1/token 裸 JSON（snake_case，不经 go-zero 信封）。
+type OAuthFormTokenResponse struct {
 	AccessToken string `json:"access_token"`
 	TokenType   string `json:"token_type"`
 	ExpiresIn   int    `json:"expires_in"`
