@@ -1,0 +1,84 @@
+# admin_api 的 K8s 配置（ConfigMap）。
+#
+# ⚠️ 下面 admin_api.yaml 里的占位符不会被任何代码展开：apply 前必须渲染，二选一：
+#   1) 渲染后 apply（推荐，取值来自 02-secret.yaml 里的 Secret）：
+#      set -a; . ./beaver-backend.env; set +a
+#      envsubst < 01-configmap.yaml | kubectl apply -f -
+#   2) 把占位符直接换成字面量再 apply（值含明文密钥，勿提交）。
+#
+# 服务发现：admin_api 启动即把 <podIP>:40000 注册到 etcd，网关按 /services/admin_api/<addr> 找上游，
+# 所以 Etcd 必须指向集群内可达的 etcd（代码里没有 k8s 原生服务发现开关）。
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: beaver-backend-config
+  namespace: beaver
+data:
+  admin_api.yaml: |
+    Name: admin_api
+    Host: 0.0.0.0
+    Port: 40000
+    Log:
+      Encoding: json
+      TimeFormat: 2006-01-02T15:04:05
+      Level: info
+      Stat: false
+    Auth:
+      Admin:
+        AccessSecret: ${JWT_ADMIN_SECRET}
+        AccessExpire: 3600
+    # 北向：验网关 ES256 断言用的 JWKS（公钥材料，可公开）。
+    # 轮换网关密钥时，本文件与 gateway 的 ASSERTION_KID / 私钥三处必须同步。
+    Assertion:
+      Issuer: beaver-gateway
+      JWKS: |
+        {"keys":[{"alg":"ES256","crv":"P-256","kid":"gateway-2026-11","kty":"EC","use":"sig","x":"46Jx5dTVRu4EQsot-rtD1lBS302SYrVJ7EJsHblRtig","y":"wEbsT3a7M4uWO7nZLxM4tHCx9-QN-MnZAOn1jyqC6Zw"}]}
+    # 入站 S2S 验票（后台管理面在网关注 Admin 票后注入机器票，受众 admin:internal）。
+    S2S:
+      Secret: ${S2S_ADMIN_INBOUND}
+    Etcd:
+      Hosts:
+      - ${ETCD_ENDPOINT}
+      User: ${ETCD_USER}
+      Pass: ${ETCD_PASS}
+    Mysql:
+      DataSource: ${MYSQL_DSN}
+    Redis:
+      Addr: ${REDIS_ADDR}
+      Password: ${REDIS_PASSWORD}
+      DB: 0
+    # 跨仓出站：集群内按 Service 名直连，ClientSecret 必须与对端 S2S.Clients.admin_api.ClientSecret 逐字相同。
+    RemoteProxy:
+      account:
+        BaseURL: http://account-api:20100
+        ClientSecret: ${S2S_ACCOUNT_ADMIN}
+      relation:
+        BaseURL: http://relation-api:20200
+        ClientSecret: ${S2S_RELATION_ADMIN}
+      message:
+        BaseURL: http://message-api:20300
+        ClientSecret: ${S2S_MESSAGE_ADMIN}
+      asset:
+        BaseURL: http://asset-api:20600
+        ClientSecret: ${S2S_ASSET_ADMIN}
+      notification:
+        BaseURL: http://notification-api:21000
+        ClientSecret: ${S2S_NOTIFICATION_ADMIN}
+      platform:
+        BaseURL: http://platform-api:21600
+        ClientSecret: ${S2S_PLATFORM_ADMIN}
+      social:
+        BaseURL: http://social-api:22100
+        ClientSecret: ${S2S_SOCIAL_ADMIN}
+      office:
+        BaseURL: http://office-api:22400
+        ClientSecret: ${S2S_OFFICE_ADMIN}
+      open:
+        BaseURL: http://open-api:21900
+        ClientSecret: ${S2S_OPEN_ADMIN}
+      agent:
+        BaseURL: http://agent-api:22300
+        ClientSecret: ${S2S_AGENT_ADMIN}
+      observability:
+        BaseURL: http://observability-api:22800
+        ClientSecret: ${S2S_OBSERVABILITY_ADMIN}

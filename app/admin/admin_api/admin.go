@@ -20,14 +20,16 @@
 package main
 
 import (
+	"flag"
+	"fmt"
+
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/config"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/handler"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
-	"github.com/beaver-im/beaver-server-admin/database"
 	"github.com/beaver-im/beaver-server-admin/common/etcd"
+	httpMiddleware "github.com/beaver-im/beaver-server-admin/common/middleware/http"
+	"github.com/beaver-im/beaver-server-admin/commonconfig"
 	"github.com/beaver-im/beaver-server-admin/utils/beaverlog"
-	"flag"
-	"fmt"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/rest"
@@ -40,12 +42,8 @@ func main() {
 
 	var c config.Config
 	conf.MustLoad(*configFile, &c)
-	beaverlog.InitFromConf(c.RestConf.ServiceConf)
 
-	// 自建库迁移：beaver_admin 库 + 后台域本地表（拆分前由 beaver-server 统一迁移）
-	if err := database.RunMigrations(c.Mysql.DataSource); err != nil {
-		panic(fmt.Sprintf("beaver_admin 迁移失败: %v", err))
-	}
+	beaverlog.InitFromConf(c.RestConf.ServiceConf)
 
 	// CORS 由 gateway_api 统一承担：网关对所有路由都写了 Access-Control-*，并自行短路 OPTIONS 预检。
 	// 本服务若再开 rest.WithCors()，网关透传上游头时是 Add 而非 Set，响应会出现两个
@@ -53,11 +51,12 @@ func main() {
 	server := rest.MustNewServer(c.RestConf)
 	defer server.Stop()
 
-	ctx := svc.NewServiceContext(c)
+	server.Use(httpMiddleware.TraceMiddleware)
 
+	ctx := svc.NewServiceContext(c)
 	handler.RegisterHandlers(server, ctx)
 
-	etcd.DeliveryAddress(c.Etcd, c.Name, fmt.Sprintf("%s:%d", c.Host, c.Port))
+	etcd.DeliveryAddress(c.Etcd.Addrs(), c.Etcd.User, c.Etcd.Pass, commonconfig.HTTPDiscoveryName(c.Name), fmt.Sprintf("%s:%d", c.Host, c.Port))
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
 	server.Start()

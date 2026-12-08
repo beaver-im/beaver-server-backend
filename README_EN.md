@@ -34,7 +34,7 @@ Optional Value-Added Service: This repository is an independent, optional add-on
 | Storage | MySQL 8.0 (GORM) + Redis 6.0 | Exclusive `beaver_admin` database and cache |
 | Discovery & Auth | ETCD 3.5 + JWT / `JwtS2s` | Gateway ticket verification + east-west S2S machine tokens |
 | Cross-Repo Calls | HTTP S2S (`remote/`) | Calls core `beaver-server` and AI / Open / Social / Doc / Observability |
-| Deployment | Docker + Compose | Manifests and scripts under `deploy/` and `build/` |
+| Deployment | Docker + Compose (plus K8s manifests) | Manifests and scripts under `deploy/docker/`, `deploy/k8s/`, `build/` |
 
 ## Architecture & Service Boundary
 
@@ -69,7 +69,7 @@ beaver-server-admin/
 ├── types/                     # Outbound request/response DTOs
 ├── utils/                     # Logging (beaverlog), JWT, S2S helpers
 ├── template/                  # Custom goctl templates
-├── deploy/                    # Dockerfile, Compose, and deploy scripts
+├── deploy/                    # docker/ (compose kit) and k8s/ (manifests)
 ├── build/                     # Build and local start scripts
 ├── docs/                      # Engineering handbook (Chinese)
 ├── scripts/                   # Handbook validation scripts

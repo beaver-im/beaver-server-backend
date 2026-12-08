@@ -21,7 +21,8 @@
 | `commonconfig/` | 出站地址注册表 | 配置加载后供 remote 使用 |
 | `common/`、`core/`、`utils/` | 本仓基础能力 | 各仓独立演进，不跨仓 import |
 | `template/` | goctl 模板 | 生成时显式指向本仓 |
-| `deploy/` | Docker、compose、启停与更新脚本 | 有环境副作用，需授权 |
+| `deploy/docker/` | Dockerfile、根 compose、按域 yaml、config 规则与 start/stop/update | 环境操作需授权 |
+| `deploy/k8s/` | Kubernetes 清单（namespace / ConfigMap / Secret / Deployment+Service） | 草稿态，apply 前需渲染占位符 |
 | `scripts/check-knowledge.mjs` | 文档只读校验 | 不编译、不测试 |
 | `docs/` | 工程手册与 ADR | 不含产品需求与流水账 |
 
@@ -30,4 +31,4 @@
 - 加管理接口：`api/<业务>.api` → 生成 handler/types → `internal/logic/<业务>/`。
 - 加跨团队能力：`types/remote/<domain>/` → `remote/<domain>/` → `svc.NewServiceContext` 初始化。
 - 加本地表：`app/admin/admin_models/` → `database/` 迁移清单 → 业务读写。
-- 查启动故障：`admin.go` → `config.Config` → `svc.NewServiceContext` → `deploy/<服务>/`。
+- 查启动故障：`admin.go` → `config.Config` → `svc.NewServiceContext` → `deploy/docker/admin/`。
