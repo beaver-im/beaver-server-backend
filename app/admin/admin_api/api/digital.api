@@ -67,11 +67,11 @@ type (
 )
 service admin {
 	@handler GetDigitalList
-	get /beaver-admin/api/admin/digital/v1/list (GetDigitalListReq) returns (GetDigitalListRes)
+	get /beaver-backend/api/admin/digital/v1/list (GetDigitalListReq) returns (GetDigitalListRes)
 
 	@handler CreateSystemDigital
-	post /beaver-admin/api/admin/digital/v1/create (CreateSystemDigitalReq) returns (CreateSystemDigitalRes)
+	post /beaver-backend/api/admin/digital/v1/create (CreateSystemDigitalReq) returns (CreateSystemDigitalRes)
 
 	@handler UpdateDigital
-	put /beaver-admin/api/admin/digital/v1/update (UpdateDigitalReq) returns (UpdateDigitalRes)
+	put /beaver-backend/api/admin/digital/v1/update (UpdateDigitalReq) returns (UpdateDigitalRes)
 }

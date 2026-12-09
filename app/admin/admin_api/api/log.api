@@ -49,5 +49,5 @@ type (
 service admin {
 	@doc "查询日志"
 	@handler queryLogs
-	get /beaver-admin/api/admin/log/v1/query_logs (QueryLogsReq) returns (QueryLogsRes)
+	get /beaver-backend/api/admin/log/v1/query_logs (QueryLogsReq) returns (QueryLogsRes)
 }

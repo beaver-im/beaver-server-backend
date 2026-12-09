@@ -14,7 +14,7 @@ import (
 //
 // 换票走 beaver-doc 的 go-zero machine 端点：lowerCamel JSON + 信封，由 ajax.Post 拆包。
 func GetToken(ctx context.Context, clientID, clientSecret string) (string, int, error) {
-	out, err := ajax.Post[remotetype.MachineTokenRes](ctx, commonconfig.DocUrl, "/beaver-doc/api/doc/machine/v1/token", nil,
+	out, err := ajax.Post[remotetype.MachineTokenRes](ctx, commonconfig.DocUrl, "/beaver-online/api/doc/machine/v1/token", nil,
 		remotetype.MachineTokenReq{ClientID: clientID, ClientSecret: clientSecret})
 	if err != nil {
 		return "", 0, fmt.Errorf("换票失败: %w", err)

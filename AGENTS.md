@@ -6,7 +6,7 @@
 
 - 本仓是 Go / go-zero 管理面独立仓，模块名 `github.com/beaver-im/beaver-server-admin`，服务入口为 `app/admin/admin_api`。
 - `.api` 是 HTTP 契约事实源。先改 `app/admin/admin_api/api/*.api`，用本仓 `template/` 生成，再写 logic；禁止手写等价 handler/routes/types。
-- 业务前缀为 `/beaver-admin/api/admin/<group>/v1/<action>`。`auth_public` 是登录与 Token 认证公开面，其余已登记 group 挂 `JwtS2s`。
+- 业务前缀为 `/beaver-backend/api/admin/<group>/v1/<action>`。`auth_public` 是登录与 Token 认证公开面，其余已登记 group 挂 `JwtS2s`。
 - 管理端用户票在网关校验；本服务按契约验证注入的机器票。公开面不等于免除业务校验。
 - 本仓独占 `beaver_admin`。禁止跨库 SQL/JOIN/事务、持有他服务 DSN 或引用他仓 model；跨团队只走 `remote/` + `types/remote/` 的 S2S API。
 - `admin.go` 启动时执行 `database.RunMigrations`。启动服务会写库表，未经授权不得运行。

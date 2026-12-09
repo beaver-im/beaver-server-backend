@@ -151,37 +151,37 @@ type (
 service admin {
 	@doc "获取圈子列表"
 	@handler GetCircleList
-	get /beaver-admin/api/admin/circle/v1/list (GetCircleListReq) returns (GetCircleListRes)
+	get /beaver-backend/api/admin/circle/v1/list (GetCircleListReq) returns (GetCircleListRes)
 
 	@doc "获取圈子详情"
 	@handler GetCircleDetail
-	get /beaver-admin/api/admin/circle/v1/detail (GetCircleDetailReq) returns (GetCircleDetailRes)
+	get /beaver-backend/api/admin/circle/v1/detail (GetCircleDetailReq) returns (GetCircleDetailRes)
 
 	@doc "解散圈子"
 	@handler DeleteCircle
-	post /beaver-admin/api/admin/circle/v1/delete (DeleteCircleReq) returns (DeleteCircleRes)
+	post /beaver-backend/api/admin/circle/v1/delete (DeleteCircleReq) returns (DeleteCircleRes)
 
 	@doc "获取圈子成员列表"
 	@handler GetCircleMemberList
-	get /beaver-admin/api/admin/circle/v1/members (GetCircleMemberListReq) returns (GetCircleMemberListRes)
+	get /beaver-backend/api/admin/circle/v1/members (GetCircleMemberListReq) returns (GetCircleMemberListRes)
 
 	@doc "移除圈子成员"
 	@handler RemoveCircleMember
-	post /beaver-admin/api/admin/circle/v1/remove_member (RemoveCircleMemberReq) returns (RemoveCircleMemberRes)
+	post /beaver-backend/api/admin/circle/v1/remove_member (RemoveCircleMemberReq) returns (RemoveCircleMemberRes)
 
 	@doc "获取圈子帖子列表"
 	@handler GetCirclePostList
-	get /beaver-admin/api/admin/circle/v1/posts (GetCirclePostListReq) returns (GetCirclePostListRes)
+	get /beaver-backend/api/admin/circle/v1/posts (GetCirclePostListReq) returns (GetCirclePostListRes)
 
 	@doc "删除圈子帖子"
 	@handler DeleteCirclePost
-	post /beaver-admin/api/admin/circle/v1/delete_post (DeleteCirclePostReq) returns (DeleteCirclePostRes)
+	post /beaver-backend/api/admin/circle/v1/delete_post (DeleteCirclePostReq) returns (DeleteCirclePostRes)
 
 	@doc "获取帖子评论列表"
 	@handler GetCircleCommentList
-	get /beaver-admin/api/admin/circle/v1/comments (GetCircleCommentListReq) returns (GetCircleCommentListRes)
+	get /beaver-backend/api/admin/circle/v1/comments (GetCircleCommentListReq) returns (GetCircleCommentListRes)
 
 	@doc "删除帖子评论"
 	@handler DeleteCircleComment
-	post /beaver-admin/api/admin/circle/v1/delete_comment (DeleteCircleCommentReq) returns (DeleteCircleCommentRes)
+	post /beaver-backend/api/admin/circle/v1/delete_comment (DeleteCircleCommentReq) returns (DeleteCircleCommentRes)
 }

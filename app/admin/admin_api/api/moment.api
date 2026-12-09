@@ -89,21 +89,21 @@ type (
 service admin {
 	@doc "获取动态列表"
 	@handler GetMomentList
-	get /beaver-admin/api/admin/moment/v1/list (GetMomentListReq) returns (GetMomentListRes)
+	get /beaver-backend/api/admin/moment/v1/list (GetMomentListReq) returns (GetMomentListRes)
 
 	@doc "获取动态详情"
 	@handler GetMomentDetail
-	get /beaver-admin/api/admin/moment/v1/detail (GetMomentDetailReq) returns (GetMomentDetailRes)
+	get /beaver-backend/api/admin/moment/v1/detail (GetMomentDetailReq) returns (GetMomentDetailRes)
 
 	@doc "删除动态"
 	@handler DeleteMoment
-	post /beaver-admin/api/admin/moment/v1/delete (DeleteMomentReq) returns (DeleteMomentRes)
+	post /beaver-backend/api/admin/moment/v1/delete (DeleteMomentReq) returns (DeleteMomentRes)
 
 	@doc "获取动态评论列表"
 	@handler GetMomentCommentList
-	get /beaver-admin/api/admin/moment/v1/comments (GetMomentCommentListReq) returns (GetMomentCommentListRes)
+	get /beaver-backend/api/admin/moment/v1/comments (GetMomentCommentListReq) returns (GetMomentCommentListRes)
 
 	@doc "删除动态评论"
 	@handler DeleteMomentComment
-	post /beaver-admin/api/admin/moment/v1/delete_comment (DeleteMomentCommentReq) returns (DeleteMomentCommentRes)
+	post /beaver-backend/api/admin/moment/v1/delete_comment (DeleteMomentCommentReq) returns (DeleteMomentCommentRes)
 }

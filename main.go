@@ -17,7 +17,7 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-// Package main beaver-admin 独立仓数据库初始化入口。
+// Package main beaver-backend 独立仓数据库初始化入口。
 //
 // 用法：go run main.go -db
 //

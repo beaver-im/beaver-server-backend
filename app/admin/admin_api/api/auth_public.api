@@ -30,9 +30,9 @@ type (
 service admin {
 	@doc "管理员登录"
 	@handler Login
-	post /beaver-admin/api/admin/auth_public/v1/login (LoginReq) returns (LoginRes)
+	post /beaver-backend/api/admin/auth_public/v1/login (LoginReq) returns (LoginRes)
 
 	@doc "管理员 Token 认证"
 	@handler Authentication
-	get /beaver-admin/api/admin/auth_public/v1/authentication (AuthenticationReq) returns (AuthenticationRes)
+	get /beaver-backend/api/admin/auth_public/v1/authentication (AuthenticationReq) returns (AuthenticationRes)
 }

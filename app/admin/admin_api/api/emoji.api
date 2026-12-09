@@ -201,50 +201,50 @@ type (
 service admin {
 	@doc "获取表情图片列表"
 	@handler getEmojiList
-	get /beaver-admin/api/admin/emoji/v1/list (GetEmojiListReq) returns (GetEmojiListRes)
+	get /beaver-backend/api/admin/emoji/v1/list (GetEmojiListReq) returns (GetEmojiListRes)
 
 	@doc "创建表情图片"
 	@handler createEmoji
-	post /beaver-admin/api/admin/emoji/v1/create (CreateEmojiReq) returns (CreateEmojiRes)
+	post /beaver-backend/api/admin/emoji/v1/create (CreateEmojiReq) returns (CreateEmojiRes)
 
 	@doc "更新表情图片"
 	@handler updateEmoji
-	post /beaver-admin/api/admin/emoji/v1/update (UpdateEmojiReq) returns (UpdateEmojiRes)
+	post /beaver-backend/api/admin/emoji/v1/update (UpdateEmojiReq) returns (UpdateEmojiRes)
 
 	@doc "删除表情图片"
 	@handler deleteEmoji
-	post /beaver-admin/api/admin/emoji/v1/delete (DeleteEmojiReq) returns (DeleteEmojiRes)
+	post /beaver-backend/api/admin/emoji/v1/delete (DeleteEmojiReq) returns (DeleteEmojiRes)
 
 	@doc "获取表情包集合列表"
 	@handler getEmojiPackageList
-	get /beaver-admin/api/admin/emoji/v1/package_list (GetEmojiPackageListReq) returns (GetEmojiPackageListRes)
+	get /beaver-backend/api/admin/emoji/v1/package_list (GetEmojiPackageListReq) returns (GetEmojiPackageListRes)
 
 	@doc "创建表情包集合"
 	@handler createEmojiPackage
-	post /beaver-admin/api/admin/emoji/v1/package_create (CreateEmojiPackageReq) returns (CreateEmojiPackageRes)
+	post /beaver-backend/api/admin/emoji/v1/package_create (CreateEmojiPackageReq) returns (CreateEmojiPackageRes)
 
 	@doc "更新表情包集合"
 	@handler updateEmojiPackage
-	post /beaver-admin/api/admin/emoji/v1/package_update (UpdateEmojiPackageReq) returns (UpdateEmojiPackageRes)
+	post /beaver-backend/api/admin/emoji/v1/package_update (UpdateEmojiPackageReq) returns (UpdateEmojiPackageRes)
 
 	@doc "删除表情包集合"
 	@handler deleteEmojiPackage
-	post /beaver-admin/api/admin/emoji/v1/package_delete (DeleteEmojiPackageReq) returns (DeleteEmojiPackageRes)
+	post /beaver-backend/api/admin/emoji/v1/package_delete (DeleteEmojiPackageReq) returns (DeleteEmojiPackageRes)
 
 	@doc "获取表情包内的表情图片列表"
 	@handler getEmojiPackageEmojis
-	get /beaver-admin/api/admin/emoji/v1/package_emojis (GetEmojiPackageEmojisReq) returns (GetEmojiPackageEmojisRes)
+	get /beaver-backend/api/admin/emoji/v1/package_emojis (GetEmojiPackageEmojisReq) returns (GetEmojiPackageEmojisRes)
 
 	@doc "向表情包集合中添加表情图片"
 	@handler addEmojiToPackage
-	post /beaver-admin/api/admin/emoji/v1/package_add_emoji (AddEmojiToPackageReq) returns (AddEmojiToPackageRes)
+	post /beaver-backend/api/admin/emoji/v1/package_add_emoji (AddEmojiToPackageReq) returns (AddEmojiToPackageRes)
 
 	@doc "从表情包集合中移除表情图片"
 	@handler removeEmojiFromPackage
-	post /beaver-admin/api/admin/emoji/v1/package_remove_emoji (RemoveEmojiFromPackageReq) returns (RemoveEmojiFromPackageRes)
+	post /beaver-backend/api/admin/emoji/v1/package_remove_emoji (RemoveEmojiFromPackageReq) returns (RemoveEmojiFromPackageRes)
 
 	@doc "获取用户收藏的表情图片列表"
 	@handler getEmojiCollectList
-	get /beaver-admin/api/admin/emoji/v1/collect_list (GetEmojiCollectListReq) returns (GetEmojiCollectListRes)
+	get /beaver-backend/api/admin/emoji/v1/collect_list (GetEmojiCollectListReq) returns (GetEmojiCollectListRes)
 }
 

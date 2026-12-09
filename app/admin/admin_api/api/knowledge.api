@@ -146,35 +146,35 @@ type (
 )
 service admin {
 	@handler GetKnowledgeCollectionList
-	get /beaver-admin/api/admin/knowledge/v1/collection_list (GetKnowledgeCollectionListReq) returns (GetKnowledgeCollectionListRes)
+	get /beaver-backend/api/admin/knowledge/v1/collection_list (GetKnowledgeCollectionListReq) returns (GetKnowledgeCollectionListRes)
 
 	@handler GetKnowledgeCollection
-	get /beaver-admin/api/admin/knowledge/v1/collection_detail (GetKnowledgeCollectionReq) returns (GetKnowledgeCollectionRes)
+	get /beaver-backend/api/admin/knowledge/v1/collection_detail (GetKnowledgeCollectionReq) returns (GetKnowledgeCollectionRes)
 
 	@handler CreateKnowledgeCollection
-	post /beaver-admin/api/admin/knowledge/v1/collection_create (CreateKnowledgeCollectionReq) returns (CreateKnowledgeCollectionRes)
+	post /beaver-backend/api/admin/knowledge/v1/collection_create (CreateKnowledgeCollectionReq) returns (CreateKnowledgeCollectionRes)
 
 	@handler UpdateKnowledgeCollection
-	put /beaver-admin/api/admin/knowledge/v1/collection_update (UpdateKnowledgeCollectionReq) returns (UpdateKnowledgeCollectionRes)
+	put /beaver-backend/api/admin/knowledge/v1/collection_update (UpdateKnowledgeCollectionReq) returns (UpdateKnowledgeCollectionRes)
 
 	@handler DeleteKnowledgeCollection
-	delete /beaver-admin/api/admin/knowledge/v1/collection_delete (DeleteKnowledgeCollectionReq) returns (DeleteKnowledgeCollectionRes)
+	delete /beaver-backend/api/admin/knowledge/v1/collection_delete (DeleteKnowledgeCollectionReq) returns (DeleteKnowledgeCollectionRes)
 
 	@handler GetKnowledgeDocumentList
-	get /beaver-admin/api/admin/knowledge/v1/document_list (GetKnowledgeDocumentListReq) returns (GetKnowledgeDocumentListRes)
+	get /beaver-backend/api/admin/knowledge/v1/document_list (GetKnowledgeDocumentListReq) returns (GetKnowledgeDocumentListRes)
 
 	@handler GetKnowledgeDocument
-	get /beaver-admin/api/admin/knowledge/v1/document_detail (GetKnowledgeDocumentReq) returns (GetKnowledgeDocumentRes)
+	get /beaver-backend/api/admin/knowledge/v1/document_detail (GetKnowledgeDocumentReq) returns (GetKnowledgeDocumentRes)
 
 	@handler CreateKnowledgeDocument
-	post /beaver-admin/api/admin/knowledge/v1/document_create (CreateKnowledgeDocumentReq) returns (CreateKnowledgeDocumentRes)
+	post /beaver-backend/api/admin/knowledge/v1/document_create (CreateKnowledgeDocumentReq) returns (CreateKnowledgeDocumentRes)
 
 	@handler UpdateKnowledgeDocument
-	put /beaver-admin/api/admin/knowledge/v1/document_update (UpdateKnowledgeDocumentReq) returns (UpdateKnowledgeDocumentRes)
+	put /beaver-backend/api/admin/knowledge/v1/document_update (UpdateKnowledgeDocumentReq) returns (UpdateKnowledgeDocumentRes)
 
 	@handler DeleteKnowledgeDocument
-	delete /beaver-admin/api/admin/knowledge/v1/document_delete (DeleteKnowledgeDocumentReq) returns (DeleteKnowledgeDocumentRes)
+	delete /beaver-backend/api/admin/knowledge/v1/document_delete (DeleteKnowledgeDocumentReq) returns (DeleteKnowledgeDocumentRes)
 
 	@handler ReindexKnowledgeDocument
-	post /beaver-admin/api/admin/knowledge/v1/document_reindex (ReindexKnowledgeDocumentReq) returns (ReindexKnowledgeDocumentRes)
+	post /beaver-backend/api/admin/knowledge/v1/document_reindex (ReindexKnowledgeDocumentReq) returns (ReindexKnowledgeDocumentRes)
 }

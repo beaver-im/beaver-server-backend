@@ -70,14 +70,14 @@ type (
 )
 service admin {
 	@handler GetOpenOAuthList
-	get /beaver-admin/api/admin/open/v1/oauth_list (GetOpenOAuthListReq) returns (GetOpenOAuthListRes)
+	get /beaver-backend/api/admin/open/v1/oauth_list (GetOpenOAuthListReq) returns (GetOpenOAuthListRes)
 
 	@handler UpdateOpenOAuthStatus
-	post /beaver-admin/api/admin/open/v1/oauth_update_status (UpdateOpenOAuthStatusReq) returns (UpdateOpenOAuthStatusRes)
+	post /beaver-backend/api/admin/open/v1/oauth_update_status (UpdateOpenOAuthStatusReq) returns (UpdateOpenOAuthStatusRes)
 
 	@handler GetOpenBotList
-	get /beaver-admin/api/admin/open/v1/bot_list (GetOpenBotListReq) returns (GetOpenBotListRes)
+	get /beaver-backend/api/admin/open/v1/bot_list (GetOpenBotListReq) returns (GetOpenBotListRes)
 
 	@handler UpdateOpenBotStatus
-	post /beaver-admin/api/admin/open/v1/bot_update_status (UpdateOpenBotStatusReq) returns (UpdateOpenBotStatusRes)
+	post /beaver-backend/api/admin/open/v1/bot_update_status (UpdateOpenBotStatusReq) returns (UpdateOpenBotStatusRes)
 }
