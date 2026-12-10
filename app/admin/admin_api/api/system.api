@@ -174,53 +174,53 @@ type (
 service admin {
 	@doc "创建菜单"
 	@handler createMenu
-	post /beaver-admin/api/admin/system/v1/create_menu (CreateMenuReq) returns (CreateMenuRes)
+	post /beaver-backend/api/admin/system/v1/create_menu (CreateMenuReq) returns (CreateMenuRes)
 
 	@doc "更新菜单"
 	@handler updateMenu
-	post /beaver-admin/api/admin/system/v1/update_menu (UpdateMenuReq) returns (UpdateMenuRes)
+	post /beaver-backend/api/admin/system/v1/update_menu (UpdateMenuReq) returns (UpdateMenuRes)
 
 	@doc "删除菜单"
 	@handler deleteMenu
-	post /beaver-admin/api/admin/system/v1/delete_menu (DeleteMenuReq) returns (DeleteMenuRes)
+	post /beaver-backend/api/admin/system/v1/delete_menu (DeleteMenuReq) returns (DeleteMenuRes)
 
 	@doc "获取菜单列表"
 	@handler getMenus
-	get /beaver-admin/api/admin/system/v1/list_menus (GetMenuListReq) returns (GetMenuListRes)
+	get /beaver-backend/api/admin/system/v1/list_menus (GetMenuListReq) returns (GetMenuListRes)
 
 	@doc "创建权限"
 	@handler createAuthority
-	post /beaver-admin/api/admin/system/v1/create_authority (CreateAuthorityReq) returns (CreateAuthorityRes)
+	post /beaver-backend/api/admin/system/v1/create_authority (CreateAuthorityReq) returns (CreateAuthorityRes)
 
 	@doc "更新权限菜单"
 	@handler updateAuthorityMenu
-	post /beaver-admin/api/admin/system/v1/update_authority_menu (UpdateAuthorityMenuReq) returns (UpdateAuthorityMenuRes)
+	post /beaver-backend/api/admin/system/v1/update_authority_menu (UpdateAuthorityMenuReq) returns (UpdateAuthorityMenuRes)
 
 	@doc "角色列表"
 	@handler getAuthorityList
-	get /beaver-admin/api/admin/system/v1/list_authorities (GetAuthorityListReq) returns (GetAuthorityListRes)
+	get /beaver-backend/api/admin/system/v1/list_authorities (GetAuthorityListReq) returns (GetAuthorityListRes)
 
 	@doc "更新角色"
 	@handler updateAuthority
-	post /beaver-admin/api/admin/system/v1/update_authority (UpdateAuthorityReq) returns (UpdateAuthorityRes)
+	post /beaver-backend/api/admin/system/v1/update_authority (UpdateAuthorityReq) returns (UpdateAuthorityRes)
 
 	@doc "删除角色"
 	@handler deleteAuthority
-	post /beaver-admin/api/admin/system/v1/delete_authority (DeleteAuthorityReq) returns (DeleteAuthorityRes)
+	post /beaver-backend/api/admin/system/v1/delete_authority (DeleteAuthorityReq) returns (DeleteAuthorityRes)
 
 	@doc "角色已授权菜单"
 	@handler getAuthorityMenus
-	get /beaver-admin/api/admin/system/v1/authority_menus (GetAuthorityMenusReq) returns (GetAuthorityMenusRes)
+	get /beaver-backend/api/admin/system/v1/authority_menus (GetAuthorityMenusReq) returns (GetAuthorityMenusRes)
 
 	@doc "管理员列表"
 	@handler getAdminUserList
-	get /beaver-admin/api/admin/system/v1/list_admins (GetAdminUserListReq) returns (GetAdminUserListRes)
+	get /beaver-backend/api/admin/system/v1/list_admins (GetAdminUserListReq) returns (GetAdminUserListRes)
 
 	@doc "创建管理员"
 	@handler createAdminUser
-	post /beaver-admin/api/admin/system/v1/create_admin (CreateAdminUserReq) returns (CreateAdminUserRes)
+	post /beaver-backend/api/admin/system/v1/create_admin (CreateAdminUserReq) returns (CreateAdminUserRes)
 
 	@doc "更新管理员"
 	@handler updateAdminUser
-	post /beaver-admin/api/admin/system/v1/update_admin (UpdateAdminUserReq) returns (UpdateAdminUserRes)
+	post /beaver-backend/api/admin/system/v1/update_admin (UpdateAdminUserReq) returns (UpdateAdminUserRes)
 }

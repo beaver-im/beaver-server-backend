@@ -25,7 +25,7 @@ type OAuthFormTokenResponse struct {
 }
 
 // MachineTokenReq 是 go-zero 机器面 /machine/v1/token 的换票请求体（lowerCamel JSON）。
-// beaver-open / beaver-social / beaver-doc 三队的 machine 端点统一用这套字段。
+// beaver-open / beaver-social / beaver-online 三队的 machine 端点统一用这套字段。
 type MachineTokenReq struct {
 	ClientID     string `json:"clientId"`
 	ClientSecret string `json:"clientSecret"`

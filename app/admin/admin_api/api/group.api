@@ -131,33 +131,33 @@ type (
 service admin {
 	@doc "获取群组列表"
 	@handler GetGroupList
-	get /beaver-admin/api/admin/group/v1/list (GetGroupListReq) returns (GetGroupListRes)
+	get /beaver-backend/api/admin/group/v1/list (GetGroupListReq) returns (GetGroupListRes)
 
 	@doc "获取群组详情"
 	@handler GetGroupDetail
-	get /beaver-admin/api/admin/group/v1/detail (GetGroupDetailReq) returns (GetGroupDetailRes)
+	get /beaver-backend/api/admin/group/v1/detail (GetGroupDetailReq) returns (GetGroupDetailRes)
 
 	@doc "更新群组信息"
 	@handler UpdateGroup
-	post /beaver-admin/api/admin/group/v1/update (UpdateGroupReq) returns (UpdateGroupRes)
+	post /beaver-backend/api/admin/group/v1/update (UpdateGroupReq) returns (UpdateGroupRes)
 
 	@doc "删除群组"
 	@handler DeleteGroup
-	post /beaver-admin/api/admin/group/v1/delete (DeleteGroupReq) returns (DeleteGroupRes)
+	post /beaver-backend/api/admin/group/v1/delete (DeleteGroupReq) returns (DeleteGroupRes)
 
 	@doc "获取群成员列表"
 	@handler GetGroupMemberList
-	get /beaver-admin/api/admin/group/v1/members (GetGroupMemberListReq) returns (GetGroupMemberListRes)
+	get /beaver-backend/api/admin/group/v1/members (GetGroupMemberListReq) returns (GetGroupMemberListRes)
 
 	@doc "移除群成员"
 	@handler RemoveGroupMember
-	post /beaver-admin/api/admin/group/v1/remove_member (RemoveGroupMemberReq) returns (RemoveGroupMemberRes)
+	post /beaver-backend/api/admin/group/v1/remove_member (RemoveGroupMemberReq) returns (RemoveGroupMemberRes)
 
 	@doc "更新群成员角色"
 	@handler UpdateMemberRole
-	post /beaver-admin/api/admin/group/v1/update_member_role (UpdateMemberRoleReq) returns (UpdateMemberRoleRes)
+	post /beaver-backend/api/admin/group/v1/update_member_role (UpdateMemberRoleReq) returns (UpdateMemberRoleRes)
 
 	@doc "禁言群成员"
 	@handler MuteGroupMember
-	post /beaver-admin/api/admin/group/v1/mute_member (MuteGroupMemberReq) returns (MuteGroupMemberRes)
+	post /beaver-backend/api/admin/group/v1/mute_member (MuteGroupMemberReq) returns (MuteGroupMemberRes)
 }

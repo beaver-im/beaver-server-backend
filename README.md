@@ -40,7 +40,7 @@
 
 | 服务 | 端口 | 数据库 | 路由前缀 | 说明 |
 |------|-----:|--------|----------|------|
-| `admin_api` | 40000 | `beaver_admin` | `/beaver-admin/api/admin/<group>/v1/<action>` | `auth_public` 为认证公开面，其余已登记 group 挂 `JwtS2s` |
+| `admin_api` | 40000 | `beaver_admin` | `/beaver-backend/api/admin/<group>/v1/<action>` | `auth_public` 为认证公开面，其余已登记 group 挂 `JwtS2s` |
 
 ```text
 beaver-manager（管理端 Web）

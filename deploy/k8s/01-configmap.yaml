@@ -15,7 +15,7 @@ metadata:
   namespace: beaver
 data:
   admin_api.yaml: |
-    Name: admin_api
+    Name: admin
     Host: 0.0.0.0
     Port: 40000
     Log:
@@ -47,7 +47,7 @@ data:
       Addr: ${REDIS_ADDR}
       Password: ${REDIS_PASSWORD}
       DB: 0
-    # 跨仓出站：集群内按 Service 名直连，ClientSecret 必须与对端 S2S.Clients.admin_api.ClientSecret 逐字相同。
+    # 跨仓出站：集群内按 Service 名直连，ClientSecret 必须与对端 S2S.Clients.admin.ClientSecret 逐字相同。
     RemoteProxy:
       account:
         BaseURL: http://account-api:20100

@@ -250,57 +250,57 @@ type (
 service admin {
 	@doc "内容举报列表"
 	@handler getContentReportList
-	get /beaver-admin/api/admin/moderation/v1/list_reports (GetContentReportListReq) returns (GetContentReportListRes)
+	get /beaver-backend/api/admin/moderation/v1/list_reports (GetContentReportListReq) returns (GetContentReportListRes)
 
 	@doc "举报立案（创建工单）"
 	@handler escalateContentReport
-	post /beaver-admin/api/admin/moderation/v1/escalate_report (EscalateContentReportReq) returns (EscalateContentReportRes)
+	post /beaver-backend/api/admin/moderation/v1/escalate_report (EscalateContentReportReq) returns (EscalateContentReportRes)
 
 	@doc "驳回举报"
 	@handler rejectContentReport
-	post /beaver-admin/api/admin/moderation/v1/reject_report (RejectContentReportReq) returns (RejectContentReportRes)
+	post /beaver-backend/api/admin/moderation/v1/reject_report (RejectContentReportReq) returns (RejectContentReportRes)
 
 	@doc "工单列表"
 	@handler getModerationCaseList
-	get /beaver-admin/api/admin/moderation/v1/list_cases (GetModerationCaseListReq) returns (GetModerationCaseListRes)
+	get /beaver-backend/api/admin/moderation/v1/list_cases (GetModerationCaseListReq) returns (GetModerationCaseListRes)
 
 	@doc "工单详情"
 	@handler getModerationCaseDetail
-	get /beaver-admin/api/admin/moderation/v1/case_detail (GetModerationCaseDetailReq) returns (GetModerationCaseDetailRes)
+	get /beaver-backend/api/admin/moderation/v1/case_detail (GetModerationCaseDetailReq) returns (GetModerationCaseDetailRes)
 
 	@doc "工单处置上下文（跨域编排）"
 	@handler getModerationCaseContext
-	get /beaver-admin/api/admin/moderation/v1/case_context (GetModerationCaseContextReq) returns (GetModerationCaseContextRes)
+	get /beaver-backend/api/admin/moderation/v1/case_context (GetModerationCaseContextReq) returns (GetModerationCaseContextRes)
 
 	@doc "创建工单"
 	@handler createModerationCase
-	post /beaver-admin/api/admin/moderation/v1/create_case (CreateModerationCaseReq) returns (CreateModerationCaseRes)
+	post /beaver-backend/api/admin/moderation/v1/create_case (CreateModerationCaseReq) returns (CreateModerationCaseRes)
 
 	@doc "处置工单（含联动管控）"
 	@handler handleModerationCase
-	post /beaver-admin/api/admin/moderation/v1/handle_case (HandleModerationCaseReq) returns (HandleModerationCaseRes)
+	post /beaver-backend/api/admin/moderation/v1/handle_case (HandleModerationCaseReq) returns (HandleModerationCaseRes)
 
 	@doc "用户快捷管控"
 	@handler executeUserControl
-	post /beaver-admin/api/admin/moderation/v1/execute_user_control (ExecuteUserControlReq) returns (ExecuteUserControlRes)
+	post /beaver-backend/api/admin/moderation/v1/execute_user_control (ExecuteUserControlReq) returns (ExecuteUserControlRes)
 
 	@doc "操作审计日志"
 	@handler getOperationLogList
-	get /beaver-admin/api/admin/moderation/v1/list_logs (GetOperationLogListReq) returns (GetOperationLogListRes)
+	get /beaver-backend/api/admin/moderation/v1/list_logs (GetOperationLogListReq) returns (GetOperationLogListRes)
 
 	@doc "敏感词列表"
 	@handler getSensitiveWordList
-	get /beaver-admin/api/admin/moderation/v1/list_sensitive_words (GetSensitiveWordListReq) returns (GetSensitiveWordListRes)
+	get /beaver-backend/api/admin/moderation/v1/list_sensitive_words (GetSensitiveWordListReq) returns (GetSensitiveWordListRes)
 
 	@doc "新增敏感词"
 	@handler createSensitiveWord
-	post /beaver-admin/api/admin/moderation/v1/create_sensitive_word (CreateSensitiveWordReq) returns (CreateSensitiveWordRes)
+	post /beaver-backend/api/admin/moderation/v1/create_sensitive_word (CreateSensitiveWordReq) returns (CreateSensitiveWordRes)
 
 	@doc "更新敏感词"
 	@handler updateSensitiveWord
-	post /beaver-admin/api/admin/moderation/v1/update_sensitive_word (UpdateSensitiveWordReq) returns (UpdateSensitiveWordRes)
+	post /beaver-backend/api/admin/moderation/v1/update_sensitive_word (UpdateSensitiveWordReq) returns (UpdateSensitiveWordRes)
 
 	@doc "删除敏感词"
 	@handler deleteSensitiveWord
-	post /beaver-admin/api/admin/moderation/v1/delete_sensitive_word (DeleteSensitiveWordReq) returns (DeleteSensitiveWordRes)
+	post /beaver-backend/api/admin/moderation/v1/delete_sensitive_word (DeleteSensitiveWordReq) returns (DeleteSensitiveWordRes)
 }

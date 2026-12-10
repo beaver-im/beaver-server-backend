@@ -93,25 +93,25 @@ type (
 service admin {
 	@doc "获取文件列表"
 	@handler GetFileList
-	get /beaver-admin/api/admin/file/v1/list (GetFileListReq) returns (GetFileListRes)
+	get /beaver-backend/api/admin/file/v1/list (GetFileListReq) returns (GetFileListRes)
 
 	@doc "获取文件详情"
 	@handler GetFileDetail
-	get /beaver-admin/api/admin/file/v1/detail (GetFileDetailReq) returns (GetFileDetailRes)
+	get /beaver-backend/api/admin/file/v1/detail (GetFileDetailReq) returns (GetFileDetailRes)
 
 	@doc "删除文件"
 	@handler DeleteFile
-	post /beaver-admin/api/admin/file/v1/delete (DeleteFileReq) returns (DeleteFileRes)
+	post /beaver-backend/api/admin/file/v1/delete (DeleteFileReq) returns (DeleteFileRes)
 
 	@doc "批量删除文件"
 	@handler BatchDeleteFile
-	post /beaver-admin/api/admin/file/v1/batch_delete (BatchDeleteFileReq) returns (BatchDeleteFileRes)
+	post /beaver-backend/api/admin/file/v1/batch_delete (BatchDeleteFileReq) returns (BatchDeleteFileRes)
 
 	@doc "获取文件上传 token"
 	@handler GetUploadToken
-	post /beaver-admin/api/admin/file/v1/upload_token (GetUploadTokenReq) returns (GetUploadTokenRes)
+	post /beaver-backend/api/admin/file/v1/upload_token (GetUploadTokenReq) returns (GetUploadTokenRes)
 
 	@doc "保存文件信息到数据库"
 	@handler SaveFile
-	post /beaver-admin/api/admin/file/v1/save (SaveFileReq) returns (SaveFileRes)
+	post /beaver-backend/api/admin/file/v1/save (SaveFileReq) returns (SaveFileRes)
 }

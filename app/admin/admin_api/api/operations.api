@@ -174,13 +174,13 @@ type (
 service admin {
 	@doc "用户运营360"
 	@handler getUserOperationsProfile
-	get /beaver-admin/api/admin/operations/v1/user_profile (GetUserOperationsProfileReq) returns (GetUserOperationsProfileRes)
+	get /beaver-backend/api/admin/operations/v1/user_profile (GetUserOperationsProfileReq) returns (GetUserOperationsProfileRes)
 
 	@doc "运营统一检索"
 	@handler adminUnifiedSearch
-	get /beaver-admin/api/admin/operations/v1/search (AdminUnifiedSearchReq) returns (AdminUnifiedSearchRes)
+	get /beaver-backend/api/admin/operations/v1/search (AdminUnifiedSearchReq) returns (AdminUnifiedSearchRes)
 
 	@doc "群组运营360"
 	@handler getGroupOperationsProfile
-	get /beaver-admin/api/admin/operations/v1/group_profile (GetGroupOperationsProfileReq) returns (GetGroupOperationsProfileRes)
+	get /beaver-backend/api/admin/operations/v1/group_profile (GetGroupOperationsProfileReq) returns (GetGroupOperationsProfileRes)
 }

@@ -40,7 +40,7 @@ Optional Value-Added Service: This repository is an independent, optional add-on
 
 | Service | Port | Database | Route Prefix | Notes |
 |---------|-----:|----------|--------------|-------|
-| `admin_api` | 40000 | `beaver_admin` | `/beaver-admin/api/admin/<group>/v1/<action>` | `auth_public` is public; other registered groups require `JwtS2s` |
+| `admin_api` | 40000 | `beaver_admin` | `/beaver-backend/api/admin/<group>/v1/<action>` | `auth_public` is public; other registered groups require `JwtS2s` |
 
 ```text
 beaver-manager (Admin Web)

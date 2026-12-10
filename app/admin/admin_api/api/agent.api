@@ -407,98 +407,98 @@ type (
 )
 service admin {
 	@handler GetAgentList
-	get /beaver-admin/api/admin/agent/v1/list (GetAgentListReq) returns (GetAgentListRes)
+	get /beaver-backend/api/admin/agent/v1/list (GetAgentListReq) returns (GetAgentListRes)
 
 	@handler GetAgent
-	get /beaver-admin/api/admin/agent/v1/detail (GetAgentReq) returns (GetAgentRes)
+	get /beaver-backend/api/admin/agent/v1/detail (GetAgentReq) returns (GetAgentRes)
 
 	@handler CreateAgent
-	post /beaver-admin/api/admin/agent/v1/create (CreateAgentReq) returns (CreateAgentRes)
+	post /beaver-backend/api/admin/agent/v1/create (CreateAgentReq) returns (CreateAgentRes)
 
 	@handler UpdateAgent
-	put /beaver-admin/api/admin/agent/v1/update (UpdateAgentReq) returns (UpdateAgentRes)
+	put /beaver-backend/api/admin/agent/v1/update (UpdateAgentReq) returns (UpdateAgentRes)
 
 	@handler DeleteAgent
-	delete /beaver-admin/api/admin/agent/v1/delete (DeleteAgentReq) returns (DeleteAgentRes)
+	delete /beaver-backend/api/admin/agent/v1/delete (DeleteAgentReq) returns (DeleteAgentRes)
 
 	@handler GetAgentToolList
-	get /beaver-admin/api/admin/agent/v1/tool_list (GetAgentToolListReq) returns (GetAgentToolListRes)
+	get /beaver-backend/api/admin/agent/v1/tool_list (GetAgentToolListReq) returns (GetAgentToolListRes)
 
 	@handler GetAgentTool
-	get /beaver-admin/api/admin/agent/v1/tool_detail (GetAgentToolReq) returns (GetAgentToolRes)
+	get /beaver-backend/api/admin/agent/v1/tool_detail (GetAgentToolReq) returns (GetAgentToolRes)
 
 	@handler ParseAgentToolFile
-	post /beaver-admin/api/admin/agent/v1/tool_parse (ParseAgentToolFileReq) returns (ParseAgentToolFileRes)
+	post /beaver-backend/api/admin/agent/v1/tool_parse (ParseAgentToolFileReq) returns (ParseAgentToolFileRes)
 
 	@handler CreateAgentTool
-	post /beaver-admin/api/admin/agent/v1/tool_create (CreateAgentToolReq) returns (CreateAgentToolRes)
+	post /beaver-backend/api/admin/agent/v1/tool_create (CreateAgentToolReq) returns (CreateAgentToolRes)
 
 	@handler UpdateAgentTool
-	put /beaver-admin/api/admin/agent/v1/tool_update (UpdateAgentToolReq) returns (UpdateAgentToolRes)
+	put /beaver-backend/api/admin/agent/v1/tool_update (UpdateAgentToolReq) returns (UpdateAgentToolRes)
 
 	@handler DeleteAgentTool
-	delete /beaver-admin/api/admin/agent/v1/tool_delete (DeleteAgentToolReq) returns (DeleteAgentToolRes)
+	delete /beaver-backend/api/admin/agent/v1/tool_delete (DeleteAgentToolReq) returns (DeleteAgentToolRes)
 
 	@handler GetAgentMcpServerList
-	get /beaver-admin/api/admin/agent/v1/mcp_list (GetAgentMcpServerListReq) returns (GetAgentMcpServerListRes)
+	get /beaver-backend/api/admin/agent/v1/mcp_list (GetAgentMcpServerListReq) returns (GetAgentMcpServerListRes)
 
 	@handler GetAgentMcpServer
-	get /beaver-admin/api/admin/agent/v1/mcp_detail (GetAgentMcpServerReq) returns (GetAgentMcpServerRes)
+	get /beaver-backend/api/admin/agent/v1/mcp_detail (GetAgentMcpServerReq) returns (GetAgentMcpServerRes)
 
 	@handler CreateAgentMcpServer
-	post /beaver-admin/api/admin/agent/v1/mcp_create (CreateAgentMcpServerReq) returns (CreateAgentMcpServerRes)
+	post /beaver-backend/api/admin/agent/v1/mcp_create (CreateAgentMcpServerReq) returns (CreateAgentMcpServerRes)
 
 	@handler UpdateAgentMcpServer
-	put /beaver-admin/api/admin/agent/v1/mcp_update (UpdateAgentMcpServerReq) returns (UpdateAgentMcpServerRes)
+	put /beaver-backend/api/admin/agent/v1/mcp_update (UpdateAgentMcpServerReq) returns (UpdateAgentMcpServerRes)
 
 	@handler DeleteAgentMcpServer
-	delete /beaver-admin/api/admin/agent/v1/mcp_delete (DeleteAgentMcpServerReq) returns (DeleteAgentMcpServerRes)
+	delete /beaver-backend/api/admin/agent/v1/mcp_delete (DeleteAgentMcpServerReq) returns (DeleteAgentMcpServerRes)
 
 	@handler GetAgentModelList
-	get /beaver-admin/api/admin/agent/v1/model_list (GetAgentModelListReq) returns (GetAgentModelListRes)
+	get /beaver-backend/api/admin/agent/v1/model_list (GetAgentModelListReq) returns (GetAgentModelListRes)
 
 	@handler GetAgentModel
-	get /beaver-admin/api/admin/agent/v1/model_detail (GetAgentModelReq) returns (GetAgentModelRes)
+	get /beaver-backend/api/admin/agent/v1/model_detail (GetAgentModelReq) returns (GetAgentModelRes)
 
 	@handler CreateAgentModel
-	post /beaver-admin/api/admin/agent/v1/model_create (CreateAgentModelReq) returns (CreateAgentModelRes)
+	post /beaver-backend/api/admin/agent/v1/model_create (CreateAgentModelReq) returns (CreateAgentModelRes)
 
 	@handler UpdateAgentModel
-	put /beaver-admin/api/admin/agent/v1/model_update (UpdateAgentModelReq) returns (UpdateAgentModelRes)
+	put /beaver-backend/api/admin/agent/v1/model_update (UpdateAgentModelReq) returns (UpdateAgentModelRes)
 
 	@handler DeleteAgentModel
-	delete /beaver-admin/api/admin/agent/v1/model_delete (DeleteAgentModelReq) returns (DeleteAgentModelRes)
+	delete /beaver-backend/api/admin/agent/v1/model_delete (DeleteAgentModelReq) returns (DeleteAgentModelRes)
 
 	@handler GetAgentCredentialList
-	get /beaver-admin/api/admin/agent/v1/credential_list (GetAgentCredentialListReq) returns (GetAgentCredentialListRes)
+	get /beaver-backend/api/admin/agent/v1/credential_list (GetAgentCredentialListReq) returns (GetAgentCredentialListRes)
 
 	@handler CreateAgentCredential
-	post /beaver-admin/api/admin/agent/v1/credential_create (CreateAgentCredentialReq) returns (CreateAgentCredentialRes)
+	post /beaver-backend/api/admin/agent/v1/credential_create (CreateAgentCredentialReq) returns (CreateAgentCredentialRes)
 
 	@handler UpdateAgentCredential
-	put /beaver-admin/api/admin/agent/v1/credential_update (UpdateAgentCredentialReq) returns (UpdateAgentCredentialRes)
+	put /beaver-backend/api/admin/agent/v1/credential_update (UpdateAgentCredentialReq) returns (UpdateAgentCredentialRes)
 
 	@handler DeleteAgentCredential
-	delete /beaver-admin/api/admin/agent/v1/credential_delete (DeleteAgentCredentialReq) returns (DeleteAgentCredentialRes)
+	delete /beaver-backend/api/admin/agent/v1/credential_delete (DeleteAgentCredentialReq) returns (DeleteAgentCredentialRes)
 
 	@handler GetAiAssistant
-	get /beaver-admin/api/admin/agent/v1/assistant_detail (GetAiAssistantReq) returns (GetAiAssistantRes)
+	get /beaver-backend/api/admin/agent/v1/assistant_detail (GetAiAssistantReq) returns (GetAiAssistantRes)
 
 	@handler SaveAiAssistant
-	put /beaver-admin/api/admin/agent/v1/assistant_save (SaveAiAssistantReq) returns (SaveAiAssistantRes)
+	put /beaver-backend/api/admin/agent/v1/assistant_save (SaveAiAssistantReq) returns (SaveAiAssistantRes)
 
 	@handler GetExpertList
-	get /beaver-admin/api/admin/agent/v1/expert_list (GetExpertListReq) returns (GetExpertListRes)
+	get /beaver-backend/api/admin/agent/v1/expert_list (GetExpertListReq) returns (GetExpertListRes)
 
 	@handler GetExpert
-	get /beaver-admin/api/admin/agent/v1/expert_detail (GetExpertReq) returns (GetExpertRes)
+	get /beaver-backend/api/admin/agent/v1/expert_detail (GetExpertReq) returns (GetExpertRes)
 
 	@handler CreateExpert
-	post /beaver-admin/api/admin/agent/v1/expert_create (CreateExpertReq) returns (CreateExpertRes)
+	post /beaver-backend/api/admin/agent/v1/expert_create (CreateExpertReq) returns (CreateExpertRes)
 
 	@handler UpdateExpert
-	put /beaver-admin/api/admin/agent/v1/expert_update (UpdateExpertReq) returns (UpdateExpertRes)
+	put /beaver-backend/api/admin/agent/v1/expert_update (UpdateExpertReq) returns (UpdateExpertRes)
 
 	@handler DeleteExpert
-	delete /beaver-admin/api/admin/agent/v1/expert_delete (DeleteExpertReq) returns (DeleteExpertRes)
+	delete /beaver-backend/api/admin/agent/v1/expert_delete (DeleteExpertReq) returns (DeleteExpertRes)
 }

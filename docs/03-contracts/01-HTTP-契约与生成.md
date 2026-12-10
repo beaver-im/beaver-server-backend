@@ -19,7 +19,7 @@ goctl api go -api admin_api.api -dir . --home ../../template
 外部路径为：
 
 ```text
-/beaver-admin/api/admin/<group>/v1/<action>
+/beaver-backend/api/admin/<group>/v1/<action>
 ```
 
 `service admin` 与 group 共同决定路由，不另造 manager 私有协议。新增 group 时同步总入口 import、路由生成物、网关公开/保护配置与调用方。

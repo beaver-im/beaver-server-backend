@@ -41,162 +41,162 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/assistant_detail",
+					Path:    "/beaver-backend/api/admin/agent/v1/assistant_detail",
 					Handler: agent.GetAiAssistantHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/assistant_save",
+					Path:    "/beaver-backend/api/admin/agent/v1/assistant_save",
 					Handler: agent.SaveAiAssistantHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/create",
+					Path:    "/beaver-backend/api/admin/agent/v1/create",
 					Handler: agent.CreateAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/credential_create",
+					Path:    "/beaver-backend/api/admin/agent/v1/credential_create",
 					Handler: agent.CreateAgentCredentialHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/agent/v1/credential_delete",
+					Path:    "/beaver-backend/api/admin/agent/v1/credential_delete",
 					Handler: agent.DeleteAgentCredentialHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/credential_list",
+					Path:    "/beaver-backend/api/admin/agent/v1/credential_list",
 					Handler: agent.GetAgentCredentialListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/credential_update",
+					Path:    "/beaver-backend/api/admin/agent/v1/credential_update",
 					Handler: agent.UpdateAgentCredentialHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/agent/v1/delete",
+					Path:    "/beaver-backend/api/admin/agent/v1/delete",
 					Handler: agent.DeleteAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/detail",
+					Path:    "/beaver-backend/api/admin/agent/v1/detail",
 					Handler: agent.GetAgentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/expert_create",
+					Path:    "/beaver-backend/api/admin/agent/v1/expert_create",
 					Handler: agent.CreateExpertHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/agent/v1/expert_delete",
+					Path:    "/beaver-backend/api/admin/agent/v1/expert_delete",
 					Handler: agent.DeleteExpertHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/expert_detail",
+					Path:    "/beaver-backend/api/admin/agent/v1/expert_detail",
 					Handler: agent.GetExpertHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/expert_list",
+					Path:    "/beaver-backend/api/admin/agent/v1/expert_list",
 					Handler: agent.GetExpertListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/expert_update",
+					Path:    "/beaver-backend/api/admin/agent/v1/expert_update",
 					Handler: agent.UpdateExpertHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/list",
+					Path:    "/beaver-backend/api/admin/agent/v1/list",
 					Handler: agent.GetAgentListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/mcp_create",
+					Path:    "/beaver-backend/api/admin/agent/v1/mcp_create",
 					Handler: agent.CreateAgentMcpServerHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/agent/v1/mcp_delete",
+					Path:    "/beaver-backend/api/admin/agent/v1/mcp_delete",
 					Handler: agent.DeleteAgentMcpServerHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/mcp_detail",
+					Path:    "/beaver-backend/api/admin/agent/v1/mcp_detail",
 					Handler: agent.GetAgentMcpServerHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/mcp_list",
+					Path:    "/beaver-backend/api/admin/agent/v1/mcp_list",
 					Handler: agent.GetAgentMcpServerListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/mcp_update",
+					Path:    "/beaver-backend/api/admin/agent/v1/mcp_update",
 					Handler: agent.UpdateAgentMcpServerHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/model_create",
+					Path:    "/beaver-backend/api/admin/agent/v1/model_create",
 					Handler: agent.CreateAgentModelHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/agent/v1/model_delete",
+					Path:    "/beaver-backend/api/admin/agent/v1/model_delete",
 					Handler: agent.DeleteAgentModelHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/model_detail",
+					Path:    "/beaver-backend/api/admin/agent/v1/model_detail",
 					Handler: agent.GetAgentModelHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/model_list",
+					Path:    "/beaver-backend/api/admin/agent/v1/model_list",
 					Handler: agent.GetAgentModelListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/model_update",
+					Path:    "/beaver-backend/api/admin/agent/v1/model_update",
 					Handler: agent.UpdateAgentModelHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/tool_create",
+					Path:    "/beaver-backend/api/admin/agent/v1/tool_create",
 					Handler: agent.CreateAgentToolHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/agent/v1/tool_delete",
+					Path:    "/beaver-backend/api/admin/agent/v1/tool_delete",
 					Handler: agent.DeleteAgentToolHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/tool_detail",
+					Path:    "/beaver-backend/api/admin/agent/v1/tool_detail",
 					Handler: agent.GetAgentToolHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/agent/v1/tool_list",
+					Path:    "/beaver-backend/api/admin/agent/v1/tool_list",
 					Handler: agent.GetAgentToolListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/agent/v1/tool_parse",
+					Path:    "/beaver-backend/api/admin/agent/v1/tool_parse",
 					Handler: agent.ParseAgentToolFileHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/tool_update",
+					Path:    "/beaver-backend/api/admin/agent/v1/tool_update",
 					Handler: agent.UpdateAgentToolHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/agent/v1/update",
+					Path:    "/beaver-backend/api/admin/agent/v1/update",
 					Handler: agent.UpdateAgentHandler(serverCtx),
 				},
 			}...,
@@ -208,13 +208,13 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			{
 				// 管理员 Token 认证
 				Method:  http.MethodGet,
-				Path:    "/beaver-admin/api/admin/auth_public/v1/authentication",
+				Path:    "/beaver-backend/api/admin/auth_public/v1/authentication",
 				Handler: auth_public.AuthenticationHandler(serverCtx),
 			},
 			{
 				// 管理员登录
 				Method:  http.MethodPost,
-				Path:    "/beaver-admin/api/admin/auth_public/v1/login",
+				Path:    "/beaver-backend/api/admin/auth_public/v1/login",
 				Handler: auth_public.LoginHandler(serverCtx),
 			},
 		},
@@ -227,55 +227,55 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 批量删除聊天消息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/chat/v1/batch_delete",
+					Path:    "/beaver-backend/api/admin/chat/v1/batch_delete",
 					Handler: chat.BatchDeleteChatMessagesHandler(serverCtx),
 				},
 				{
 					// 批量恢复消息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/chat/v1/batch_restore",
+					Path:    "/beaver-backend/api/admin/chat/v1/batch_restore",
 					Handler: chat.BatchRestoreChatMessagesHandler(serverCtx),
 				},
 				{
 					// 清空会话消息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/chat/v1/clear_conversation",
+					Path:    "/beaver-backend/api/admin/chat/v1/clear_conversation",
 					Handler: chat.ClearConversationHandler(serverCtx),
 				},
 				{
 					// 删除聊天消息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/chat/v1/delete",
+					Path:    "/beaver-backend/api/admin/chat/v1/delete",
 					Handler: chat.DeleteChatMessageHandler(serverCtx),
 				},
 				{
 					// 按消息类型删除
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/chat/v1/delete_by_type",
+					Path:    "/beaver-backend/api/admin/chat/v1/delete_by_type",
 					Handler: chat.DeleteMessagesByTypeHandler(serverCtx),
 				},
 				{
 					// 获取聊天消息详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/chat/v1/detail",
+					Path:    "/beaver-backend/api/admin/chat/v1/detail",
 					Handler: chat.GetChatMessageDetailHandler(serverCtx),
 				},
 				{
 					// 获取聊天消息列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/chat/v1/list",
+					Path:    "/beaver-backend/api/admin/chat/v1/list",
 					Handler: chat.GetChatMessageListHandler(serverCtx),
 				},
 				{
 					// 恢复已删除的消息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/chat/v1/restore",
+					Path:    "/beaver-backend/api/admin/chat/v1/restore",
 					Handler: chat.RestoreChatMessageHandler(serverCtx),
 				},
 				{
 					// 获取用户会话列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/chat/v1/sessions",
+					Path:    "/beaver-backend/api/admin/chat/v1/sessions",
 					Handler: chat.GetChatSessionListHandler(serverCtx),
 				},
 			}...,
@@ -289,55 +289,55 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 获取帖子评论列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/circle/v1/comments",
+					Path:    "/beaver-backend/api/admin/circle/v1/comments",
 					Handler: circle.GetCircleCommentListHandler(serverCtx),
 				},
 				{
 					// 解散圈子
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/circle/v1/delete",
+					Path:    "/beaver-backend/api/admin/circle/v1/delete",
 					Handler: circle.DeleteCircleHandler(serverCtx),
 				},
 				{
 					// 删除帖子评论
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/circle/v1/delete_comment",
+					Path:    "/beaver-backend/api/admin/circle/v1/delete_comment",
 					Handler: circle.DeleteCircleCommentHandler(serverCtx),
 				},
 				{
 					// 删除圈子帖子
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/circle/v1/delete_post",
+					Path:    "/beaver-backend/api/admin/circle/v1/delete_post",
 					Handler: circle.DeleteCirclePostHandler(serverCtx),
 				},
 				{
 					// 获取圈子详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/circle/v1/detail",
+					Path:    "/beaver-backend/api/admin/circle/v1/detail",
 					Handler: circle.GetCircleDetailHandler(serverCtx),
 				},
 				{
 					// 获取圈子列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/circle/v1/list",
+					Path:    "/beaver-backend/api/admin/circle/v1/list",
 					Handler: circle.GetCircleListHandler(serverCtx),
 				},
 				{
 					// 获取圈子成员列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/circle/v1/members",
+					Path:    "/beaver-backend/api/admin/circle/v1/members",
 					Handler: circle.GetCircleMemberListHandler(serverCtx),
 				},
 				{
 					// 获取圈子帖子列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/circle/v1/posts",
+					Path:    "/beaver-backend/api/admin/circle/v1/posts",
 					Handler: circle.GetCirclePostListHandler(serverCtx),
 				},
 				{
 					// 移除圈子成员
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/circle/v1/remove_member",
+					Path:    "/beaver-backend/api/admin/circle/v1/remove_member",
 					Handler: circle.RemoveCircleMemberHandler(serverCtx),
 				},
 			}...,
@@ -350,17 +350,17 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/digital/v1/create",
+					Path:    "/beaver-backend/api/admin/digital/v1/create",
 					Handler: digital.CreateSystemDigitalHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/digital/v1/list",
+					Path:    "/beaver-backend/api/admin/digital/v1/list",
 					Handler: digital.GetDigitalListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/digital/v1/update",
+					Path:    "/beaver-backend/api/admin/digital/v1/update",
 					Handler: digital.UpdateDigitalHandler(serverCtx),
 				},
 			}...,
@@ -374,73 +374,73 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 获取用户收藏的表情图片列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/emoji/v1/collect_list",
+					Path:    "/beaver-backend/api/admin/emoji/v1/collect_list",
 					Handler: emoji.GetEmojiCollectListHandler(serverCtx),
 				},
 				{
 					// 创建表情图片
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/create",
+					Path:    "/beaver-backend/api/admin/emoji/v1/create",
 					Handler: emoji.CreateEmojiHandler(serverCtx),
 				},
 				{
 					// 删除表情图片
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/delete",
+					Path:    "/beaver-backend/api/admin/emoji/v1/delete",
 					Handler: emoji.DeleteEmojiHandler(serverCtx),
 				},
 				{
 					// 获取表情图片列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/emoji/v1/list",
+					Path:    "/beaver-backend/api/admin/emoji/v1/list",
 					Handler: emoji.GetEmojiListHandler(serverCtx),
 				},
 				{
 					// 向表情包集合中添加表情图片
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_add_emoji",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_add_emoji",
 					Handler: emoji.AddEmojiToPackageHandler(serverCtx),
 				},
 				{
 					// 创建表情包集合
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_create",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_create",
 					Handler: emoji.CreateEmojiPackageHandler(serverCtx),
 				},
 				{
 					// 删除表情包集合
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_delete",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_delete",
 					Handler: emoji.DeleteEmojiPackageHandler(serverCtx),
 				},
 				{
 					// 获取表情包内的表情图片列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_emojis",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_emojis",
 					Handler: emoji.GetEmojiPackageEmojisHandler(serverCtx),
 				},
 				{
 					// 获取表情包集合列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_list",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_list",
 					Handler: emoji.GetEmojiPackageListHandler(serverCtx),
 				},
 				{
 					// 从表情包集合中移除表情图片
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_remove_emoji",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_remove_emoji",
 					Handler: emoji.RemoveEmojiFromPackageHandler(serverCtx),
 				},
 				{
 					// 更新表情包集合
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/package_update",
+					Path:    "/beaver-backend/api/admin/emoji/v1/package_update",
 					Handler: emoji.UpdateEmojiPackageHandler(serverCtx),
 				},
 				{
 					// 更新表情图片
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/emoji/v1/update",
+					Path:    "/beaver-backend/api/admin/emoji/v1/update",
 					Handler: emoji.UpdateEmojiHandler(serverCtx),
 				},
 			}...,
@@ -454,25 +454,25 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 删除反馈
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/feedback/v1/delete",
+					Path:    "/beaver-backend/api/admin/feedback/v1/delete",
 					Handler: feedback.DeleteFeedbackHandler(serverCtx),
 				},
 				{
 					// 获取反馈详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/feedback/v1/detail",
+					Path:    "/beaver-backend/api/admin/feedback/v1/detail",
 					Handler: feedback.GetFeedbackDetailHandler(serverCtx),
 				},
 				{
 					// 处理反馈
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/feedback/v1/handle",
+					Path:    "/beaver-backend/api/admin/feedback/v1/handle",
 					Handler: feedback.HandleFeedbackHandler(serverCtx),
 				},
 				{
 					// 获取反馈列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/feedback/v1/list",
+					Path:    "/beaver-backend/api/admin/feedback/v1/list",
 					Handler: feedback.GetFeedbackListHandler(serverCtx),
 				},
 			}...,
@@ -486,37 +486,37 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 批量删除文件
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/file/v1/batch_delete",
+					Path:    "/beaver-backend/api/admin/file/v1/batch_delete",
 					Handler: file.BatchDeleteFileHandler(serverCtx),
 				},
 				{
 					// 删除文件
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/file/v1/delete",
+					Path:    "/beaver-backend/api/admin/file/v1/delete",
 					Handler: file.DeleteFileHandler(serverCtx),
 				},
 				{
 					// 获取文件详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/file/v1/detail",
+					Path:    "/beaver-backend/api/admin/file/v1/detail",
 					Handler: file.GetFileDetailHandler(serverCtx),
 				},
 				{
 					// 获取文件列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/file/v1/list",
+					Path:    "/beaver-backend/api/admin/file/v1/list",
 					Handler: file.GetFileListHandler(serverCtx),
 				},
 				{
 					// 保存文件信息到数据库
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/file/v1/save",
+					Path:    "/beaver-backend/api/admin/file/v1/save",
 					Handler: file.SaveFileHandler(serverCtx),
 				},
 				{
 					// 获取文件上传 token
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/file/v1/upload_token",
+					Path:    "/beaver-backend/api/admin/file/v1/upload_token",
 					Handler: file.GetUploadTokenHandler(serverCtx),
 				},
 			}...,
@@ -530,67 +530,67 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 批量删除好友关系
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/friend/v1/batch_delete",
+					Path:    "/beaver-backend/api/admin/friend/v1/batch_delete",
 					Handler: friend.BatchDeleteFriendsHandler(serverCtx),
 				},
 				{
 					// 批量删除好友验证记录
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/friend/v1/batch_delete_verify",
+					Path:    "/beaver-backend/api/admin/friend/v1/batch_delete_verify",
 					Handler: friend.BatchDeleteFriendVerifyHandler(serverCtx),
 				},
 				{
 					// 获取好友黑名单列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/friend/v1/block_list",
+					Path:    "/beaver-backend/api/admin/friend/v1/block_list",
 					Handler: friend.GetFriendBlockListHandler(serverCtx),
 				},
 				{
 					// 强制删除好友关系
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/friend/v1/delete",
+					Path:    "/beaver-backend/api/admin/friend/v1/delete",
 					Handler: friend.DeleteFriendHandler(serverCtx),
 				},
 				{
 					// 删除好友验证记录
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/friend/v1/delete_verify",
+					Path:    "/beaver-backend/api/admin/friend/v1/delete_verify",
 					Handler: friend.DeleteFriendVerifyHandler(serverCtx),
 				},
 				{
 					// 获取好友关系详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/friend/v1/detail",
+					Path:    "/beaver-backend/api/admin/friend/v1/detail",
 					Handler: friend.GetFriendDetailHandler(serverCtx),
 				},
 				{
 					// 获取好友关系列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/friend/v1/list",
+					Path:    "/beaver-backend/api/admin/friend/v1/list",
 					Handler: friend.GetFriendListHandler(serverCtx),
 				},
 				{
 					// 恢复好友关系
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/friend/v1/restore",
+					Path:    "/beaver-backend/api/admin/friend/v1/restore",
 					Handler: friend.RestoreFriendHandler(serverCtx),
 				},
 				{
 					// 解除黑名单
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/friend/v1/unblock_batch",
+					Path:    "/beaver-backend/api/admin/friend/v1/unblock_batch",
 					Handler: friend.UnblockFriendUsersHandler(serverCtx),
 				},
 				{
 					// 获取好友验证详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/friend/v1/verify_detail",
+					Path:    "/beaver-backend/api/admin/friend/v1/verify_detail",
 					Handler: friend.GetFriendVerifyDetailHandler(serverCtx),
 				},
 				{
 					// 获取好友验证列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/friend/v1/verify_list",
+					Path:    "/beaver-backend/api/admin/friend/v1/verify_list",
 					Handler: friend.GetFriendVerifyListHandler(serverCtx),
 				},
 			}...,
@@ -604,49 +604,49 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 删除群组
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/group/v1/delete",
+					Path:    "/beaver-backend/api/admin/group/v1/delete",
 					Handler: group.DeleteGroupHandler(serverCtx),
 				},
 				{
 					// 获取群组详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/group/v1/detail",
+					Path:    "/beaver-backend/api/admin/group/v1/detail",
 					Handler: group.GetGroupDetailHandler(serverCtx),
 				},
 				{
 					// 获取群组列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/group/v1/list",
+					Path:    "/beaver-backend/api/admin/group/v1/list",
 					Handler: group.GetGroupListHandler(serverCtx),
 				},
 				{
 					// 获取群成员列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/group/v1/members",
+					Path:    "/beaver-backend/api/admin/group/v1/members",
 					Handler: group.GetGroupMemberListHandler(serverCtx),
 				},
 				{
 					// 禁言群成员
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/group/v1/mute_member",
+					Path:    "/beaver-backend/api/admin/group/v1/mute_member",
 					Handler: group.MuteGroupMemberHandler(serverCtx),
 				},
 				{
 					// 移除群成员
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/group/v1/remove_member",
+					Path:    "/beaver-backend/api/admin/group/v1/remove_member",
 					Handler: group.RemoveGroupMemberHandler(serverCtx),
 				},
 				{
 					// 更新群组信息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/group/v1/update",
+					Path:    "/beaver-backend/api/admin/group/v1/update",
 					Handler: group.UpdateGroupHandler(serverCtx),
 				},
 				{
 					// 更新群成员角色
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/group/v1/update_member_role",
+					Path:    "/beaver-backend/api/admin/group/v1/update_member_role",
 					Handler: group.UpdateMemberRoleHandler(serverCtx),
 				},
 			}...,
@@ -659,57 +659,57 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/collection_create",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/collection_create",
 					Handler: knowledge.CreateKnowledgeCollectionHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/collection_delete",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/collection_delete",
 					Handler: knowledge.DeleteKnowledgeCollectionHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/collection_detail",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/collection_detail",
 					Handler: knowledge.GetKnowledgeCollectionHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/collection_list",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/collection_list",
 					Handler: knowledge.GetKnowledgeCollectionListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/collection_update",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/collection_update",
 					Handler: knowledge.UpdateKnowledgeCollectionHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/document_create",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/document_create",
 					Handler: knowledge.CreateKnowledgeDocumentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodDelete,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/document_delete",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/document_delete",
 					Handler: knowledge.DeleteKnowledgeDocumentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/document_detail",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/document_detail",
 					Handler: knowledge.GetKnowledgeDocumentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/document_list",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/document_list",
 					Handler: knowledge.GetKnowledgeDocumentListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/document_reindex",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/document_reindex",
 					Handler: knowledge.ReindexKnowledgeDocumentHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPut,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/document_update",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/document_update",
 					Handler: knowledge.UpdateKnowledgeDocumentHandler(serverCtx),
 				},
 			}...,
@@ -722,52 +722,52 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_delete",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_delete",
 					Handler: knowledge_source.DeleteKnowledgeSourceHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_detail",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_detail",
 					Handler: knowledge_source.DetailKnowledgeSourceHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_doc_check",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_doc_check",
 					Handler: knowledge_source.CheckKnowledgeSourceDocHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_doc_delete",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_doc_delete",
 					Handler: knowledge_source.DeleteKnowledgeSourceDocHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_doc_import",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_doc_import",
 					Handler: knowledge_source.ImportKnowledgeSourceDocHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_doc_list",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_doc_list",
 					Handler: knowledge_source.ListKnowledgeSourceDocHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_doc_upload",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_doc_upload",
 					Handler: knowledge_source.UploadKnowledgeSourceDocHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_list",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_list",
 					Handler: knowledge_source.ListKnowledgeSourceHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_retrieve",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_retrieve",
 					Handler: knowledge_source.RetrieveKnowledgeSourceHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/knowledge/v1/source_save",
+					Path:    "/beaver-backend/api/admin/knowledge/v1/source_save",
 					Handler: knowledge_source.SaveKnowledgeSourceHandler(serverCtx),
 				},
 			}...,
@@ -781,7 +781,7 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 查询日志
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/log/v1/query_logs",
+					Path:    "/beaver-backend/api/admin/log/v1/query_logs",
 					Handler: log.QueryLogsHandler(serverCtx),
 				},
 			}...,
@@ -795,85 +795,85 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 工单处置上下文（跨域编排）
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moderation/v1/case_context",
+					Path:    "/beaver-backend/api/admin/moderation/v1/case_context",
 					Handler: moderation.GetModerationCaseContextHandler(serverCtx),
 				},
 				{
 					// 工单详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moderation/v1/case_detail",
+					Path:    "/beaver-backend/api/admin/moderation/v1/case_detail",
 					Handler: moderation.GetModerationCaseDetailHandler(serverCtx),
 				},
 				{
 					// 创建工单
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/create_case",
+					Path:    "/beaver-backend/api/admin/moderation/v1/create_case",
 					Handler: moderation.CreateModerationCaseHandler(serverCtx),
 				},
 				{
 					// 新增敏感词
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/create_sensitive_word",
+					Path:    "/beaver-backend/api/admin/moderation/v1/create_sensitive_word",
 					Handler: moderation.CreateSensitiveWordHandler(serverCtx),
 				},
 				{
 					// 删除敏感词
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/delete_sensitive_word",
+					Path:    "/beaver-backend/api/admin/moderation/v1/delete_sensitive_word",
 					Handler: moderation.DeleteSensitiveWordHandler(serverCtx),
 				},
 				{
 					// 举报立案（创建工单）
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/escalate_report",
+					Path:    "/beaver-backend/api/admin/moderation/v1/escalate_report",
 					Handler: moderation.EscalateContentReportHandler(serverCtx),
 				},
 				{
 					// 用户快捷管控
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/execute_user_control",
+					Path:    "/beaver-backend/api/admin/moderation/v1/execute_user_control",
 					Handler: moderation.ExecuteUserControlHandler(serverCtx),
 				},
 				{
 					// 处置工单（含联动管控）
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/handle_case",
+					Path:    "/beaver-backend/api/admin/moderation/v1/handle_case",
 					Handler: moderation.HandleModerationCaseHandler(serverCtx),
 				},
 				{
 					// 工单列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moderation/v1/list_cases",
+					Path:    "/beaver-backend/api/admin/moderation/v1/list_cases",
 					Handler: moderation.GetModerationCaseListHandler(serverCtx),
 				},
 				{
 					// 操作审计日志
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moderation/v1/list_logs",
+					Path:    "/beaver-backend/api/admin/moderation/v1/list_logs",
 					Handler: moderation.GetOperationLogListHandler(serverCtx),
 				},
 				{
 					// 内容举报列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moderation/v1/list_reports",
+					Path:    "/beaver-backend/api/admin/moderation/v1/list_reports",
 					Handler: moderation.GetContentReportListHandler(serverCtx),
 				},
 				{
 					// 敏感词列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moderation/v1/list_sensitive_words",
+					Path:    "/beaver-backend/api/admin/moderation/v1/list_sensitive_words",
 					Handler: moderation.GetSensitiveWordListHandler(serverCtx),
 				},
 				{
 					// 驳回举报
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/reject_report",
+					Path:    "/beaver-backend/api/admin/moderation/v1/reject_report",
 					Handler: moderation.RejectContentReportHandler(serverCtx),
 				},
 				{
 					// 更新敏感词
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moderation/v1/update_sensitive_word",
+					Path:    "/beaver-backend/api/admin/moderation/v1/update_sensitive_word",
 					Handler: moderation.UpdateSensitiveWordHandler(serverCtx),
 				},
 			}...,
@@ -887,31 +887,31 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 获取动态评论列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moment/v1/comments",
+					Path:    "/beaver-backend/api/admin/moment/v1/comments",
 					Handler: moment.GetMomentCommentListHandler(serverCtx),
 				},
 				{
 					// 删除动态
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moment/v1/delete",
+					Path:    "/beaver-backend/api/admin/moment/v1/delete",
 					Handler: moment.DeleteMomentHandler(serverCtx),
 				},
 				{
 					// 删除动态评论
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/moment/v1/delete_comment",
+					Path:    "/beaver-backend/api/admin/moment/v1/delete_comment",
 					Handler: moment.DeleteMomentCommentHandler(serverCtx),
 				},
 				{
 					// 获取动态详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moment/v1/detail",
+					Path:    "/beaver-backend/api/admin/moment/v1/detail",
 					Handler: moment.GetMomentDetailHandler(serverCtx),
 				},
 				{
 					// 获取动态列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/moment/v1/list",
+					Path:    "/beaver-backend/api/admin/moment/v1/list",
 					Handler: moment.GetMomentListHandler(serverCtx),
 				},
 			}...,
@@ -925,19 +925,19 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 用户登录设备详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/monitor/v1/devices",
+					Path:    "/beaver-backend/api/admin/monitor/v1/devices",
 					Handler: monitor.GetUserOnlineDevicesHandler(serverCtx),
 				},
 				{
 					// 在线用户列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/monitor/v1/list",
+					Path:    "/beaver-backend/api/admin/monitor/v1/list",
 					Handler: monitor.GetOnlineUserListHandler(serverCtx),
 				},
 				{
 					// 在线用户统计
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/monitor/v1/stats",
+					Path:    "/beaver-backend/api/admin/monitor/v1/stats",
 					Handler: monitor.GetOnlineStatsHandler(serverCtx),
 				},
 			}...,
@@ -950,22 +950,22 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 			[]rest.Route{
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/open/v1/bot_list",
+					Path:    "/beaver-backend/api/admin/open/v1/bot_list",
 					Handler: open.GetOpenBotListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/open/v1/bot_update_status",
+					Path:    "/beaver-backend/api/admin/open/v1/bot_update_status",
 					Handler: open.UpdateOpenBotStatusHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/open/v1/oauth_list",
+					Path:    "/beaver-backend/api/admin/open/v1/oauth_list",
 					Handler: open.GetOpenOAuthListHandler(serverCtx),
 				},
 				{
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/open/v1/oauth_update_status",
+					Path:    "/beaver-backend/api/admin/open/v1/oauth_update_status",
 					Handler: open.UpdateOpenOAuthStatusHandler(serverCtx),
 				},
 			}...,
@@ -979,19 +979,19 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 群组运营360
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/operations/v1/group_profile",
+					Path:    "/beaver-backend/api/admin/operations/v1/group_profile",
 					Handler: operations.GetGroupOperationsProfileHandler(serverCtx),
 				},
 				{
 					// 运营统一检索
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/operations/v1/search",
+					Path:    "/beaver-backend/api/admin/operations/v1/search",
 					Handler: operations.AdminUnifiedSearchHandler(serverCtx),
 				},
 				{
 					// 用户运营360
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/operations/v1/user_profile",
+					Path:    "/beaver-backend/api/admin/operations/v1/user_profile",
 					Handler: operations.GetUserOperationsProfileHandler(serverCtx),
 				},
 			}...,
@@ -1005,19 +1005,19 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 运营工作台概览
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/overview/v1/dashboard",
+					Path:    "/beaver-backend/api/admin/overview/v1/dashboard",
 					Handler: overview.GetDashboardOverviewHandler(serverCtx),
 				},
 				{
 					// 运营工作台待办收件箱
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/overview/v1/inbox",
+					Path:    "/beaver-backend/api/admin/overview/v1/inbox",
 					Handler: overview.GetDashboardInboxHandler(serverCtx),
 				},
 				{
 					// 运营数据趋势
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/overview/v1/trends",
+					Path:    "/beaver-backend/api/admin/overview/v1/trends",
 					Handler: overview.GetDashboardTrendsHandler(serverCtx),
 				},
 			}...,
@@ -1031,79 +1031,79 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 角色已授权菜单
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/system/v1/authority_menus",
+					Path:    "/beaver-backend/api/admin/system/v1/authority_menus",
 					Handler: system.GetAuthorityMenusHandler(serverCtx),
 				},
 				{
 					// 创建管理员
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/create_admin",
+					Path:    "/beaver-backend/api/admin/system/v1/create_admin",
 					Handler: system.CreateAdminUserHandler(serverCtx),
 				},
 				{
 					// 创建权限
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/create_authority",
+					Path:    "/beaver-backend/api/admin/system/v1/create_authority",
 					Handler: system.CreateAuthorityHandler(serverCtx),
 				},
 				{
 					// 创建菜单
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/create_menu",
+					Path:    "/beaver-backend/api/admin/system/v1/create_menu",
 					Handler: system.CreateMenuHandler(serverCtx),
 				},
 				{
 					// 删除角色
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/delete_authority",
+					Path:    "/beaver-backend/api/admin/system/v1/delete_authority",
 					Handler: system.DeleteAuthorityHandler(serverCtx),
 				},
 				{
 					// 删除菜单
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/delete_menu",
+					Path:    "/beaver-backend/api/admin/system/v1/delete_menu",
 					Handler: system.DeleteMenuHandler(serverCtx),
 				},
 				{
 					// 管理员列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/system/v1/list_admins",
+					Path:    "/beaver-backend/api/admin/system/v1/list_admins",
 					Handler: system.GetAdminUserListHandler(serverCtx),
 				},
 				{
 					// 角色列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/system/v1/list_authorities",
+					Path:    "/beaver-backend/api/admin/system/v1/list_authorities",
 					Handler: system.GetAuthorityListHandler(serverCtx),
 				},
 				{
 					// 获取菜单列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/system/v1/list_menus",
+					Path:    "/beaver-backend/api/admin/system/v1/list_menus",
 					Handler: system.GetMenusHandler(serverCtx),
 				},
 				{
 					// 更新管理员
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/update_admin",
+					Path:    "/beaver-backend/api/admin/system/v1/update_admin",
 					Handler: system.UpdateAdminUserHandler(serverCtx),
 				},
 				{
 					// 更新角色
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/update_authority",
+					Path:    "/beaver-backend/api/admin/system/v1/update_authority",
 					Handler: system.UpdateAuthorityHandler(serverCtx),
 				},
 				{
 					// 更新权限菜单
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/update_authority_menu",
+					Path:    "/beaver-backend/api/admin/system/v1/update_authority_menu",
 					Handler: system.UpdateAuthorityMenuHandler(serverCtx),
 				},
 				{
 					// 更新菜单
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/system/v1/update_menu",
+					Path:    "/beaver-backend/api/admin/system/v1/update_menu",
 					Handler: system.UpdateMenuHandler(serverCtx),
 				},
 			}...,
@@ -1117,67 +1117,67 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 添加新应用
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/update/v1/add_app",
+					Path:    "/beaver-backend/api/admin/update/v1/add_app",
 					Handler: update.AddAppHandler(serverCtx),
 				},
 				{
 					// 添加新架构
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/update/v1/add_architecture",
+					Path:    "/beaver-backend/api/admin/update/v1/add_architecture",
 					Handler: update.AddArchitectureHandler(serverCtx),
 				},
 				{
 					// 添加新版本
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/update/v1/add_version",
+					Path:    "/beaver-backend/api/admin/update/v1/add_version",
 					Handler: update.AddVersionHandler(serverCtx),
 				},
 				{
 					// 删除版本
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/update/v1/delete_version",
+					Path:    "/beaver-backend/api/admin/update/v1/delete_version",
 					Handler: update.DeleteVersionHandler(serverCtx),
 				},
 				{
 					// 获取应用下所有版本
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/update/v1/list_app_versions",
+					Path:    "/beaver-backend/api/admin/update/v1/list_app_versions",
 					Handler: update.GetAppVersionsHandler(serverCtx),
 				},
 				{
 					// 获取应用列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/update/v1/list_apps",
+					Path:    "/beaver-backend/api/admin/update/v1/list_apps",
 					Handler: update.GetAppsHandler(serverCtx),
 				},
 				{
 					// 获取架构列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/update/v1/list_architectures",
+					Path:    "/beaver-backend/api/admin/update/v1/list_architectures",
 					Handler: update.GetArchitecturesHandler(serverCtx),
 				},
 				{
 					// 获取发版策略
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/update/v1/list_release_policies",
+					Path:    "/beaver-backend/api/admin/update/v1/list_release_policies",
 					Handler: update.GetReleasePoliciesHandler(serverCtx),
 				},
 				{
 					// 获取版本列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/update/v1/list_versions",
+					Path:    "/beaver-backend/api/admin/update/v1/list_versions",
 					Handler: update.GetVersionListHandler(serverCtx),
 				},
 				{
 					// 更新架构信息
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/update/v1/update_architecture",
+					Path:    "/beaver-backend/api/admin/update/v1/update_architecture",
 					Handler: update.UpdateArchitectureHandler(serverCtx),
 				},
 				{
 					// 保存发版策略
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/update/v1/upsert_release_policy",
+					Path:    "/beaver-backend/api/admin/update/v1/upsert_release_policy",
 					Handler: update.UpsertReleasePolicyHandler(serverCtx),
 				},
 			}...,
@@ -1191,49 +1191,49 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 批量删除用户
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/user/v1/batch_delete",
+					Path:    "/beaver-backend/api/admin/user/v1/batch_delete",
 					Handler: user.BatchDeleteUsersHandler(serverCtx),
 				},
 				{
 					// 批量更新用户状态
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/user/v1/batch_update_status",
+					Path:    "/beaver-backend/api/admin/user/v1/batch_update_status",
 					Handler: user.BatchUpdateUserStatusHandler(serverCtx),
 				},
 				{
 					// 创建用户
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/user/v1/create",
+					Path:    "/beaver-backend/api/admin/user/v1/create",
 					Handler: user.CreateUserHandler(serverCtx),
 				},
 				{
 					// 删除用户
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/user/v1/delete",
+					Path:    "/beaver-backend/api/admin/user/v1/delete",
 					Handler: user.DeleteUserHandler(serverCtx),
 				},
 				{
 					// 获取用户详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/user/v1/detail",
+					Path:    "/beaver-backend/api/admin/user/v1/detail",
 					Handler: user.GetUserDetailHandler(serverCtx),
 				},
 				{
 					// 获取用户列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/user/v1/list",
+					Path:    "/beaver-backend/api/admin/user/v1/list",
 					Handler: user.GetUserListHandler(serverCtx),
 				},
 				{
 					// 重置用户密码
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/user/v1/reset_password",
+					Path:    "/beaver-backend/api/admin/user/v1/reset_password",
 					Handler: user.ResetUserPasswordHandler(serverCtx),
 				},
 				{
 					// 更新用户
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/user/v1/update",
+					Path:    "/beaver-backend/api/admin/user/v1/update",
 					Handler: user.UpdateUserHandler(serverCtx),
 				},
 			}...,
@@ -1247,31 +1247,31 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				{
 					// 创建工作台应用
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/workbench/v1/create",
+					Path:    "/beaver-backend/api/admin/workbench/v1/create",
 					Handler: workbench.CreateWorkbenchAppHandler(serverCtx),
 				},
 				{
 					// 删除工作台应用
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/workbench/v1/delete",
+					Path:    "/beaver-backend/api/admin/workbench/v1/delete",
 					Handler: workbench.DeleteWorkbenchAppHandler(serverCtx),
 				},
 				{
 					// 获取工作台应用详情
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/workbench/v1/detail",
+					Path:    "/beaver-backend/api/admin/workbench/v1/detail",
 					Handler: workbench.GetWorkbenchAppHandler(serverCtx),
 				},
 				{
 					// 获取工作台应用列表
 					Method:  http.MethodGet,
-					Path:    "/beaver-admin/api/admin/workbench/v1/list",
+					Path:    "/beaver-backend/api/admin/workbench/v1/list",
 					Handler: workbench.GetWorkbenchAppListHandler(serverCtx),
 				},
 				{
 					// 更新工作台应用
 					Method:  http.MethodPost,
-					Path:    "/beaver-admin/api/admin/workbench/v1/update",
+					Path:    "/beaver-backend/api/admin/workbench/v1/update",
 					Handler: workbench.UpdateWorkbenchAppHandler(serverCtx),
 				},
 			}...,
