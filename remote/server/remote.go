@@ -115,6 +115,8 @@ func peerCred(peer string) (baseURL, secret string, err error) {
 	switch peer {
 	case "account":
 		baseURL, secret = commonconfig.BeaverAccountUrl, commonconfig.BeaverAccountSecret
+	case "auth":
+		baseURL, secret = commonconfig.BeaverAuthUrl, commonconfig.BeaverAuthSecret
 	case "relation":
 		baseURL, secret = commonconfig.BeaverRelationUrl, commonconfig.BeaverRelationSecret
 	case "message":

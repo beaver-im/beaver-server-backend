@@ -20,6 +20,8 @@
 package jwts
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
@@ -37,6 +39,14 @@ type JwtPayLoad struct {
 	NickName string `json:"nickName"`
 	UserID   string `json:"userId"`
 	DeviceID string `json:"deviceId"` // 绑定的物理设备唯一标识 (GUID)
+	SID      string `json:"sid"`      // 会话 ID：网关验签后凭它查鉴权中心，作废准实时生效
+}
+
+// NewSID 生成会话 ID（16 字节随机 hex）。登录签票时生成，同时注册到鉴权中心。
+func NewSID() string {
+	b := make([]byte, 16)
+	_, _ = rand.Read(b)
+	return hex.EncodeToString(b)
 }
 
 type CustomClaims struct {
@@ -45,12 +55,12 @@ type CustomClaims struct {
 }
 
 // GenToken 签发外部票。audience 取 AudienceUser / AudienceDeveloper / AudienceAdmin，
-// 由签发票面所属平面决定，签错平面等于发错权限。
+// 由签发票面所属平面决定，签错平面等于发错权限。expires 单位为秒（与 Auth.Admin.AccessExpire 一致）。
 func GenToken(payload JwtPayLoad, accessSecret string, expires int, audience string) (string, error) {
 	claims := CustomClaims{
 		JwtPayLoad: payload,
 		RegisteredClaims: jwt.RegisteredClaims{
-			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour * time.Duration(expires))),
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Duration(expires) * time.Second)),
 			Audience:  jwt.ClaimStrings{audience},
 		},
 	}

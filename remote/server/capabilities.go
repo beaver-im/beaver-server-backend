@@ -333,3 +333,14 @@ func UpdateWorkbenchApp(ctx context.Context, header http.Header, in *servertype.
 func UpsertReleasePolicy(ctx context.Context, header http.Header, in *servertype.UpsertReleasePolicyReq) (*servertype.UpsertReleasePolicyRes, error) {
 	return Post[servertype.UpsertReleasePolicyRes](ctx, "platform", "/beaver/api/platform/update/v1/upsert_release_policy", header, in)
 }
+
+// RegisterSession 注册会话到鉴权中心（登录成功后调用）。sid 同时签进票面，
+// 网关凭它校验登录态；同一 (user, group) 的旧会话由鉴权中心当场覆盖作废。
+func RegisterSession(ctx context.Context, header http.Header, in *servertype.RegisterSessionReq) (*servertype.RegisterSessionRes, error) {
+	return Post[servertype.RegisterSessionRes](ctx, "auth", "/beaver/api/auth/session/v1/register", header, in)
+}
+
+// RevokeSession 作废鉴权中心会话（登出/凭证变更时调用）。
+func RevokeSession(ctx context.Context, header http.Header, in *servertype.RevokeSessionReq) (*servertype.RevokeSessionRes, error) {
+	return Post[servertype.RevokeSessionRes](ctx, "auth", "/beaver/api/auth/session/v1/revoke", header, in)
+}

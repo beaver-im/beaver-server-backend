@@ -30,6 +30,9 @@ import (
 	"github.com/beaver-im/beaver-server-admin/utils/jwts"
 	"github.com/beaver-im/beaver-server-admin/utils/pwd"
 
+	server "github.com/beaver-im/beaver-server-admin/remote/server"
+	servertype "github.com/beaver-im/beaver-server-admin/types/remote/server"
+
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/svc"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_api/internal/types"
 	"github.com/beaver-im/beaver-server-admin/app/admin/admin_models"
@@ -83,14 +86,34 @@ func (l *LoginLogic) Login(req *types.LoginReq) (resp *types.LoginRes, err error
 		return nil, errors.New("账户已被禁用")
 	}
 
+	// 生成会话 ID：签进票面并注册到鉴权中心，同一 (admin, backend) 的旧 sid 当场覆盖。
+	sid := jwts.NewSID()
+
 	token, err := jwts.GenToken(jwts.JwtPayLoad{
 		NickName: adminUser.NickName,
 		UserID:   adminUser.UserID,
+		SID:      sid,
 	}, l.svcCtx.Config.Auth.Admin.AccessSecret, l.svcCtx.Config.Auth.Admin.AccessExpire, jwts.AudienceAdmin)
 	if err != nil {
 		l.logger.Error(model.LogMsg{
 			Text: "生成 token 失败",
 			Data: map[string]interface{}{"err": err.Error()},
+		})
+		return nil, errors.New("服务内部异常")
+	}
+
+	// 注册会话到鉴权中心：网关凭 sid 校验登录态，重新登录/作废准实时生效。
+	// TTL 与票面有效期一致（秒），会话先于票过期则网关拒旧票。
+	if _, err = server.RegisterSession(l.ctx, nil, &servertype.RegisterSessionReq{
+		SID:      sid,
+		Audience: jwts.AudienceAdmin,
+		UserID:   adminUser.UserID,
+		Group:    "backend",
+		TTL:      int64(l.svcCtx.Config.Auth.Admin.AccessExpire),
+	}); err != nil {
+		l.logger.Error(model.LogMsg{
+			Text: "注册管理员会话失败",
+			Data: map[string]interface{}{"user_id": adminUser.UserID, "err": err.Error()},
 		})
 		return nil, errors.New("服务内部异常")
 	}

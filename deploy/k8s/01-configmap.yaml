@@ -52,6 +52,9 @@ data:
       account:
         BaseURL: http://account-api:20100
         ClientSecret: ${S2S_ACCOUNT_ADMIN}
+      auth:
+        BaseURL: http://auth-api:20190
+        ClientSecret: ${S2S_AUTH_ADMIN}
       relation:
         BaseURL: http://relation-api:20200
         ClientSecret: ${S2S_RELATION_ADMIN}
