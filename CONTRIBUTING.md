@@ -72,7 +72,7 @@ go test ./...
   cd app/admin/admin_api
   goctl api go -api admin_api.api -dir . --home ../../template
   ```
-- **Copyright Header**: Keep the MIT license header (`SPDX-License-Identifier: MIT`) on Go source files.
+- **Copyright Header**: Keep the Apache-2.0 license header (`SPDX-License-Identifier: Apache-2.0`) on Go source files.
 - **Database & Cross-Repo Boundary**: This repo exclusively owns `beaver_admin`. Cross-service calls go through `remote/` + `types/remote/` S2S HTTP APIs (`*Api` naming).
 - **Logging**: Use `utils/beaverlog` (`logger.Info / Warn / Error(model.LogMsg{Text, Data})`), with Chinese `Text` and structured `Data`. Never log tokens, passwords, or raw headers.
 - **Handbook Check**: Run `node scripts/check-knowledge.mjs` whenever modifying `docs/` or `AGENTS.md`.
