@@ -25,8 +25,11 @@ data:
       Stat: false
     Auth:
       Admin:
-        AccessSecret: ${JWT_ADMIN_SECRET}
         AccessExpire: 3600
+    TicketVerify:
+      Issuer: beaver-auth
+      JWKSURL: http://auth-api:20190/beaver/api/auth/.well-known/jwks.json
+      RefreshSec: 60
     # 北向：验网关 ES256 断言用的 JWKS（公钥材料，可公开）。
     # 轮换网关密钥时，本文件与 gateway 的 ASSERTION_KID / 私钥三处必须同步。
     Assertion:
@@ -52,6 +55,9 @@ data:
       account:
         BaseURL: http://account-api:20100
         ClientSecret: ${S2S_ACCOUNT_ADMIN}
+      auth:
+        BaseURL: http://auth-api:20190
+        ClientSecret: ${S2S_AUTH_ADMIN}
       relation:
         BaseURL: http://relation-api:20200
         ClientSecret: ${S2S_RELATION_ADMIN}

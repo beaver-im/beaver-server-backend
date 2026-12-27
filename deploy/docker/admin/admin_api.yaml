@@ -8,8 +8,12 @@ Log:
   Stat: false
 Auth:
   Admin:
-    AccessSecret: beaver-jwt-admin-b2135d16210e40058bc10319272bb994
     AccessExpire: 3600
+# 外部票公钥（auth_api JWKS）：只验签，不签发；轮换时挂多个 kid。
+TicketVerify:
+  Issuer: beaver-auth
+  JWKSURL: http://127.0.0.1:20190/beaver/api/auth/.well-known/jwks.json
+  RefreshSec: 60
 # 入站 S2S Token：后台管理面在网关注 Admin 票后注入机器票（受众 admin:internal）。
 # 北向：JWKS 验网关 ES256 断言（公钥材料，可公开；轮换时 JWKS 可挂多 kid）。
 Assertion:
@@ -34,6 +38,9 @@ RemoteProxy:
   account:
     BaseURL: http://127.0.0.1:20100
     ClientSecret: beaver-s2s-account-admin-4014803bd8424192ba406a7b2e2fa84b
+  auth:
+    BaseURL: http://127.0.0.1:20190
+    ClientSecret: beaver-s2s-auth-backend-42eb063f1e3f29e598e273980c64529d
   relation:
     BaseURL: http://127.0.0.1:20200
     ClientSecret: beaver-s2s-relation-admin-2326dd82db0d78cd09ea1831cab2f2fc

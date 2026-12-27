@@ -18,7 +18,7 @@
 services:
   # ---------------- admin ----------------
   admin_api:
-    image: ghcr.io/beaver-im/admin_api:3.0.7
+    image: ghcr.io/beaver-im/admin_api:3.1.0
     container_name: admin_api
     environment:
       - POD_IP=127.0.0.1
